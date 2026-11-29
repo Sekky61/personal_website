@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Github, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { APP_DATA } from "../lib/metadata/app-data";
+import { GithubMark } from "./GithubMark";
 import HeaderLogo from "./HeaderLogo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -54,7 +55,7 @@ export default function Header() {
             rel="noreferrer noopener"
             title="Personal GitHub page"
           >
-            <Github size={20} />
+            <GithubMark size={20} />
           </a>
           <ThemeToggle />
         </div>
@@ -99,7 +100,7 @@ export default function Header() {
                     rel="noreferrer noopener"
                     className="label-large flex items-center gap-3 rounded-xl px-4 py-3 no-underline hover:bg-secondary-90 dark:hover:bg-secondary-20"
                   >
-                    <Github size={18} />
+                    <GithubMark size={18} />
                     GitHub
                   </a>
                 </li>
