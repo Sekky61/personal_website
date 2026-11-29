@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Pill } from "#/components/Pill";
 import { formatDate, getArticleBySlug } from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
+import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
 import { postTitleImageViewTransitionName } from "../modules/view-transitions/helpers/post-title-image-view-transition-name";
 import { postTitleViewTransitionName } from "../modules/view-transitions/helpers/post-title-view-transition-name";
 
@@ -54,49 +55,64 @@ function ArticlePage() {
   const Content = article.Content;
 
   return (
-    <article>
-      <h1 className="display-large">
-        <span
-          style={{
-            viewTransitionName: postTitleViewTransitionName(
-              articlePreview.slug,
-            ),
-          }}
-        >
-          {articlePreview.title}
-        </span>
-      </h1>
-
-      <div className="mb-6 mt-4 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
-        <span>{formatDate(articlePreview.releaseDate)}</span>
-        <span>{articlePreview.readingTime}</span>
-        {!articlePreview.published ? <Pill>Draft</Pill> : null}
-      </div>
-
-      {articlePreview.titleImage ? (
+    <article className="article-layout">
+      <header className="article-masthead">
         <div
-          className="relative mb-8 aspect-[3/1] w-full overflow-hidden rounded-[2rem]"
+          className="article-transition-panel article-hero primary-container"
           style={{
-            viewTransitionName: postTitleImageViewTransitionName(
+            viewTransitionName: postPanelViewTransitionName(
               articlePreview.slug,
             ),
           }}
         >
-          <img
-            alt={articlePreview.title}
-            src={articlePreview.titleImage}
-            className="h-full w-full object-cover"
-          />
+          <div className="article-hero-meta">
+            <span>
+              <time dateTime={articlePreview.releaseDate}>
+                {formatDate(articlePreview.releaseDate)}
+              </time>
+              <span aria-hidden="true"> · </span>
+              {articlePreview.readingTime}
+            </span>
+            {!articlePreview.published ? (
+              <Pill className="article-hero-draft">Draft</Pill>
+            ) : null}
+          </div>
+
+          <h1
+            className="article-transition-title text-article-title font-sans"
+            style={{
+              viewTransitionName: postTitleViewTransitionName(
+                articlePreview.slug,
+              ),
+            }}
+          >
+            {articlePreview.title}
+          </h1>
+
+          {articlePreview.summary ? (
+            <p className="article-hero-summary">{articlePreview.summary}</p>
+          ) : null}
         </div>
-      ) : null}
 
-      {articlePreview.summary ? (
-        <p className="headline-small mb-8 max-w-3xl">
-          {articlePreview.summary}
-        </p>
-      ) : null}
+        {articlePreview.titleImage ? (
+          <div
+            className="article-transition-image article-cover relative overflow-hidden"
+            style={{
+              viewTransitionName: postTitleImageViewTransitionName(
+                articlePreview.slug,
+              ),
+            }}
+          >
+            <img
+              alt={articlePreview.title}
+              src={articlePreview.titleImage}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        ) : null}
+      </header>
 
-      <div className="content-container">
+      <div className="article-content">
         <Content />
       </div>
     </article>

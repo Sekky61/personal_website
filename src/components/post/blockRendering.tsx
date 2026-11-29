@@ -134,12 +134,26 @@ function CustomImage({
   );
 }
 
+function ArticleParagraph({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"p">) {
+  if (
+    isValidElement<ComponentPropsWithoutRef<"img">>(children) &&
+    children.type === "img"
+  ) {
+    return <CustomImage {...children.props} />;
+  }
+
+  return <p {...props}>{children}</p>;
+}
+
 export const mdxComponents = {
   h2: LinkHeading,
   a: ExternalLink,
   pre: MarkdownPre,
   section: ArticleSection,
-  img: CustomImage,
+  p: ArticleParagraph,
   LspCode,
   MarkdownCode,
 } as const;

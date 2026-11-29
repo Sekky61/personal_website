@@ -40,7 +40,7 @@ function readTextContent(node: ReactNode): string {
 
 function CodeSampleFrame({ codeSample }: { codeSample: CodeSampleObject }) {
   return (
-    <div className="article-code-sample my-6 w-full max-w-full overflow-x-auto">
+    <div className="article-code-sample my-6 overflow-x-auto">
       <LspCodeSample codeSample={codeSample} />
     </div>
   );
@@ -48,7 +48,7 @@ function CodeSampleFrame({ codeSample }: { codeSample: CodeSampleObject }) {
 
 function CodeSampleStatus({ message }: { message: string }) {
   return (
-    <div className="surface-container-high elevation-1 shape-medium my-6 p-4">
+    <div className="article-reading surface-container-high elevation-1 shape-medium my-6 p-4">
       <p className="mb-0">{message}</p>
     </div>
   );

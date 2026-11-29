@@ -20,8 +20,63 @@
   mix-blend-mode: normal;
 }
 
+.article-transition-panel {
+  view-transition-class: article-panel;
+}
+
+.article-transition-image {
+  view-transition-class: article-image;
+}
+
+.article-transition-title {
+  view-transition-class: article-title;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(article-open)::view-transition-new(root) {
+    animation: article-transition-in 220ms ease-out both;
+  }
+
+  ::view-transition-old(*.article-panel),
+  ::view-transition-new(*.article-panel),
+  ::view-transition-old(*.article-image),
+  ::view-transition-new(*.article-image) {
+    block-size: 100%;
+  }
+
+  ::view-transition-old(*.article-image),
+  ::view-transition-new(*.article-image) {
+    object-fit: cover;
+  }
+
+  ::view-transition-old(*.article-title),
+  ::view-transition-new(*.article-title) {
+    block-size: 100%;
+    object-fit: contain;
+    object-position: top left;
+  }
+
+  ::view-transition-old(*.article-title) {
+    animation: article-transition-out 135ms ease-out both;
+  }
+
+  ::view-transition-new(*.article-title) {
+    animation: article-transition-in 180ms ease-out 75ms both;
+  }
+}
+
+@keyframes article-transition-in {
+  from { opacity: 0; }
+}
+
+@keyframes article-transition-out {
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 1ms;
   }
 }

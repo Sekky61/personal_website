@@ -24,6 +24,10 @@
 
   --corner-shape-default: squircle;
 
+  --text-article-title: clamp(2.25rem, 6.5vw, 5.5rem);
+  --text-article-title--line-height: 0.95;
+  --text-article-title--letter-spacing: -0.045em;
+
   --text-hero-catchphrase: clamp(1rem, 2.5vw, 1.3125rem);
   --text-hero-catchphrase--line-height: 1.25;
 
@@ -826,14 +830,101 @@
     @apply link;
   }
 
-  .content-container {
-    &> :where(h1, h2, p) {
-      max-width: 70ch;
-      line-height: 1.6;
+  .article-layout {
+    --article-reading-width: 36rem;
+    --article-paragraph-gap: 0.75rem;
+    --article-section-gap: 2.5rem;
+    --article-media-gap: 2rem;
+    max-inline-size: calc(100vw - 2rem);
+  }
+
+  @media (width >= 48rem) {
+    .article-layout {
+      --article-wide-width: max(100%, min(68rem, 100vw - 3rem));
+      inline-size: var(--article-wide-width);
+      margin-inline: calc((100% - var(--article-wide-width)) / 2);
+    }
+  }
+
+  .article-masthead {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .article-hero {
+    display: grid;
+    gap: clamp(0.875rem, 2.5vw, 1.75rem);
+    border-radius: 3rem 3rem 1rem 3rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .article-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .article-hero h1 {
+    max-inline-size: 18ch;
+    text-wrap: balance;
+  }
+
+  .article-hero-summary {
+    max-inline-size: 36ch;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .article-cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 3rem 1rem 3rem 3rem;
+  }
+
+  @media (width >= 56rem) {
+    .article-masthead:has(.article-cover) {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
 
-    & p:has(figure) {
-      max-width: unset;
+    .article-masthead:has(.article-cover) .article-hero {
+      border-start-end-radius: 1rem;
+    }
+
+    .article-cover {
+      aspect-ratio: auto;
+      border-radius: 1rem 3rem 3rem 1rem;
+    }
+  }
+
+  .article-content {
+    margin-block-start: clamp(2rem, 5vw, 4rem);
+  }
+
+  .article-reading,
+  :is(.article-content, .article-content section)
+    > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, blockquote),
+  .article-content figcaption {
+    max-inline-size: var(--article-reading-width);
+    margin-inline: auto;
+  }
+
+  .article-content .article-code-sample {
+    inline-size: max-content;
+    min-inline-size: min(100%, var(--article-reading-width));
+    max-inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .article-content .article-code-sample .code-wrapper {
+    overflow-x: auto;
+  }
+
+  .article-content {
+    > p {
+      line-height: 1.6;
     }
 
     ul {
@@ -851,6 +942,31 @@
 }
 
 @layer components {
+  :is(.article-content, .article-content section) {
+    > :where(p, ul, ol, dl, blockquote) {
+      margin-block: var(--article-paragraph-gap) 0;
+    }
+
+    > :where(h1, h2, h3, h4, h5, h6) {
+      margin-block: var(--article-section-gap) var(--article-paragraph-gap);
+      line-height: 1.2;
+    }
+
+    > :where(figure, pre, .article-code-sample, .article-reading) {
+      margin-block: var(--article-media-gap);
+    }
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+  }
+
+  .article-hero-meta .article-hero-draft {
+    color: var(--md-sys-color-primary-container);
+    background-color: var(--md-sys-color-on-primary-container);
+  }
+
+
 
   /* Table of contents currently viewed section */
   .content-item {
@@ -961,6 +1077,11 @@
   .menu-options label {
     cursor: pointer;
   }
+}
+
+/* Override the code sample's default line wrapping inside articles. */
+.article-content .article-code-sample [data-line-number] {
+  white-space: pre;
 }
 
 .article-code-sample .code-sample {
