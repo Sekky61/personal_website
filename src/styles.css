@@ -22,27 +22,27 @@
   --text-lg: 20px;
   --text-lg--line-height: 1.5;
 
+  --color-code-background: #1f1f1f;
+  --color-on-code-background: #ccc;
+
   --font-sans: Roboto flex;
   --font-opensans: Open Sans;
   --font-sedgwick-ave: Sedgwick Ave;
 
-  --color-code-background: var(--md-sys-color-code-background);
-  --color-on-code-background: var(--md-sys-on-color-code-background);
-
   --color-primary: var(--md-sys-color-primary);
   --color-on-primary: var(--md-sys-color-on-primary);
   --color-primary-container: var(--md-sys-color-primary-container);
-  --color-on-primary-container: var(--md-sys-on-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
 
   --color-secondary: var(--md-sys-color-secondary);
   --color-on-secondary: var(--md-sys-color-on-secondary);
   --color-secondary-container: var(--md-sys-color-secondary-container);
-  --color-on-secondary-container: var(--md-sys-on-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
 
   --color-tertiary: var(--md-sys-color-tertiary);
-  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
   --color-tertiary-container: var(--md-sys-color-tertiary-container);
-  --color-on-tertiary-container: var(--md-sys-on-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
 
   --color-surface: var(--md-sys-color-surface);
   --color-on-surface: var(--md-sys-color-on-surface);
@@ -58,31 +58,12 @@
   --color-on-background: var(--md-sys-color-on-background);
 
   --color-outline: var(--md-sys-color-outline);
-  --color-outline-variant: var(--md-sys-color-outline-variant);
   --color-shadow: var(--md-sys-color-shadow);
-  --color-scrim: var(--md-sys-color-scrim);
 
   --color-inverse-surface: var(--md-sys-color-inverse-surface);
   --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
   --color-inverse-primary: var(--md-sys-color-inverse-primary);
 
-  --color-primary-fixed: var(--md-sys-color-primary-fixed);
-  --color-on-primary-fixed: var(--md-sys-color-on-primary-fixed);
-  --color-primary-fixed-dim: var(--md-sys-color-primary-fixed-dim);
-  --color-on-primary-fixed-variant: var(--md-sys-color-on-primary-fixed-variant);
-
-  --color-secondary-fixed: var(--md-sys-color-secondary-fixed);
-  --color-on-secondary-fixed: var(--md-sys-color-on-secondary-fixed);
-  --color-secondary-fixed-dim: var(--md-sys-color-secondary-fixed-dim);
-  --color-on-secondary-fixed-variant: var(--md-sys-color-on-secondary-fixed-variant);
-
-  --color-tertiary-fixed: var(--md-sys-color-tertiary-fixed);
-  --color-on-tertiary-fixed: var(--md-sys-color-on-tertiary-fixed);
-  --color-tertiary-fixed-dim: var(--md-sys-color-tertiary-fixed-dim);
-  --color-on-tertiary-fixed-variant: var(--md-sys-color-on-tertiary-fixed-variant);
-
-  --color-surface-dim: var(--md-sys-color-surface-dim);
-  --color-surface-bright: var(--md-sys-color-surface-bright);
   --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
   --color-surface-container-low: var(--md-sys-color-surface-container-low);
   --color-surface-container: var(--md-sys-color-surface-container);
@@ -185,6 +166,17 @@
   --radius-medium: var(--md-sys-shape-corner-medium-default-size);
   --radius-large: var(--md-sys-shape-corner-large-default-size);
   --radius-extra-large: var(--md-sys-shape-corner-extra-large-default-size);
+}
+
+@theme inline {
+  --color-theme-toggle-icon: var(--md-sys-color-primary);
+  --color-theme-toggle-hover: var(--site-theme-toggle-hover);
+  --radius-card: var(--md-sys-shape-corner-medium-default-size);
+}
+
+@utility surface-card {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--card-surface, var(--md-sys-color-surface-container-low));
 }
 
 @utility container {
@@ -372,27 +364,27 @@
 }
 
 @utility inverse-surface {
-  color: var(--md-sys-color-on-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
   background-color: var(--md-sys-color-inverse-surface);
 }
 
 @utility on-inverse-surface {
   color: var(--md-sys-color-inverse-surface);
-  background-color: var(--md-sys-color-on-inverse-surface);
+  background-color: var(--md-sys-color-inverse-on-surface);
 }
 
 @utility inverse-primary {
-  color: var(--md-sys-color-on-inverse-primary);
+  color: var(--md-sys-color-primary);
   background-color: var(--md-sys-color-inverse-primary);
 }
 
 @utility on-inverse-primary {
   color: var(--md-sys-color-inverse-primary);
-  background-color: var(--md-sys-color-on-inverse-primary);
+  background-color: var(--md-sys-color-primary);
 }
 
 @utility surface-tint {
-  background-color: var(--md-sys-color-on-surface-tint);
+  background-color: var(--md-sys-color-surface-tint);
 }
 
 @utility error {
@@ -964,6 +956,11 @@
   .menu-options label {
     cursor: pointer;
   }
+}
+
+.article-code-sample .code-sample {
+  --c-background: var(--color-code-background);
+  --c-foreground: var(--color-on-code-background);
 }
 
 .token-message {

@@ -10,7 +10,7 @@ export function ElevatedCard({ children, className }: CardProps) {
   return (
     <div
       className={cn(
-        "surface-container-low elevation-1 shape-medium hover:elevation-2",
+        "surface-card elevation-1 rounded-card hover:elevation-2",
         className,
       )}
     >

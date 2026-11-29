@@ -118,7 +118,7 @@ function ThemeToggleButton({
       aria-label={label}
       title={label}
       data-theme-toggle-mode={mode}
-      className="group easing-standard duration-short3 flex h-[48px] w-[48px] items-center justify-center rounded-full text-primary-40 transition hover:bg-primary-95 dark:text-primary-80 dark:hover:bg-primary-15"
+      className="group easing-standard duration-short3 flex h-[48px] w-[48px] items-center justify-center rounded-full text-theme-toggle-icon transition hover:bg-theme-toggle-hover"
     >
       {icon ?? <Laptop size={18} />}
     </button>

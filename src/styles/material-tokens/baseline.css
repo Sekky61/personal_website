@@ -14,12 +14,12 @@
  limitations under the License.
 */
 
-@import url("./styles/material-tokens/shape.css");
-@import url("./styles/material-tokens/typography.css");
-@import url("./styles/material-tokens/palette.css");
-@import url("./styles/material-tokens/colors.css");
-@import url("./styles/material-tokens/motion.css");
-@import url("./styles/material-tokens/state.css");
-@import url("./styles/material-tokens/elevation.css");
-@import url("./styles/material-tokens/theme/light.css");
-@import url("./styles/material-tokens/theme/dark.css");
+@import "./shape.css";
+@import "./typography.css";
+@import "./palette.css";
+@import "./colors.css";
+@import "./motion.css";
+@import "./state.css";
+@import "./elevation.css";
+@import "./theme/light.css";
+@import "./theme/dark.css";
