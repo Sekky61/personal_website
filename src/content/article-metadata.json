@@ -7,6 +7,7 @@
     "readingTime": "1 min read",
     "headings": [],
     "summary": "Deploy TanStack Start prerender output from dist/client on Vercel without adding SSR infrastructure.",
+    "titleImage": "/articles/tanstack-start-prerender-vercel/title.webp",
     "tags": [
       "TanStack Start",
       "Vercel",
