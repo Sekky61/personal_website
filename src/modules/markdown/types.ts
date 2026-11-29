@@ -6,6 +6,7 @@ export type Heading = {
 
 export type MarkdownFrontmatter = {
   title?: string;
+  titleBreakAfter?: string;
   published?: boolean;
   releaseDate?: string;
   summary?: string;

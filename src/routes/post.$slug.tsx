@@ -53,6 +53,12 @@ function ArticlePage() {
   }
 
   const Content = article.Content;
+  const title = articlePreview.title;
+  const titleLead = article.titleBreakAfter;
+  const titleSuffix =
+    titleLead && title.startsWith(`${titleLead} `)
+      ? title.slice(titleLead.length + 1)
+      : undefined;
 
   return (
     <article className="article-layout">
@@ -86,7 +92,14 @@ function ArticlePage() {
               ),
             }}
           >
-            {articlePreview.title}
+            {titleSuffix ? (
+              <>
+                {titleLead}{" "}
+                <span className="article-title-secondary">{titleSuffix}</span>
+              </>
+            ) : (
+              title
+            )}
           </h1>
 
           {articlePreview.summary ? (

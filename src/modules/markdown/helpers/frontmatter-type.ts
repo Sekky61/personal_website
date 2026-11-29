@@ -7,6 +7,7 @@ const releaseDateType = type(["string | Date", "=>", toDateString]).to(
 
 export const frontmatterType = type({
   "title?": "string",
+  "titleBreakAfter?": "string > 0",
   "published?": "boolean",
   "releaseDate?": releaseDateType,
   "summary?": "string",

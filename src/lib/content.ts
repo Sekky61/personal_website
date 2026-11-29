@@ -19,6 +19,7 @@ export type ArticlePreview = {
 };
 
 export type Article = ArticlePreview & {
+  titleBreakAfter?: string;
   body: string;
   source: string;
   Content: MdxComponent;
@@ -121,6 +122,9 @@ async function createArticle(
     source: document.source,
     Content: await compileMdx(normalizedBody),
     ...(summary === undefined ? {} : { summary }),
+    ...(frontmatter.titleBreakAfter === undefined
+      ? {}
+      : { titleBreakAfter: frontmatter.titleBreakAfter }),
     ...(frontmatter.titleImage === undefined
       ? {}
       : { titleImage: frontmatter.titleImage }),
