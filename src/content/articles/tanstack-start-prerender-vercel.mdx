@@ -13,15 +13,7 @@ TanStack Start does not always need server infrastructure in production. If your
 
 This is the simplest deployment. With `TanStack Start`, enabling prerendering like this:
 
-```ts
-    // other vite plugins
-    tanstackStart({
-      prerender: {
-        enabled: true,
-      },
-    }),
-    // ...
-```
+<LspCode codeSample="/articles/tanstack-start-prerender-vercel/vite-config.json" />
 
 generates static output into `dist/client/`:
 
@@ -40,38 +32,16 @@ If you also have client-side routes that are not prerendered, you can add an SPA
 
 Use this `vercel.json`:
 
-```json
-{
-  "buildCommand": "bun run build",
-  "outputDirectory": "dist/client",
-  "installCommand": "bun install"
-}
-```
+<LspCode codeSample="/articles/tanstack-start-prerender-vercel/vercel-build-config.json" />
 
 You are basically using Vercel as a CDN and convenient deploy tool.
 
 If you need an SPA fallback for non-prerendered client-only routes, use:
 
-```json
-{
-  "buildCommand": "bun run build",
-  "outputDirectory": "dist/client",
-  "installCommand": "bun install",
-  "rewrites": [
-    {
-      "source": "/((?!assets/|favicon.ico|manifest.json|robots.txt|logo192.png|logo512.png).*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-```
+<LspCode codeSample="/articles/tanstack-start-prerender-vercel/vercel-rewrites.json" />
 
 The deployment flow is:
 
-```bash
-bun install
-bun run build
-vercel
-```
+<LspCode codeSample="/articles/tanstack-start-prerender-vercel/deploy-commands.json" />
 
 That is the whole setup for deploying a prerendered TanStack Start app from `dist/client` on Vercel. One thing I could not get working cleanly yet in this setup is a proper 404 page for unknown routes served through the SPA fallback.

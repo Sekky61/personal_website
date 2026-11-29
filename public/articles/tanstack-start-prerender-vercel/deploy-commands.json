@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    3
+  ],
+  "code": "bun install\nbun run build\nvercel",
+  "hover": [],
+  "tokens": [
+    {"type":"function","line":0,"start_col":0,"end_col":3,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":0,"end_col":3,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":2,"start_col":0,"end_col":6,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

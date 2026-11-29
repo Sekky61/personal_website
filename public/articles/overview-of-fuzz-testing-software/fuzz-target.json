@@ -1,0 +1,34 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    6
+  ],
+  "code": "\n1extern \"C\" int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size) {\n2  DoSomethingInterestingWithMyAPI(Data, Size);\n3  return 0;  // Values other than 0 and -1 are reserved for future use.\n4}\n5",
+  "file_name": "fuzz_target.cc",
+  "hover": [],
+  "tokens": [
+    {"type":"number","line":1,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":1,"start_col":1,"end_col":7,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"string","line":1,"start_col":8,"end_col":11,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":1,"start_col":12,"end_col":15,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":15,"end_col":16,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":16,"end_col":38,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":38,"end_col":39,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":1,"start_col":39,"end_col":44,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":44,"end_col":45,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":1,"start_col":45,"end_col":52,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":52,"end_col":60,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":1,"start_col":60,"end_col":66,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":66,"end_col":72,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":72,"end_col":73,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":2,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":2,"start_col":3,"end_col":34,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":3,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":3,"start_col":3,"end_col":9,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":3,"start_col":10,"end_col":11,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":3,"start_col":14,"end_col":72,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":4,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":5,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

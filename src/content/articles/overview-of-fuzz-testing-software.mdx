@@ -137,14 +137,7 @@ It is primarily designed for fuzzing libraries. When the `-fsanitize=fuzzer,addr
 The function, as shown in the figure below, is the entry point to the fuzz target. Its parameter is an array of bytes in the form of a pointer and length. At compile time, an executable is generated that calls this function. The fuzz target is portable across fuzzers; using multiple fuzzers is even recommended.
 
 fuzz\_target.cc
-```
-
-1extern "C" int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size) {
-2  DoSomethingInterestingWithMyAPI(Data, Size);
-3  return 0;  // Values other than 0 and -1 are reserved for future use.
-4}
-5
-```
+<LspCode codeSample="/articles/overview-of-fuzz-testing-software/fuzz-target.json" />
 
 
 LibFuzzer falls into the category of coverage-guided fuzzers, and as such, it maintains a corpus of inputs. The corpus is stored in a directory where a single file represents one input. The file is named with the input hash for easy retrieval from the logs.
@@ -216,15 +209,7 @@ The core of the vulnerability lies in a missing bounds check before reading from
 
 An attacker sends a short TLS heartbeat packet, which is used to keep the connection open. The contents of the packet are a sequence of bytes and their length. If the length given is greater than the actual length of the sequence, the contents of memory after the buffer is sent back in the packet. The relevant code is attached in figure below.
 
-```
-1n2s(p, payload); // payload includes length
-2pl = p;          // pl is a pointer to buffer
-3
-4// ... more code
-5
-6// memcpy(dest, src, n)
-7memcpy(bp, pl, payload); // payload is controlled by attacker
-```
+<LspCode codeSample="/articles/overview-of-fuzz-testing-software/heartbeat.json" />
 
 
 The fix for the bug was straightforward: adding a simple bounds check by comparing the total packet length and the declared message length.
@@ -237,12 +222,7 @@ A wordexp function path expansion causes the vulnerability when parsing a .gltf 
 
 Shell session
 
-```
-1$ cd tinygltf && make all
-2$ echo '{"images":[{"uri":"a`echo iamhere > poc`"}], "asset":{"version":""}}' > payload.gltf
-3$ ./loader_example payload.gltf
-4$ cat poc
-```
+<LspCode codeSample="/articles/overview-of-fuzz-testing-software/tinygltf-session.json" />
 
 
 The bug has been fixed by removing path expansion in files.
