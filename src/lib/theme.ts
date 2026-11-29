@@ -1,7 +1,6 @@
 export type ThemeMode = "light" | "dark" | "auto";
 
 export const LEGACY_THEME_STORAGE_KEY = "theme";
-export const THEME_COLLECTION_ID = "theme-preferences";
 export const THEME_PREFERENCE_ID = "theme";
 export const THEME_STORAGE_KEY = "personal-website-theme-preferences";
 
@@ -63,6 +62,15 @@ export function getStoredThemeMode(): ThemeMode {
     ) ??
     "auto"
   );
+}
+
+export function setStoredThemeMode(mode: ThemeMode) {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem(LEGACY_THEME_STORAGE_KEY, mode);
+  window.localStorage.removeItem(THEME_STORAGE_KEY);
 }
 
 function getResolvedThemeMode(mode: ThemeMode): "light" | "dark" {

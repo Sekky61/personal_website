@@ -1,15 +1,11 @@
-import { useLiveQuery } from "@tanstack/react-db";
 import { ClientOnly } from "@tanstack/react-router";
 import { Laptop, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { themeCollection } from "#/db-collections";
 import {
   applyThemeMode,
-  getLegacyStoredThemeMode,
   getStoredThemeMode,
-  LEGACY_THEME_STORAGE_KEY,
-  THEME_PREFERENCE_ID,
+  setStoredThemeMode,
   type ThemeMode,
 } from "#/lib/theme";
 
@@ -24,29 +20,11 @@ export default function ThemeToggle() {
 }
 
 function ThemeToggleContent() {
-  const { data: themePreference } = useLiveQuery((q) =>
-    q.from({ themePreference: themeCollection }).findOne(),
-  );
-  const [fallbackMode] = useState<ThemeMode>(() => getStoredThemeMode());
-  const mode = themePreference?.mode ?? fallbackMode;
+  const [mode, setMode] = useState<ThemeMode>(() => getStoredThemeMode());
 
   useEffect(() => {
     applyThemeMode(mode);
   }, [mode]);
-
-  useEffect(() => {
-    if (themePreference) {
-      return;
-    }
-
-    const legacyMode = getLegacyStoredThemeMode();
-    if (!legacyMode) {
-      return;
-    }
-
-    themeCollection.insert({ id: THEME_PREFERENCE_ID, mode: legacyMode });
-    window.localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
-  }, [themePreference]);
 
   useEffect(() => {
     if (mode !== "auto") {
@@ -66,14 +44,8 @@ function ThemeToggleContent() {
     const nextMode: ThemeMode =
       mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
 
-    if (themePreference) {
-      themeCollection.update(THEME_PREFERENCE_ID, (draft) => {
-        draft.mode = nextMode;
-      });
-      return;
-    }
-
-    themeCollection.insert({ id: THEME_PREFERENCE_ID, mode: nextMode });
+    setMode(nextMode);
+    setStoredThemeMode(nextMode);
   }
 
   const label =

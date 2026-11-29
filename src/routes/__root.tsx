@@ -1,8 +1,6 @@
-import { MDXProvider } from "@mdx-js/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import type { QueryClient } from "@tanstack/react-query";
 import {
-  createRootRouteWithContext,
+  createRootRoute,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -11,17 +9,11 @@ import { useState } from "react";
 import { cn } from "#/lib/utils";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { mdxComponents } from "../components/post/blockRendering";
 import ThemeProvider from "../components/ThemeProvider";
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import { APP_DATA } from "../lib/metadata/app-data";
 import appCss from "../styles.css?url";
 
-interface MyRouterContext {
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<MyRouterContext>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
@@ -66,9 +58,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <div className="min-h-screen grid grid-rows-layout">
             <Header />
             <div className="small-container relative px-4 mt-8 md:mt-10">
-              <MDXProvider components={mdxComponents}>
-                <main>{children}</main>
-              </MDXProvider>
+              <main>{children}</main>
             </div>
             <Footer />
           </div>
@@ -82,7 +72,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               name: "Tanstack Router",
               render: <TanStackRouterDevtoolsPanel />,
             },
-            TanStackQueryDevtools,
           ]}
         />
         <Scripts />

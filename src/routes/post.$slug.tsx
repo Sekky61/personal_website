@@ -1,6 +1,8 @@
 import { Suspense, use } from "react";
+import { MDXProvider } from "@mdx-js/react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Pill } from "#/components/Pill";
+import { mdxComponents } from "../components/post/blockRendering";
 import {
   formatDate,
   getArticlePreviewBySlug,
@@ -138,5 +140,9 @@ function LoadedArticle({ slug }: { slug: string }) {
   if (!article) throw notFound();
 
   const Content = article.Content;
-  return <Content />;
+  return (
+    <MDXProvider components={mdxComponents}>
+      <Content />
+    </MDXProvider>
+  );
 }
