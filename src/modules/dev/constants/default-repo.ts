@@ -3,6 +3,7 @@ import type { Repo } from "@modules/portfolio";
 export const defaultRepo: Repo = {
   name: "Component Workshop",
   link: "https://example.com/component-workshop",
+  tier: "S",
   description:
     "An internal sandbox for exercising portfolio cards, checking long descriptions, and tuning presentation details.",
   technologies: ["React", "TanStack Start", "Tailwind CSS"],

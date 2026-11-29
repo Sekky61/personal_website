@@ -17,11 +17,13 @@ export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
     >
       <ElevatedCard
         className="article-transition-panel group flex flex-col md:h-48 md:flex-row"
-        style={
-          post.titleImage
-            ? undefined
-            : { viewTransitionName: postPanelViewTransitionName(post.slug) }
-        }
+        {...(post.titleImage
+          ? {}
+          : {
+              style: {
+                viewTransitionName: postPanelViewTransitionName(post.slug),
+              },
+            })}
       >
         {post.titleImage ? (
           <div className="surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-full md:w-[200px] md:rounded-l-medium md:rounded-r-none">

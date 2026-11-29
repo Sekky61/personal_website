@@ -24,6 +24,7 @@ export const Route = createFileRoute("/post/$slug")({
     return {
       slug: article.slug,
       title: article.title,
+      titleBreakAfter: article.titleBreakAfter,
       published: article.published,
       releaseDate: article.releaseDate,
       summary: article.summary,
