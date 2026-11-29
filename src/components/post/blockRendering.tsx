@@ -124,6 +124,8 @@ function CustomImage({
         {...props}
         alt={alt}
         className={joinClassNames("w-full rounded-[1.5rem]", className)}
+        loading="lazy"
+        decoding="async"
       />
       {alt ? (
         <figcaption className="body-medium mt-3 text-center opacity-80">

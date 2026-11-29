@@ -35,10 +35,11 @@ function HomePage() {
         </div>
         <div className="home-hero-portrait tertiary-container">
           <img
-            src="/img/myFace.png"
+            src="/img/myFace.webp"
             width={700}
             height={700}
             alt="Michal Majer"
+            fetchPriority="high"
           />
         </div>
       </section>

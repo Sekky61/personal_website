@@ -23,7 +23,7 @@
       "updated_at": "2024-09-22T21:19:59Z",
       "language": "Java"
     },
-    "img": "/img/portfolio/riscvsim.png"
+    "img": "/img/portfolio/riscvsim.webp"
   },
   {
     "name": "Nix config",
@@ -36,7 +36,7 @@
       "updated_at": "2024-07-29T16:31:43Z",
       "language": "Lua"
     },
-    "img": "/img/portfolio/nixos.png"
+    "img": "/img/portfolio/nixos.webp"
   },
   {
     "name": "Advent of Code solutions",
@@ -49,7 +49,7 @@
       "updated_at": "2023-07-18T09:08:37Z",
       "language": "Rust"
     },
-    "img": "/img/portfolio/aoc.jpg"
+    "img": "/img/portfolio/aoc.webp"
   },
   {
     "name": "Katana",
@@ -62,7 +62,7 @@
       "updated_at": "2024-09-11T16:37:19Z",
       "language": "TypeScript"
     },
-    "img": "/img/portfolio/katana.png"
+    "img": "/img/portfolio/katana.webp"
   },
   {
     "name": "Volumetric raycaster",
@@ -75,6 +75,6 @@
       "updated_at": "2022-06-15T23:35:34Z",
       "language": "Rust"
     },
-    "img": "/img/portfolio/volumetricraycast.png"
+    "img": "/img/portfolio/volumetricraycast.webp"
   }
 ]

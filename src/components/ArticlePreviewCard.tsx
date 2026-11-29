@@ -42,6 +42,8 @@ export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
                 src={post.titleImage}
                 className="h-full w-full object-cover object-center"
                 alt={post.summary ?? post.title}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

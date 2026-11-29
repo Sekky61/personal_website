@@ -17,6 +17,8 @@ export function RepositoryCard({ repo }: { repo: Repo }) {
               src={repo.img}
               alt={repo.name}
               className="h-full w-full object-cover rounded-xl"
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             <div className="headline-small px-4 text-center font-semibold">
