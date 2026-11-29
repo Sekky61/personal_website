@@ -22,6 +22,11 @@
   --text-lg: 20px;
   --text-lg--line-height: 1.5;
 
+  --corner-shape-default: squircle;
+
+  --text-hero-catchphrase: clamp(1rem, 2.5vw, 1.3125rem);
+  --text-hero-catchphrase--line-height: 1.25;
+
   --color-code-background: #1f1f1f;
   --color-on-code-background: #ccc;
 
@@ -798,7 +803,7 @@
   * {
     @apply border-surface-variant;
 
-    corner-shape: squircle;
+    corner-shape: var(--corner-shape-default);
   }
 
   ::marker {
@@ -1005,5 +1010,172 @@
 @supports (text-box-trim: trim-both) {
   .text-trim {
     text-box: trim-both cap alphabetic;
+  }
+}
+
+@layer components {
+  .home-hero {
+    --home-hero-name-size: clamp(3.25rem, 10vw, 7rem);
+    --home-hero-greeting-size: clamp(1.75rem, 4vw, 3rem);
+    --home-hero-greeting-line: calc(var(--home-hero-greeting-size) * 1.05);
+    --home-hero-intro-padding: clamp(1.5rem, 5vw, 3.25rem);
+    --home-hero-portrait-padding: clamp(0.875rem, 3vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .home-hero-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    border-radius: 4.5rem 4.5rem 1.375rem 4.5rem;
+    padding: var(--home-hero-intro-padding);
+  }
+
+  .home-hero-intro h1 {
+    font-size: var(--home-hero-greeting-size);
+    line-height: var(--home-hero-greeting-line);
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero-name {
+    display: table;
+    font-family: var(--font-sedgwick-ave), cursive;
+    font-size: var(--home-hero-name-size);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.075em;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.09em;
+  }
+
+  .home-hero-portrait {
+    --portrait-mask-rest: inset(0 round 50%);
+    align-self: start;
+    border-radius: 1.5rem 5.25rem 5.25rem 5.25rem;
+    padding: var(--home-hero-portrait-padding);
+  }
+
+  .home-hero-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    clip-path: var(--portrait-mask-rest);
+  }
+
+  @media (width >= 40rem) {
+    .home-hero-intro {
+      padding-block-end: calc(var(--home-hero-intro-padding) - 0.875rem);
+    }
+
+    .home-hero-portrait {
+      /* Share the top edge of the photo with the name's line box. */
+      margin-block-start: calc(
+        var(--home-hero-intro-padding) + var(--home-hero-greeting-line) -
+          var(--home-hero-portrait-padding)
+      );
+    }
+  }
+
+  .home-hero-catchphrase {
+    display: grid;
+    align-items: center;
+    min-block-size: 3rem;
+    max-inline-size: min(100%, 27ch);
+    margin-block-start: 1.75rem;
+    cursor: pointer;
+    font-size: var(--text-hero-catchphrase);
+    font-weight: 650;
+    line-height: var(--text-hero-catchphrase--line-height);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero-catchphrase > span:not(.sr-only) {
+    grid-area: 1 / 1;
+  }
+
+  .home-hero-catchphrase:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  @media (hover: hover) {
+    .home-hero-name:hover,
+    .home-hero-catchphrase:hover .home-hero-catchphrase-text {
+      text-decoration-line: underline;
+    }
+
+    @supports (clip-path: shape(from 0% 0%, line to 100% 100%, close)) {
+      .home-hero-portrait {
+        /* Matching curves let the circular crop morph into four overlapping lobes. */
+        --portrait-mask-rest: shape(
+          from 50% 0%,
+          curve to 85.36% 14.64% with 63.26% 0% / 75.98% 5.27%,
+          curve to 100% 50% with 94.73% 24.02% / 100% 36.74%,
+          curve to 85.36% 85.36% with 100% 63.26% / 94.73% 75.98%,
+          curve to 50% 100% with 75.98% 94.73% / 63.26% 100%,
+          curve to 14.64% 85.36% with 36.74% 100% / 24.02% 94.73%,
+          curve to 0% 50% with 5.27% 75.98% / 0% 63.26%,
+          curve to 14.64% 14.64% with 0% 36.74% / 5.27% 24.02%,
+          curve to 50% 0% with 24.02% 5.27% / 36.74% 0%,
+          close
+        );
+        --portrait-mask-hover: shape(
+          from 50% 12.86%,
+          curve to 92.09% 7.91% with 59.14% -2% / 79.76% -4.43%,
+          curve to 87.14% 50% with 104.43% 20.24% / 102% 40.86%,
+          curve to 92.09% 92.09% with 102% 59.14% / 104.43% 79.76%,
+          curve to 50% 87.14% with 79.76% 104.43% / 59.14% 102%,
+          curve to 7.91% 92.09% with 40.86% 102% / 20.24% 104.43%,
+          curve to 12.86% 50% with -4.43% 79.76% / -2% 59.14%,
+          curve to 7.91% 7.91% with -2% 40.86% / -4.43% 20.24%,
+          curve to 50% 12.86% with 20.24% -4.43% / 40.86% -2%,
+          close
+        );
+      }
+
+      .home-hero-portrait:hover img,
+      .home-hero:has(.home-hero-name:hover) .home-hero-portrait img {
+        clip-path: var(--portrait-mask-hover);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero-portrait img {
+      transition: clip-path var(--md-sys-motion-duration-350) ease-out;
+    }
+
+    .home-hero-catchphrase-text {
+      animation: home-hero-reveal 180ms ease-out;
+    }
+  }
+
+  @media (width < 40rem) {
+    .home-hero {
+      --home-hero-name-size: clamp(3.25rem, 15vw, 4.75rem);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-hero-intro {
+      inline-size: min(30rem, 100% - clamp(0rem, (100vw - 21rem) * 0.35, 4.5rem));
+    }
+
+    .home-hero-portrait {
+      inline-size: 72%;
+      justify-self: end;
+    }
+
+    .home-hero-catchphrase {
+      margin-block-start: 1.5rem;
+    }
+  }
+
+  @keyframes home-hero-reveal {
+    from { opacity: 0; }
   }
 }

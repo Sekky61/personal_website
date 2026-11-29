@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const catchPhrases = [
   "Coconut connoisseur by day, code wizard by night!",
@@ -12,18 +12,29 @@ const catchPhrases = [
 ];
 
 export function Catchphrase() {
-  const [phrase, setPhrase] = useState("");
-
-  useEffect(() => {
-    const randomPhrase =
-      catchPhrases[Math.floor(Math.random() * catchPhrases.length)];
-
-    setPhrase(randomPhrase);
-  }, []);
+  const [turn, setTurn] = useState(0);
+  const phrase = catchPhrases[turn % catchPhrases.length];
 
   return (
-    <div className="tertiary-container font-slanted ml-8 min-w-16 rounded-bl-xl p-4 text-2xl font-semibold">
-      {phrase}
-    </div>
+    <>
+      <button
+        type="button"
+        className="home-hero-catchphrase"
+        onClick={() => setTurn((current) => current + 1)}
+      >
+        {catchPhrases.map((candidate) => (
+          <span key={candidate} aria-hidden="true" className="invisible">
+            {candidate}
+          </span>
+        ))}
+        <span key={turn} className="home-hero-catchphrase-text">
+          {phrase}
+        </span>
+        <span className="sr-only">. Show next catchphrase.</span>
+      </button>
+      <span role="status" className="sr-only">
+        {turn > 0 ? phrase : ""}
+      </span>
+    </>
   );
 }

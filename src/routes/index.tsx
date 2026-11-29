@@ -26,23 +26,22 @@ function HomePage() {
 
   return (
     <>
-      <div className="mb-12 flex flex-col-reverse items-stretch justify-stretch md:flex-row">
-        <div>
-          <div className="primary-container rounded-b-xl p-4 text-5xl font-semibold text-nowrap md:rounded-xl md:rounded-r-none">
-            Hi, I&apos;m Michal.
-          </div>
+      <section className="home-hero mb-12" aria-labelledby="home-greeting">
+        <div className="home-hero-intro primary-container">
+          <h1 id="home-greeting">
+            Hi, I&apos;m <span className="home-hero-name">Michal.</span>
+          </h1>
           <Catchphrase />
         </div>
-        <div className="primary-container flex w-full items-center justify-center rounded-t-3xl p-4 md:rounded-3xl md:rounded-tl-none">
+        <div className="home-hero-portrait tertiary-container">
           <img
             src="/img/myFace.png"
-            width={500}
-            height={500}
-            className="rounded-lg"
-            alt="Michal Majer portrait"
+            width={700}
+            height={700}
+            alt="Michal Majer"
           />
         </div>
-      </div>
+      </section>
 
       <section className="latest-posts">
         <h2 className="display-medium mb-5 font-semibold">Latest posts</h2>
