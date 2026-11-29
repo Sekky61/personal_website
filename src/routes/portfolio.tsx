@@ -10,18 +10,22 @@ export const Route = createFileRoute("/portfolio")({
       },
     ],
   }),
-  loader: () => getRepositoriesByTiers(),
+  loader: () => {
+    const projectsResult = getRepositoriesByTiers();
+
+    if (projectsResult.isErr()) {
+      throw new Error(projectsResult.error.message, {
+        cause: projectsResult.error,
+      });
+    }
+
+    return projectsResult.value;
+  },
   component: Portfolio,
 });
 
 function Portfolio() {
-  const projectsResult = Route.useLoaderData();
-
-  if (projectsResult.isErr()) {
-    throw new Error(projectsResult.error.message, projectsResult.error);
-  }
-
-  const projectsByTiers = projectsResult.value;
+  const projectsByTiers = Route.useLoaderData();
 
   return (
     <>
