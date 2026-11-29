@@ -3,8 +3,11 @@ import subprocess
 from pathlib import Path
 
 
-output_path = Path(__file__).resolve().parents[1] / "public/articles/keybinds/title.webp"
+article_slug = Path(__file__).parent.name
+output_path = Path(__file__).resolve().parents[4] / "public" / "articles" / article_slug / "title.webp"
+output_path.parent.mkdir(parents=True, exist_ok=True)
 size = 1024
+# Requires ImageMagick with SVG and WebP support.
 # NixOS snowflake geometry, adapted from the official white logo (CC-BY):
 # https://brand.nixos.org/logos/nixos-logo-white-flat-white-regular-horizontal-recommended.svg
 flake_polygons = [
