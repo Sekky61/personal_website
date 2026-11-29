@@ -1,6 +1,11 @@
+import { Suspense, use } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Pill } from "#/components/Pill";
-import { formatDate, getArticleBySlug } from "../lib/content";
+import {
+  formatDate,
+  getArticlePreviewBySlug,
+  loadArticleBySlug,
+} from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
 import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
 import { postTitleImageViewTransitionName } from "../modules/view-transitions/helpers/post-title-image-view-transition-name";
@@ -8,7 +13,7 @@ import { postTitleViewTransitionName } from "../modules/view-transitions/helpers
 
 export const Route = createFileRoute("/post/$slug")({
   loader: ({ params }) => {
-    const article = getArticleBySlug(params.slug);
+    const article = getArticlePreviewBySlug(params.slug);
 
     if (!article) {
       throw notFound();
@@ -46,15 +51,8 @@ export const Route = createFileRoute("/post/$slug")({
 
 function ArticlePage() {
   const articlePreview = Route.useLoaderData();
-  const article = getArticleBySlug(articlePreview.slug);
-
-  if (!article) {
-    throw notFound();
-  }
-
-  const Content = article.Content;
   const title = articlePreview.title;
-  const titleLead = article.titleBreakAfter;
+  const titleLead = articlePreview.titleBreakAfter;
   const titleSuffix =
     titleLead && title.startsWith(`${titleLead} `)
       ? title.slice(titleLead.length + 1)
@@ -126,8 +124,19 @@ function ArticlePage() {
       </header>
 
       <div className="article-content">
-        <Content />
+        <Suspense fallback={<p>Loading article…</p>}>
+          <LoadedArticle slug={articlePreview.slug} />
+        </Suspense>
       </div>
     </article>
   );
+}
+
+function LoadedArticle({ slug }: { slug: string }) {
+  const article = use(loadArticleBySlug(slug));
+
+  if (!article) throw notFound();
+
+  const Content = article.Content;
+  return <Content />;
 }
