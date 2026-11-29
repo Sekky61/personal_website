@@ -193,6 +193,7 @@
     "readingTime": "17 min read",
     "headings": [],
     "summary": "Learn about fuzzing and it's usefulness in automated testing",
+    "titleImage": "/articles/fuzz/title.webp",
     "tags": [
       "Security Testing",
       "Fuzzing",
