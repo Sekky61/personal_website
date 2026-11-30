@@ -14,7 +14,8 @@
     "story": {
       "context": "Master's thesis · Processor simulation",
       "contribution": "I worked across the Java simulator and Next.js interface as part of my master's thesis.",
-      "purpose": "Processor execution is hard to follow from code alone. A visual simulation makes the processor itself the subject of study."
+      "purpose": "Processor execution is hard to follow from code alone. A visual simulation makes the processor itself the subject of study.",
+      "headline": "Making processor execution visible"
     }
   },
   {
@@ -28,7 +29,8 @@
     "story": {
       "context": "Personal project · Shared restaurant notebook",
       "contribution": "I built the app with TanStack Start and React, using Convex for its shared data.",
-      "purpose": "It keeps places to try and memories of past visits together, so choosing where to eat can start with your own notes."
+      "purpose": "It keeps places to try and memories of past visits together, so choosing where to eat can start with your own notes.",
+      "headline": "A notebook for the next place to eat"
     }
   },
   {
@@ -48,7 +50,8 @@
     "story": {
       "context": "Bachelor's thesis · Computer graphics",
       "contribution": "For my bachelor's thesis, I implemented the volume renderer in Rust.",
-      "purpose": "Rendering volumetric data makes its internal structure visible in an image."
+      "purpose": "Rendering volumetric data makes its internal structure visible in an image.",
+      "headline": "Seeing inside volumetric data"
     }
   },
   {

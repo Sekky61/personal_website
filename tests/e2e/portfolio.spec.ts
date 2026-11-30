@@ -17,7 +17,7 @@ test('portfolio projects have one clearly named repository link each', async ({ 
   await expect(featured).toHaveAccessibleName(/RISC-V simulator/)
   await expect(featured).toHaveAttribute('href', 'https://github.com/Sekky61/riscv-sim')
   await expect(featured).toHaveAttribute('target', '_blank')
-  await expect(featured.getByRole('heading', { level: 3 })).toHaveText('RISC-V simulator')
+  await expect(featured.getByRole('heading', { level: 2 })).toHaveText('RISC-V simulator')
   await featured.focus()
   await expect(featured).toHaveCSS('outline-style', 'solid')
   await page.keyboard.press('Tab')
@@ -41,16 +41,13 @@ test('portfolio cards fit a narrow viewport and keep their images and copy reada
 })
 
 
-test('portfolio separates project stories from the compact collection', async ({ page }) => {
+test('project context stays outside the original project cards', async ({ page }) => {
   await page.goto('/portfolio')
 
-  const selected = page.getByRole('region', { name: 'Selected work' })
-  const more = page.getByRole('region', { name: 'More projects' })
-  await expect(selected.locator('.repository-card')).toHaveCount(3)
-  await expect(more.locator('.repository-card')).toHaveCount(4)
-  for (const project of await selected.locator('.repository-card').all()) {
-    await expect(project.getByRole('term')).toHaveText(['My contribution', 'Why I built it'])
-  }
-  await expect(selected.getByText('Private project · No public demo or source')).toBeVisible()
-  await expect(more.getByRole('heading', { name: 'Nix config' })).toBeVisible()
+  const main = page.getByRole('main')
+  await expect(main.locator('.portfolio-project-context')).toHaveCount(3)
+  await expect(main.locator('.repository-card .portfolio-project-context')).toHaveCount(0)
+  await expect(main.locator('.repository-card dl')).toHaveCount(0)
+  await expect(main.locator('.portfolio-project-context').getByText('Private project')).toBeVisible()
+  await expect(main.getByRole('region', { name: 'More projects' }).locator('.repository-card')).toHaveCount(4)
 })

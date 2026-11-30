@@ -1,6 +1,7 @@
 import { getRepositoriesByTiers, RepositoryCard } from "@modules/portfolio";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageTitle } from "../lib/metadata/page-title";
+import { ProjectContext } from "../modules/portfolio/ProjectContext";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -31,43 +32,46 @@ function Portfolio() {
 
   return (
     <div className="portfolio">
-      <header className="portfolio-intro">
-        <p className="portfolio-eyebrow">Portfolio</p>
-        <h1 className="display-medium">
-          Software for everyday life.
-          <br />
-          And a look under the hood.
-        </h1>
-        <p className="portfolio-lede">
-          I build personal tools and explore how computers work. Here are a few
-          projects in depth, followed by more of my work.
+      <header className="portfolio-page-intro">
+        <div>
+          <p className="portfolio-project-label">
+            Personal projects & thesis work
+          </p>
+          <h1 className="display-large">My portfolio</h1>
+        </div>
+        <p>
+          Tools I use in everyday life, and projects that explore how computers
+          work. A closer look at three of them, then more to browse.
         </p>
       </header>
-      <section aria-labelledby="selected-projects">
-        <div className="portfolio-section-heading">
-          <h2 id="selected-projects" className="headline-medium">
-            Selected work
-          </h2>
-          <p>Personal projects and thesis work</p>
+      {featured && (
+        <section className="portfolio-lead">
+          <RepositoryCard repo={featured} heading="h2" featured />
+          <ProjectContext repo={featured} />
+        </section>
+      )}
+      {selected.length > 0 && (
+        <div className="portfolio-stories">
+          {selected.map((repo) => (
+            <section className="portfolio-project" key={repo.link ?? repo.name}>
+              <div className="portfolio-project-card">
+                <RepositoryCard repo={repo} heading="h2" />
+              </div>
+              <ProjectContext repo={repo} />
+            </section>
+          ))}
         </div>
-        {featured && <RepositoryCard repo={featured} heading="h3" featured />}
-        {selected.length > 0 && (
-          <ul className="portfolio-grid portfolio-grid-selected">
-            {selected.map((repo) => (
-              <li key={repo.link ?? repo.name}>
-                <RepositoryCard repo={repo} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      )}
       {otherProjects.length > 0 && (
-        <section className="portfolio-more" aria-labelledby="more-projects">
-          <div className="portfolio-section-heading">
-            <h2 id="more-projects" className="headline-medium">
+        <section
+          className="portfolio-collection"
+          aria-labelledby="more-projects"
+        >
+          <div className="portfolio-collection-heading">
+            <h2 id="more-projects" className="headline-large">
               More projects
             </h2>
-            <p>Tools, experiments, and the site you are reading</p>
+            <p>Configurations, experiments, and this website.</p>
           </div>
           <ul className="portfolio-grid">
             {otherProjects.map((repo) => (
