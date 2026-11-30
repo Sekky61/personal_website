@@ -15,6 +15,9 @@ export function RepositoryCard({
   featured?: boolean;
   showDescription?: boolean;
 }) {
+  const tags = repo.preAi
+    ? [...repo.technologies, "pre-ai"]
+    : repo.technologies;
   const titleId = useId();
   const destinationId = useId();
   const isGithub = repo.link?.startsWith("https://github.com/");
@@ -61,11 +64,8 @@ export function RepositoryCard({
         {showDescription && (
           <p className="repository-description">{repo.description}</p>
         )}
-        {repo.technologies.length > 0 && (
-          <Pills
-            texts={repo.technologies}
-            variant={featured ? "contrast" : "default"}
-          />
+        {tags.length > 0 && (
+          <Pills texts={tags} variant={featured ? "contrast" : "default"} />
         )}
         {repo.link && (
           <div className="repository-destination">

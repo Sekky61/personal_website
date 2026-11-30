@@ -56,7 +56,7 @@ test('project context stays outside the original project cards', async ({ page }
 })
 
 
-test('pre-ai tags identify the older projects outside their cards', async ({ page }) => {
+test('pre-ai tags sit with the technology tags in their project cards', async ({ page }) => {
   await page.goto('/portfolio')
 
   const main = page.getByRole('main')
@@ -66,9 +66,13 @@ test('pre-ai tags identify the older projects outside their cards', async ({ pag
     const project = name === 'Katana' || name === 'Advent of Code solutions'
       ? main.getByRole('listitem').filter({ has: heading })
       : main.locator('section').filter({ has: heading })
-    await expect(project.getByText('pre-ai', { exact: true })).toBeVisible()
+    const card = project.locator('.repository-card')
+    const tagGroup = card.locator('.repository-details > div').filter({ has: page.getByText('pre-ai', { exact: true }) })
+    await expect(tagGroup.getByText('pre-ai', { exact: true })).toBeVisible()
+    await expect(tagGroup.locator(':scope > span')).toHaveCount(name === 'RISC-V simulator' || name === 'Katana' ? 4 : name === 'Volumetric raycaster' ? 3 : 2)
   }
-  await expect(main.locator('.repository-card').getByText('pre-ai', { exact: true })).toHaveCount(0)
+  await expect(main.locator('.repository-card').getByText('pre-ai', { exact: true })).toHaveCount(4)
+  await expect(main.locator('.portfolio-project-context').getByText('pre-ai', { exact: true })).toHaveCount(0)
 })
 
 
