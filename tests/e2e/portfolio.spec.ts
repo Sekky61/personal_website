@@ -45,7 +45,7 @@ test('project context stays outside the original project cards', async ({ page }
   await page.goto('/portfolio')
 
   const main = page.getByRole('main')
-  await expect(main.locator('.portfolio-project-context')).toHaveCount(4)
+  await expect(main.locator('.portfolio-project-context')).toHaveCount(3)
   await expect(main.locator('.repository-card .portfolio-project-context')).toHaveCount(0)
   const nixStory = main.locator('.portfolio-project').filter({ has: page.getByRole('heading', { name: 'Nix config', exact: true }) })
   await expect(nixStory.locator('.portfolio-project-context')).toBeVisible()
@@ -79,7 +79,9 @@ test('hero keeps its original content and supporting cards keep titles and techn
   await expect(heroCard.getByRole('heading', { name: 'RISC-V simulator' })).toBeVisible()
   await expect(heroCard.locator('.repository-description')).toHaveCount(1)
   await expect(heroCard.getByText('Java', { exact: true })).toBeVisible()
-  await expect(heroCard.locator('.repository-preview img')).toHaveCSS('object-fit', 'contain')
+  await expect(hero.locator('.portfolio-project-context')).toHaveCount(0)
+  await expect(page.getByRole('main').getByText('Computer graphics', { exact: true })).toHaveCount(1)
+  await expect(heroCard.locator('.repository-preview img')).toHaveCSS('object-fit', 'cover')
   for (const [name, technology] of [['Life organizer', 'Convex'], ['Nix config', 'Nix'], ['Volumetric raycaster', 'Rust']]) {
     const project = page.getByRole('region', { name, exact: true })
     const card = project.locator('.repository-card')

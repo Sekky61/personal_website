@@ -1,13 +1,7 @@
 import { PreAiTag } from "./PreAiTag";
 import type { Repo } from "./repo";
 
-export function ProjectContext({
-  repo,
-  includeDescription = true,
-}: {
-  repo: Repo;
-  includeDescription?: boolean;
-}) {
+export function ProjectContext({ repo }: { repo: Repo }) {
   if (!repo.story) return null;
 
   return (
@@ -16,9 +10,7 @@ export function ProjectContext({
         <span>{repo.story.context}</span>
         {repo.preAi && <PreAiTag />}
       </p>
-      {includeDescription && (
-        <p className="portfolio-project-description">{repo.description}</p>
-      )}
+      <p className="portfolio-project-description">{repo.description}</p>
       {repo.story.detail && (
         <p className="portfolio-project-purpose">{repo.story.detail}</p>
       )}

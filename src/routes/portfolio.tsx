@@ -41,8 +41,12 @@ function Portfolio() {
       </header>
       {featured && (
         <section className="portfolio-lead" aria-label={featured.name}>
+          {featured.preAi && (
+            <div className="portfolio-project-tags">
+              <PreAiTag />
+            </div>
+          )}
           <RepositoryCard repo={featured} heading="h2" featured />
-          <ProjectContext repo={featured} includeDescription={false} />
         </section>
       )}
       {selected.length > 0 && (

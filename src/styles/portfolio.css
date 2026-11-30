@@ -244,6 +244,12 @@
     font-size: clamp(1.875rem, 4vw, 3.125rem);
   }
 
+  .repository-card[data-featured] .repository-preview img {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+  }
+
   .repository-description {
     margin: 0;
     line-height: 1.5;
@@ -387,10 +393,6 @@
     line-height: 1.65;
   }
 
-  .portfolio-lead > .portfolio-project-context {
-    margin-block-start: 1.5rem;
-  }
-
   .portfolio-stories {
     display: grid;
     gap: clamp(2.5rem, 6vw, 5rem);
@@ -432,11 +434,6 @@
   }
 
   @container (min-width: 44rem) {
-    .portfolio-lead > .portfolio-project-context {
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem clamp(2rem, 5cqi, 4rem);
-    }
-
     .portfolio-project {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(2rem, 5cqi, 4rem);
