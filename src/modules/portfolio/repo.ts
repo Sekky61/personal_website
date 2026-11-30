@@ -20,6 +20,13 @@ export const RepoSchema = z.object({
     .string()
     .regex(/^#[0-9a-f]{6}$/i)
     .optional(),
+  story: z
+    .object({
+      context: z.string().nonempty(),
+      contribution: z.string().nonempty(),
+      purpose: z.string().nonempty(),
+    })
+    .optional(),
   githubData: RepoGithubDataSchema.optional(),
 });
 

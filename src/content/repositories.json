@@ -10,7 +10,26 @@
       "updated_at": "2024-09-22T21:19:59Z",
       "language": "Java"
     },
-    "img": "/img/portfolio/riscvsim.webp"
+    "img": "/img/portfolio/riscvsim.webp",
+    "story": {
+      "context": "Master's thesis · Processor simulation",
+      "contribution": "I worked across the Java simulator and Next.js interface as part of my master's thesis.",
+      "purpose": "Processor execution is hard to follow from code alone. A visual simulation makes the processor itself the subject of study."
+    }
+  },
+  {
+    "name": "Life organizer",
+    "link": null,
+    "tier": "S",
+    "description": "A private, shared restaurant notebook for saving places, logging visits, and keeping ratings and notes.",
+    "technologies": ["TanStack Start", "React", "Convex"],
+    "img": "/img/portfolio/life-organizer.webp",
+    "imageAccent": "#f8f8f8",
+    "story": {
+      "context": "Personal project · Shared restaurant notebook",
+      "contribution": "I built the app with TanStack Start and React, using Convex for its shared data.",
+      "purpose": "It keeps places to try and memories of past visits together, so choosing where to eat can start with your own notes."
+    }
   },
   {
     "name": "Volumetric raycaster",
@@ -25,12 +44,17 @@
     },
     "img": "/img/portfolio/volumetricraycast.webp",
     "imageKind": "render",
-    "imageAccent": "#709378"
+    "imageAccent": "#709378",
+    "story": {
+      "context": "Bachelor's thesis · Computer graphics",
+      "contribution": "For my bachelor's thesis, I implemented the volume renderer in Rust.",
+      "purpose": "Rendering volumetric data makes its internal structure visible in an image."
+    }
   },
   {
     "name": "Nix config",
     "link": "https://github.com/Sekky61/nix-config",
-    "tier": "S",
+    "tier": "A",
     "description": "The NixOS configuration I use to set up my own computer.",
     "technologies": ["Nix", "Bash"],
     "githubData": {
@@ -56,15 +80,6 @@
     "img": "/assets/mm_small.svg",
     "imageKind": "monogram",
     "imageAccent": "#74bec4"
-  },
-  {
-    "name": "Life organizer",
-    "link": null,
-    "tier": "S",
-    "description": "A private, shared restaurant notebook for saving places, logging visits, and keeping ratings and notes.",
-    "technologies": ["TanStack Start", "React", "Convex"],
-    "img": "/img/portfolio/life-organizer.webp",
-    "imageAccent": "#f8f8f8"
   },
   {
     "name": "Katana",

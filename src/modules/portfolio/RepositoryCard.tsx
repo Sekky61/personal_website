@@ -27,6 +27,7 @@ export function RepositoryCard({
         : {})}
       className="repository-card"
       data-featured={featured || undefined}
+      data-story={Boolean(repo.story) || undefined}
       style={style}
       aria-labelledby={repo.link ? `${titleId} ${destinationId}` : titleId}
     >
@@ -53,15 +54,35 @@ export function RepositoryCard({
         )}
       </div>
       <div className="repository-details">
+        {repo.story && (
+          <p className="repository-context">{repo.story.context}</p>
+        )}
         <Heading id={titleId} className="repository-title">
           {repo.name}
         </Heading>
         <p className="repository-description">{repo.description}</p>
+        {repo.story && (
+          <dl className="repository-story">
+            <div>
+              <dt>My contribution</dt>
+              <dd>{repo.story.contribution}</dd>
+            </div>
+            <div>
+              <dt>Why I built it</dt>
+              <dd>{repo.story.purpose}</dd>
+            </div>
+          </dl>
+        )}
         {repo.technologies.length > 0 && (
           <Pills
             texts={repo.technologies}
             variant={featured ? "contrast" : "default"}
           />
+        )}
+        {!repo.link && (
+          <p className="repository-private">
+            Private project · No public demo or source
+          </p>
         )}
         {repo.link && (
           <div className="repository-destination">
