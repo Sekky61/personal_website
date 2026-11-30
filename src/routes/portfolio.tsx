@@ -33,16 +33,8 @@ function Portfolio() {
   return (
     <div className="portfolio">
       <header className="portfolio-page-intro">
-        <div>
-          <p className="portfolio-project-label">
-            Personal projects & thesis work
-          </p>
-          <h1 className="display-large">My portfolio</h1>
-        </div>
-        <p>
-          Tools I use in everyday life, and projects that explore how computers
-          work. Selected projects in detail, then more to browse.
-        </p>
+        <p className="portfolio-project-label">Personal projects & thesis work</p>
+        <h1 className="display-large">My portfolio</h1>
       </header>
       {featured && (
         <section className="portfolio-lead">
