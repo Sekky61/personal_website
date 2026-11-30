@@ -24,9 +24,7 @@ export const RepoSchema = z.object({
   story: z
     .object({
       context: z.string().nonempty(),
-      headline: z.string().nonempty(),
-      contribution: z.string().nonempty(),
-      purpose: z.string().nonempty(),
+      detail: z.string().nonempty().optional(),
     })
     .optional(),
   githubData: RepoGithubDataSchema.optional(),

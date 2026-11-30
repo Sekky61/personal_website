@@ -6,10 +6,10 @@ test('portfolio projects have one clearly named repository link each', async ({ 
   const main = page.getByRole('main')
   const projects = main.getByRole('link', { name: /view repository.*opens in a new tab/i })
   await expect(projects).toHaveCount(6)
-  const lifeOrganizer = main.getByRole('article', { name: 'Life organizer' })
+  const lifeOrganizer = main.getByRole('region', { name: 'Life organizer' })
   await expect(lifeOrganizer).toBeVisible()
   await expect(lifeOrganizer.getByRole('link')).toHaveCount(0)
-  await expect(lifeOrganizer.locator('.repository-preview > img')).toHaveAttribute(
+  await expect(lifeOrganizer.locator('.portfolio-project-preview > img')).toHaveAttribute(
     'src',
     '/img/portfolio/life-organizer.webp',
   )
@@ -17,7 +17,7 @@ test('portfolio projects have one clearly named repository link each', async ({ 
   await expect(featured).toHaveAccessibleName(/RISC-V simulator/)
   await expect(featured).toHaveAttribute('href', 'https://github.com/Sekky61/riscv-sim')
   await expect(featured).toHaveAttribute('target', '_blank')
-  await expect(featured.getByRole('heading', { level: 2 })).toHaveText('RISC-V simulator')
+  await expect(main.getByRole('region', { name: 'RISC-V simulator' }).getByRole('heading', { level: 2 })).toHaveText('RISC-V simulator')
   await featured.focus()
   await expect(featured).toHaveCSS('outline-style', 'solid')
   await page.keyboard.press('Tab')
@@ -29,11 +29,11 @@ test('portfolio cards fit a narrow viewport and keep their images and copy reada
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/portfolio')
 
-  const projects = page.getByRole('main').locator('.repository-card')
+  const projects = page.getByRole('main').locator('.repository-card, .portfolio-project-preview')
   await expect(projects).toHaveCount(7)
   for (const project of await projects.all()) {
     await project.scrollIntoViewIfNeeded()
-    const image = project.locator('.repository-preview > img')
+    const image = project.locator('.repository-preview > img, .portfolio-project-preview > img, :scope > img')
     await expect.poll(() => image.evaluate((image) => image instanceof HTMLImageElement ? image.naturalWidth : 0)).toBeGreaterThan(0)
   }
 
@@ -69,4 +69,16 @@ test('pre-ai tags identify the older projects outside their cards', async ({ pag
     await expect(project.getByText('pre-ai', { exact: true })).toBeVisible()
   }
   await expect(main.locator('.repository-card').getByText('pre-ai', { exact: true })).toHaveCount(0)
+})
+
+
+test('featured projects show their text once beside an image that fills the lead preview', async ({ page }) => {
+  await page.goto('/portfolio')
+  for (const name of ['RISC-V simulator', 'Life organizer', 'Nix config', 'Volumetric raycaster']) {
+    const project = page.getByRole('region', { name, exact: true })
+    await expect(project.getByRole('heading', { name, exact: true })).toHaveCount(1)
+    await expect(project.locator('.portfolio-project-preview')).toHaveText('')
+  }
+  await expect(page.locator('.portfolio-lead .portfolio-project-preview img')).toHaveCSS('object-fit', 'cover')
+  await expect(page.getByRole('region', { name: 'More projects' }).locator('.repository-card .repository-description')).toHaveCount(3)
 })

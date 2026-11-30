@@ -13,9 +13,7 @@
     "img": "/img/portfolio/riscvsim.webp",
     "story": {
       "context": "Master's thesis · Processor simulation",
-      "contribution": "I worked across the Java simulator and Next.js interface as part of my master's thesis.",
-      "purpose": "Processor execution is hard to follow from code alone. A visual simulation makes the processor itself the subject of study.",
-      "headline": "Making processor execution visible"
+      "detail": "The web interface lets you change the processor configuration, run C or assembly programs, and inspect performance metrics."
     },
     "preAi": true
   },
@@ -28,10 +26,7 @@
     "img": "/img/portfolio/life-organizer.webp",
     "imageAccent": "#f8f8f8",
     "story": {
-      "context": "Personal project · Shared restaurant notebook",
-      "contribution": "I built the app with TanStack Start and React, using Convex for its shared data.",
-      "purpose": "It keeps places to try and memories of past visits together, so choosing where to eat can start with your own notes.",
-      "headline": "A notebook for the next place to eat"
+      "context": "Personal project · Shared restaurant notebook"
     }
   },
   {
@@ -50,9 +45,7 @@
     "imageAccent": "#111a28",
     "story": {
       "context": "Personal tooling · NixOS",
-      "headline": "My everyday system, defined in Nix",
-      "contribution": "I maintain the NixOS configuration I use to set up my own computer, working with Nix and Bash.",
-      "purpose": "Keeping the system setup in code makes it inspectable and repeatable. This is the Linux and system configuration side of my work."
+      "detail": "The configuration covers my Hyprland desktop and keybindings, Neovim, Borg backups, and secrets managed with sops-nix."
     }
   },
   {
@@ -71,9 +64,7 @@
     "imageAccent": "#709378",
     "story": {
       "context": "Bachelor's thesis · Computer graphics",
-      "contribution": "For my bachelor's thesis, I implemented the volume renderer in Rust.",
-      "purpose": "Rendering volumetric data makes its internal structure visible in an image.",
-      "headline": "Seeing inside volumetric data"
+      "detail": "Alongside the CPU renderer, I built a volume generator and a benchmark suite for testing large datasets."
     },
     "preAi": true
   },

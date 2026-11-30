@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageTitle } from "../lib/metadata/page-title";
 import { PreAiTag } from "../modules/portfolio/PreAiTag";
 import { ProjectContext } from "../modules/portfolio/ProjectContext";
+import { ProjectPreview } from "../modules/portfolio/ProjectPreview";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -40,18 +41,23 @@ function Portfolio() {
         <h1 className="display-large">My portfolio</h1>
       </header>
       {featured && (
-        <section className="portfolio-lead">
-          <RepositoryCard repo={featured} heading="h2" featured />
+        <section
+          className="portfolio-project portfolio-lead"
+          aria-label={featured.name}
+        >
+          <ProjectPreview repo={featured} featured />
           <ProjectContext repo={featured} />
         </section>
       )}
       {selected.length > 0 && (
         <div className="portfolio-stories">
           {selected.map((repo) => (
-            <section className="portfolio-project" key={repo.link ?? repo.name}>
-              <div className="portfolio-project-card">
-                <RepositoryCard repo={repo} heading="h2" />
-              </div>
+            <section
+              className="portfolio-project"
+              key={repo.link ?? repo.name}
+              aria-label={repo.name}
+            >
+              <ProjectPreview repo={repo} />
               <ProjectContext repo={repo} />
             </section>
           ))}
