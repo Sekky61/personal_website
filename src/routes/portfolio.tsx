@@ -1,6 +1,7 @@
 import { getRepositoriesByTiers, RepositoryCard } from "@modules/portfolio";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageTitle } from "../lib/metadata/page-title";
+import { PreAiTag } from "../modules/portfolio/PreAiTag";
 import { ProjectContext } from "../modules/portfolio/ProjectContext";
 
 export const Route = createFileRoute("/portfolio")({
@@ -33,7 +34,9 @@ function Portfolio() {
   return (
     <div className="portfolio">
       <header className="portfolio-page-intro">
-        <p className="portfolio-project-label">Personal projects & thesis work</p>
+        <p className="portfolio-project-label">
+          Personal projects & thesis work
+        </p>
         <h1 className="display-large">My portfolio</h1>
       </header>
       {featured && (
@@ -68,6 +71,9 @@ function Portfolio() {
           <ul className="portfolio-grid">
             {otherProjects.map((repo) => (
               <li key={repo.link ?? repo.name}>
+                <div className="portfolio-project-tags">
+                  {repo.preAi && <PreAiTag />}
+                </div>
                 <RepositoryCard repo={repo} />
               </li>
             ))}

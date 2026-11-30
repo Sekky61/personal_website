@@ -16,7 +16,8 @@
       "contribution": "I worked across the Java simulator and Next.js interface as part of my master's thesis.",
       "purpose": "Processor execution is hard to follow from code alone. A visual simulation makes the processor itself the subject of study.",
       "headline": "Making processor execution visible"
-    }
+    },
+    "preAi": true
   },
   {
     "name": "Life organizer",
@@ -73,7 +74,8 @@
       "contribution": "For my bachelor's thesis, I implemented the volume renderer in Rust.",
       "purpose": "Rendering volumetric data makes its internal structure visible in an image.",
       "headline": "Seeing inside volumetric data"
-    }
+    },
+    "preAi": true
   },
   {
     "name": "This website",
@@ -102,7 +104,8 @@
       "language": "TypeScript"
     },
     "img": "/img/portfolio/katana.webp",
-    "imageAccent": "#e0b844"
+    "imageAccent": "#e0b844",
+    "preAi": true
   },
   {
     "name": "Advent of Code solutions",
@@ -116,6 +119,7 @@
       "language": "Rust"
     },
     "img": "/img/portfolio/aoc.webp",
-    "imageAccent": "#485780"
+    "imageAccent": "#485780",
+    "preAi": true
   }
 ]

@@ -464,3 +464,36 @@
     }
   }
 }
+
+@layer components {
+  .portfolio-pre-ai {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-full-default-size);
+    background: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .portfolio-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .portfolio-project-tags {
+    min-block-size: 1.75rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .portfolio-collection .portfolio-grid > li {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

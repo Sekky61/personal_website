@@ -54,3 +54,19 @@ test('project context stays outside the original project cards', async ({ page }
   await expect(main.locator('.portfolio-project-context').getByText('Private project')).toBeVisible()
   await expect(main.getByRole('region', { name: 'More projects' }).locator('.repository-card')).toHaveCount(3)
 })
+
+
+test('pre-ai tags identify the older projects outside their cards', async ({ page }) => {
+  await page.goto('/portfolio')
+
+  const main = page.getByRole('main')
+  await expect(main.getByText('pre-ai', { exact: true })).toHaveCount(4)
+  for (const name of ['RISC-V simulator', 'Volumetric raycaster', 'Katana', 'Advent of Code solutions']) {
+    const heading = page.getByRole('heading', { name, exact: true })
+    const project = name === 'Katana' || name === 'Advent of Code solutions'
+      ? main.getByRole('listitem').filter({ has: heading })
+      : main.locator('section').filter({ has: heading })
+    await expect(project.getByText('pre-ai', { exact: true })).toBeVisible()
+  }
+  await expect(main.locator('.repository-card').getByText('pre-ai', { exact: true })).toHaveCount(0)
+})

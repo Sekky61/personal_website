@@ -14,6 +14,7 @@ export const RepoSchema = z.object({
     error: "Description should be short. It is displayed in a card.",
   }),
   technologies: z.array(z.string().nonempty()),
+  preAi: z.boolean().optional(),
   img: z.union([z.string(), z.null()]),
   imageKind: z.enum(["mark", "monogram", "render"]).optional(),
   imageAccent: z
