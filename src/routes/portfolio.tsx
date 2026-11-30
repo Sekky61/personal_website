@@ -41,7 +41,7 @@ function Portfolio() {
         </div>
         <p>
           Tools I use in everyday life, and projects that explore how computers
-          work. A closer look at three of them, then more to browse.
+          work. Selected projects in detail, then more to browse.
         </p>
       </header>
       {featured && (
@@ -71,7 +71,7 @@ function Portfolio() {
             <h2 id="more-projects" className="headline-large">
               More projects
             </h2>
-            <p>Configurations, experiments, and this website.</p>
+            <p>More experiments, and this website.</p>
           </div>
           <ul className="portfolio-grid">
             {otherProjects.map((repo) => (

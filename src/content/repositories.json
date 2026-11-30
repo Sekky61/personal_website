@@ -34,6 +34,27 @@
     }
   },
   {
+    "name": "Nix config",
+    "link": "https://github.com/Sekky61/nix-config",
+    "tier": "S",
+    "description": "The NixOS configuration I use to set up my own computer.",
+    "technologies": ["Nix", "Bash"],
+    "githubData": {
+      "name": "nix-config",
+      "updated_at": "2024-07-29T16:31:43Z",
+      "language": "Lua"
+    },
+    "img": "/img/portfolio/nixos.webp",
+    "imageKind": "mark",
+    "imageAccent": "#111a28",
+    "story": {
+      "context": "Personal tooling · NixOS",
+      "headline": "My everyday system, defined in Nix",
+      "contribution": "I maintain the NixOS configuration I use to set up my own computer, working with Nix and Bash.",
+      "purpose": "Keeping the system setup in code makes it inspectable and repeatable. This is the Linux and system configuration side of my work."
+    }
+  },
+  {
     "name": "Volumetric raycaster",
     "link": "https://github.com/Sekky61/raycaster_lib",
     "tier": "S",
@@ -53,21 +74,6 @@
       "purpose": "Rendering volumetric data makes its internal structure visible in an image.",
       "headline": "Seeing inside volumetric data"
     }
-  },
-  {
-    "name": "Nix config",
-    "link": "https://github.com/Sekky61/nix-config",
-    "tier": "A",
-    "description": "The NixOS configuration I use to set up my own computer.",
-    "technologies": ["Nix", "Bash"],
-    "githubData": {
-      "name": "nix-config",
-      "updated_at": "2024-07-29T16:31:43Z",
-      "language": "Lua"
-    },
-    "img": "/img/portfolio/nixos.webp",
-    "imageKind": "mark",
-    "imageAccent": "#111a28"
   },
   {
     "name": "This website",
