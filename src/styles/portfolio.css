@@ -357,24 +357,34 @@
 
   .portfolio-project-context {
     display: grid;
-    align-content: center;
-    gap: 1rem;
+    align-content: start;
+    align-items: start;
+    gap: 1.25rem;
+    padding-block-start: 1rem;
+    border-block-start: 2px solid var(--color-primary);
   }
 
-  .portfolio-project-context h2 {
-    max-inline-size: 19ch;
-    margin: 0;
-    text-wrap: balance;
+  .portfolio-project-context > .portfolio-project-meta {
+    color: var(--color-primary);
+    font-weight: 700;
   }
 
-  .portfolio-project-context > p:not(.portfolio-project-label) {
-    max-inline-size: 44ch;
+  .portfolio-project-description {
+    max-inline-size: 30ch;
     margin: 0;
-    line-height: 1.65;
+    color: var(--color-on-surface);
+    font-size: clamp(1.25rem, 2.3cqi, 1.5rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
 
   .portfolio-project-purpose {
-    color: var(--color-on-surface-variant);
+    max-inline-size: 44ch;
+    margin: 0;
+    color: var(--color-on-surface);
+    line-height: 1.65;
   }
 
   .portfolio-lead > .portfolio-project-context {
@@ -389,7 +399,7 @@
 
   .portfolio-project {
     display: grid;
-    align-items: center;
+    align-items: start;
     gap: 1.5rem;
   }
 
@@ -424,8 +434,7 @@
   @container (min-width: 44rem) {
     .portfolio-lead > .portfolio-project-context {
       grid-template-columns: 1fr 1fr;
-      gap: 1rem 3rem;
-      padding-inline: 1rem;
+      gap: 1rem clamp(2rem, 5cqi, 4rem);
     }
 
     .portfolio-project {

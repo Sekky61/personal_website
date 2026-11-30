@@ -16,7 +16,9 @@ export function ProjectContext({
         <span>{repo.story.context}</span>
         {repo.preAi && <PreAiTag />}
       </p>
-      {includeDescription && <p>{repo.description}</p>}
+      {includeDescription && (
+        <p className="portfolio-project-description">{repo.description}</p>
+      )}
       {repo.story.detail && (
         <p className="portfolio-project-purpose">{repo.story.detail}</p>
       )}
