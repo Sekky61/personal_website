@@ -1,5 +1,7 @@
-import { Suspense, use } from "react";
+import { MDXProvider } from "@mdx-js/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Suspense, use } from "react";
+import { LinkHeading } from "../components/post/LinkHeading";
 import { getAboutContent } from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
 
@@ -28,5 +30,9 @@ function About() {
 function AboutContent() {
   const about = use(getAboutContent());
   const Content = about.Content;
-  return <Content />;
+  return (
+    <MDXProvider components={{ h2: LinkHeading }}>
+      <Content />
+    </MDXProvider>
+  );
 }

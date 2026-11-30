@@ -802,6 +802,12 @@
 @layer base {
   :root {
     @apply selection:bg-tertiary-container selection:text-on-tertiary-container;
+    scroll-padding-block-start: 5rem;
+  }
+
+  :where(a[href], button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   * {
@@ -950,6 +956,11 @@
     overflow-x: auto;
   }
 
+  .article-content .article-code-sample .code-wrapper:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
   .article-content {
     > p {
       line-height: 1.6;
@@ -970,6 +981,35 @@
 }
 
 @layer components {
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed start-4 top-2 z-[60] rounded-full primary-container px-4 py-2;
+  }
+
+  .article-content h2:has(> .heading-permalink) {
+    @apply headline-medium mt-6 font-bold;
+  }
+
+  .article-content .heading-permalink {
+    @apply link decoration-transparent;
+  }
+
+  .heading-permalink:hover,
+  .heading-permalink:focus-visible,
+  :target > .heading-permalink {
+    @apply underline decoration-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-logo,
+    .header-logo * {
+      transition: none;
+    }
+  }
+
   :is(.article-content, .article-content section) {
     > :where(p, ul, ol, dl, blockquote) {
       margin-block: var(--article-paragraph-gap) 0;
@@ -980,7 +1020,7 @@
       line-height: 1.2;
     }
 
-    > :where(figure, pre, .article-code-sample, .article-reading) {
+    > :where(figure, pre, .article-code-sample, .remote-code-sample, .article-reading) {
       margin-block: var(--article-media-gap);
     }
 
@@ -1042,11 +1082,6 @@
     100% {
       opacity: 0;
     }
-  }
-
-  /* visited (clicked on) heading */
-  :target h2 {
-    @apply underline;
   }
 
   /* Paralax image effect */
@@ -1115,6 +1150,11 @@
 .article-code-sample .code-sample {
   --c-background: var(--color-code-background);
   --c-foreground: var(--color-on-code-background);
+}
+
+.article-code-sample .code-copy-error {
+  display: block;
+  margin-block-start: 0.75rem;
 }
 
 .token-message {

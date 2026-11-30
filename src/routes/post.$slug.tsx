@@ -1,6 +1,6 @@
-import { Suspense, use } from "react";
 import { MDXProvider } from "@mdx-js/react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Suspense, use } from "react";
 import { Pill } from "#/components/Pill";
 import { mdxComponents } from "../components/post/blockRendering";
 import {
@@ -118,7 +118,7 @@ function ArticlePage() {
             }}
           >
             <img
-              alt={articlePreview.title}
+              alt=""
               src={articlePreview.titleImage}
               className="absolute inset-0 h-full w-full object-cover"
             />

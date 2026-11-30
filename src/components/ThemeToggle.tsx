@@ -11,9 +11,7 @@ import {
 
 export default function ThemeToggle() {
   return (
-    <ClientOnly
-      fallback={<ThemeToggleButton label="Theme mode: auto." mode="auto" />}
-    >
+    <ClientOnly fallback={<ThemeToggleButton label="Theme" mode="auto" />}>
       <ThemeToggleContent />
     </ClientOnly>
   );
@@ -40,18 +38,15 @@ function ThemeToggleContent() {
     };
   }, [mode]);
 
-  function toggleMode() {
-    const nextMode: ThemeMode =
-      mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
+  const nextMode =
+    mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
 
+  function toggleMode() {
     setMode(nextMode);
     setStoredThemeMode(nextMode);
   }
 
-  const label =
-    mode === "auto"
-      ? "Theme mode: auto (system). Click to switch to light mode."
-      : `Theme mode: ${mode}. Click to switch mode.`;
+  const label = `Theme: ${mode === "auto" ? "system" : mode}. Switch to ${nextMode === "auto" ? "system" : nextMode}.`;
 
   const icon =
     mode === "auto" ? (
@@ -87,6 +82,7 @@ function ThemeToggleButton({
     <button
       type="button"
       onClick={onClick}
+      disabled={!onClick}
       aria-label={label}
       title={label}
       data-theme-toggle-mode={mode}

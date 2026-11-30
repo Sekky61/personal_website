@@ -35,7 +35,7 @@ function Portfolio() {
       </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {projectsByTiers.S?.map((repo) => (
-          <RepositoryCard repo={repo} key={repo.name} />
+          <RepositoryCard repo={repo} heading="h2" key={repo.name} />
         ))}
       </div>
       <h2 className="display-small mt-8">Below the fold</h2>

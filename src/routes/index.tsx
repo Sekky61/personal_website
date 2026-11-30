@@ -49,7 +49,7 @@ function HomePage() {
         <ul className="flex flex-col gap-4">
           {posts.map((post) => (
             <li key={post.slug}>
-              <ArticlePreviewCard post={post} />
+              <ArticlePreviewCard post={post} heading="h3" />
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useId } from "react";
 import type { ArticlePreview } from "../lib/content";
 import { formatDate } from "../lib/content";
 import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
@@ -7,16 +8,27 @@ import { postTitleViewTransitionName } from "../modules/view-transitions/helpers
 import { ElevatedCard } from "./Card";
 import { Pill, Pills } from "./Pill";
 
-export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
+export function ArticlePreviewCard({
+  post,
+  heading: Heading = "h2",
+}: {
+  post: ArticlePreview;
+  heading?: "h2" | "h3";
+}) {
+  const titleId = useId();
+  const draftId = useId();
+
   return (
     <Link
       to="/post/$slug"
       params={{ slug: post.slug }}
       viewTransition={{ types: ["article-open"] }}
       className="block no-underline"
+      aria-labelledby={post.published ? titleId : `${titleId} ${draftId}`}
+      data-article-preview=""
     >
       <ElevatedCard
-        className="article-transition-panel group flex flex-col md:h-48 md:flex-row"
+        className="article-transition-panel group flex flex-col md:min-h-48 md:flex-row"
         {...(post.titleImage
           ? {}
           : {
@@ -26,7 +38,7 @@ export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
             })}
       >
         {post.titleImage ? (
-          <div className="surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-full md:w-[200px] md:rounded-l-medium md:rounded-r-none">
+          <div className="surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-auto md:w-[200px] md:rounded-l-medium md:rounded-r-none">
             <span
               aria-hidden="true"
               className="article-transition-panel absolute inset-0 bg-surface-container-high [border-radius:inherit]"
@@ -43,7 +55,7 @@ export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
               <img
                 src={post.titleImage}
                 className="h-full w-full object-cover object-center"
-                alt={post.summary ?? post.title}
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
@@ -53,23 +65,26 @@ export function ArticlePreviewCard({ post }: { post: ArticlePreview }) {
 
         <div className="flex flex-1 flex-col gap-3 p-4">
           <div className="flex items-start justify-between gap-3">
-            <h2
+            <Heading
+              id={titleId}
               className="article-transition-title m-0 text-3xl group-hover:underline decoration-primary-40"
               style={{
                 viewTransitionName: postTitleViewTransitionName(post.slug),
               }}
             >
               {post.title}
-            </h2>
-            {!post.published ? <Pill>Draft</Pill> : null}
+            </Heading>
+            {!post.published ? <Pill id={draftId}>Draft</Pill> : null}
           </div>
 
           <div className="flex flex-wrap gap-4 pb-1 text-md font-semibold">
-            <span>{formatDate(post.releaseDate)}</span>
+            <time dateTime={post.releaseDate}>
+              {formatDate(post.releaseDate)}
+            </time>
             <span>{post.readingTime}</span>
           </div>
 
-          <p className="two-line-text-ellipsis m-0 h-10 text-sm">
+          <p className="two-line-text-ellipsis m-0 min-h-10 text-sm">
             {post.summary}
           </p>
 
