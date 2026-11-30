@@ -8,10 +8,12 @@ export function RepositoryCard({
   repo,
   heading: Heading = "h3",
   featured = false,
+  showDescription = true,
 }: {
   repo: Repo;
   heading?: "h2" | "h3";
   featured?: boolean;
+  showDescription?: boolean;
 }) {
   const titleId = useId();
   const destinationId = useId();
@@ -56,7 +58,9 @@ export function RepositoryCard({
         <Heading id={titleId} className="repository-title">
           {repo.name}
         </Heading>
-        <p className="repository-description">{repo.description}</p>
+        {showDescription && (
+          <p className="repository-description">{repo.description}</p>
+        )}
         {repo.technologies.length > 0 && (
           <Pills
             texts={repo.technologies}

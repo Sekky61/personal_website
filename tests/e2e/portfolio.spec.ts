@@ -6,10 +6,10 @@ test('portfolio projects have one clearly named repository link each', async ({ 
   const main = page.getByRole('main')
   const projects = main.getByRole('link', { name: /view repository.*opens in a new tab/i })
   await expect(projects).toHaveCount(6)
-  const lifeOrganizer = main.getByRole('region', { name: 'Life organizer' })
+  const lifeOrganizer = main.getByRole('article', { name: 'Life organizer' })
   await expect(lifeOrganizer).toBeVisible()
   await expect(lifeOrganizer.getByRole('link')).toHaveCount(0)
-  await expect(lifeOrganizer.locator('.portfolio-project-preview > img')).toHaveAttribute(
+  await expect(lifeOrganizer.locator('.repository-preview > img')).toHaveAttribute(
     'src',
     '/img/portfolio/life-organizer.webp',
   )
@@ -29,11 +29,11 @@ test('portfolio cards fit a narrow viewport and keep their images and copy reada
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/portfolio')
 
-  const projects = page.getByRole('main').locator('.repository-card, .portfolio-project-preview')
+  const projects = page.getByRole('main').locator('.repository-card')
   await expect(projects).toHaveCount(7)
   for (const project of await projects.all()) {
     await project.scrollIntoViewIfNeeded()
-    const image = project.locator('.repository-preview > img, .portfolio-project-preview > img, :scope > img')
+    const image = project.locator('.repository-preview > img')
     await expect.poll(() => image.evaluate((image) => image instanceof HTMLImageElement ? image.naturalWidth : 0)).toBeGreaterThan(0)
   }
 
@@ -72,13 +72,22 @@ test('pre-ai tags identify the older projects outside their cards', async ({ pag
 })
 
 
-test('featured projects show their text once beside an image that fills the lead preview', async ({ page }) => {
+test('hero keeps its original content and supporting cards keep titles and technologies', async ({ page }) => {
   await page.goto('/portfolio')
-  for (const name of ['RISC-V simulator', 'Life organizer', 'Nix config', 'Volumetric raycaster']) {
+  const hero = page.getByRole('region', { name: 'RISC-V simulator', exact: true })
+  const heroCard = hero.locator('.repository-card[data-featured]')
+  await expect(heroCard.getByRole('heading', { name: 'RISC-V simulator' })).toBeVisible()
+  await expect(heroCard.locator('.repository-description')).toHaveCount(1)
+  await expect(heroCard.getByText('Java', { exact: true })).toBeVisible()
+  await expect(heroCard.locator('.repository-preview img')).toHaveCSS('object-fit', 'contain')
+  for (const [name, technology] of [['Life organizer', 'Convex'], ['Nix config', 'Nix'], ['Volumetric raycaster', 'Rust']]) {
     const project = page.getByRole('region', { name, exact: true })
-    await expect(project.getByRole('heading', { name, exact: true })).toHaveCount(1)
-    await expect(project.locator('.portfolio-project-preview')).toHaveText('')
+    const card = project.locator('.repository-card')
+    await expect(card.getByRole('heading', { name, exact: true })).toBeVisible()
+    await expect(card.getByText(technology, { exact: true })).toBeVisible()
+    await expect(card.locator('.repository-description')).toHaveCount(0)
+    await expect(project.locator('.portfolio-project-context > p').nth(1)).not.toBeEmpty()
+    await expect(project.locator('.portfolio-project-context').getByRole('heading')).toHaveCount(0)
   }
-  await expect(page.locator('.portfolio-lead .portfolio-project-preview img')).toHaveCSS('object-fit', 'cover')
   await expect(page.getByRole('region', { name: 'More projects' }).locator('.repository-card .repository-description')).toHaveCount(3)
 })
