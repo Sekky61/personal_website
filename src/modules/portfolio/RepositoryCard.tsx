@@ -1,55 +1,81 @@
-import { useId } from "react";
-import { ElevatedCard } from "../../components/Card";
+import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import { type CSSProperties, useId } from "react";
+import { GithubMark } from "../../components/GithubMark";
 import { Pills } from "../../components/Pill";
 import type { Repo } from "./repo";
 
 export function RepositoryCard({
   repo,
   heading: Heading = "h3",
+  featured = false,
 }: {
   repo: Repo;
   heading?: "h2" | "h3";
+  featured?: boolean;
 }) {
   const titleId = useId();
+  const destinationId = useId();
+  const isGithub = repo.link?.startsWith("https://github.com/");
+  const Card = repo.link ? "a" : "article";
+  const style: (CSSProperties & { "--repository-accent": string }) | undefined =
+    repo.imageAccent ? { "--repository-accent": repo.imageAccent } : undefined;
 
   return (
-    <a
-      href={repo.link}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="block h-full no-underline"
-      aria-labelledby={titleId}
+    <Card
+      {...(repo.link
+        ? { href: repo.link, target: "_blank", rel: "noreferrer noopener" }
+        : {})}
+      className="repository-card"
+      data-featured={featured || undefined}
+      style={style}
+      aria-labelledby={repo.link ? `${titleId} ${destinationId}` : titleId}
     >
-      <ElevatedCard className="image-card flex h-full flex-col">
-        <div className="secondary-container m-4 mb-0 flex h-48 w-auto items-center justify-center overflow-hidden rounded-xl">
-          {repo.img ? (
-            <img
-              src={repo.img}
-              alt=""
-              className="h-full w-full object-cover rounded-xl"
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="headline-small px-4 text-center font-semibold"
-            >
-              {repo.githubData.name}
-            </div>
-          )}
-        </div>
-
-        <div className="grow p-4 pt-1">
-          <Heading id={titleId} className="headline-small m-0 mb-2">
-            {repo.name}
-          </Heading>
-          <p className="three-line-text-ellipsis grow body-small mb-4">
-            {repo.description}
-          </p>
-          <Pills texts={repo.technologies} />
-        </div>
-      </ElevatedCard>
-    </a>
+      <div className="repository-preview" data-image-kind={repo.imageKind}>
+        {repo.img ? (
+          <img
+            src={repo.img}
+            alt=""
+            loading={featured ? "eager" : "lazy"}
+            decoding="async"
+          />
+        ) : (
+          <FolderGit2 aria-hidden="true" className="repository-placeholder" />
+        )}
+        {!featured && repo.img && (
+          <div className="repository-preview-blur" aria-hidden="true">
+            <span>
+              <img src={repo.img} alt="" loading="lazy" decoding="async" />
+            </span>
+            <span>
+              <img src={repo.img} alt="" loading="lazy" decoding="async" />
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="repository-details">
+        <Heading id={titleId} className="repository-title">
+          {repo.name}
+        </Heading>
+        <p className="repository-description">{repo.description}</p>
+        {repo.technologies.length > 0 && (
+          <Pills
+            texts={repo.technologies}
+            variant={featured ? "contrast" : "default"}
+          />
+        )}
+        {repo.link && (
+          <div className="repository-destination">
+            <span id={destinationId}>
+              {isGithub && <GithubMark size={17} />}
+              {isGithub ? "View repository" : "View project"}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </span>
+            <span className="repository-arrow" aria-hidden="true">
+              <ArrowUpRight size={19} />
+            </span>
+          </div>
+        )}
+      </div>
+    </Card>
   );
 }

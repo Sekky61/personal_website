@@ -8,14 +8,19 @@ const RepoGithubDataSchema = z.object({
 
 export const RepoSchema = z.object({
   name: z.string().nonempty(),
-  link: z.string().nonempty(),
+  link: z.string().nonempty().nullable(),
   tier: z.enum(["S", "A"]),
   description: z.string().nonempty().max(200, {
     error: "Description should be short. It is displayed in a card.",
   }),
   technologies: z.array(z.string().nonempty()),
   img: z.union([z.string(), z.null()]),
-  githubData: RepoGithubDataSchema,
+  imageKind: z.enum(["mark", "monogram", "render"]).optional(),
+  imageAccent: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .optional(),
+  githubData: RepoGithubDataSchema.optional(),
 });
 
 export const ReposSchema = z.array(RepoSchema);

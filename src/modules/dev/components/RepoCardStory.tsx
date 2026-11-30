@@ -9,7 +9,7 @@ import { StorySection } from "./StorySection";
 export function RepoCardStory() {
   const [name, setName] = useState(defaultRepo.name);
   const [description, setDescription] = useState(defaultRepo.description);
-  const [link, setLink] = useState(defaultRepo.link);
+  const [link, setLink] = useState(defaultRepo.link ?? "");
   const [technologiesValue, setTechnologiesValue] = useState(
     defaultRepo.technologies.join("\n"),
   );
@@ -42,7 +42,7 @@ export function RepoCardStory() {
               ...defaultRepo,
               name,
               description,
-              link,
+              link: link || null,
               technologies: splitLines(technologiesValue),
             }}
           />

@@ -1,23 +1,10 @@
 [
   {
-    "name": "This website",
-    "link": "https://github.com/Sekky61/personal_website",
-    "tier": "S",
-    "description": "Self-referential!",
-    "technologies": ["NextJS", "TS"],
-    "githubData": {
-      "name": "personal_website",
-      "updated_at": "2024-05-20T09:17:19Z",
-      "language": "TypeScript"
-    },
-    "img": "/assets/mm_small.svg"
-  },
-  {
     "name": "RISC-V simulator",
     "link": "https://github.com/Sekky61/riscv-sim",
     "tier": "S",
-    "description": "Superscalar processor simulator. My master's thesis.",
-    "technologies": ["Java", "NextJS"],
+    "description": "A visual simulator for a superscalar RISC-V processor. Built for my master’s thesis.",
+    "technologies": ["Java", "Next.js", "RISC-V"],
     "githubData": {
       "name": "riscv-sim",
       "updated_at": "2024-09-22T21:19:59Z",
@@ -26,55 +13,85 @@
     "img": "/img/portfolio/riscvsim.webp"
   },
   {
-    "name": "Nix config",
-    "link": "https://github.com/Sekky61/nix-config",
-    "tier": "S",
-    "description": "My NixOS configuration. See how I use my computer!",
-    "technologies": ["Nix", "Bash"],
-    "githubData": {
-      "name": "nix-config",
-      "updated_at": "2024-07-29T16:31:43Z",
-      "language": "Lua"
-    },
-    "img": "/img/portfolio/nixos.webp"
-  },
-  {
-    "name": "Advent of Code solutions",
-    "link": "https://github.com/Sekky61/rust-iterator-aoc",
-    "tier": "A",
-    "description": "Solution to some AoC challanges using iterators in Rust",
-    "technologies": ["Rust", "Functional"],
-    "githubData": {
-      "name": "rust-iterator-aoc",
-      "updated_at": "2023-07-18T09:08:37Z",
-      "language": "Rust"
-    },
-    "img": "/img/portfolio/aoc.webp"
-  },
-  {
-    "name": "Katana",
-    "link": "https://github.com/Sekky61/Katana",
-    "tier": "A",
-    "description": "P2P in-browser file transfer using PeerJS library",
-    "technologies": ["TS", "React"],
-    "githubData": {
-      "name": "Katana",
-      "updated_at": "2024-09-11T16:37:19Z",
-      "language": "TypeScript"
-    },
-    "img": "/img/portfolio/katana.webp"
-  },
-  {
     "name": "Volumetric raycaster",
     "link": "https://github.com/Sekky61/raycaster_lib",
     "tier": "S",
-    "description": "Software renderer of volumetric data. My bachelor's thesis.",
+    "description": "A Rust renderer that turns volumetric data into images. Built for my bachelor’s thesis.",
     "technologies": ["Rust", "Computer graphics"],
     "githubData": {
       "name": "raycaster_lib",
       "updated_at": "2022-06-15T23:35:34Z",
       "language": "Rust"
     },
-    "img": "/img/portfolio/volumetricraycast.webp"
+    "img": "/img/portfolio/volumetricraycast.webp",
+    "imageKind": "render",
+    "imageAccent": "#709378"
+  },
+  {
+    "name": "Nix config",
+    "link": "https://github.com/Sekky61/nix-config",
+    "tier": "S",
+    "description": "The NixOS configuration I use to set up my own computer.",
+    "technologies": ["Nix", "Bash"],
+    "githubData": {
+      "name": "nix-config",
+      "updated_at": "2024-07-29T16:31:43Z",
+      "language": "Lua"
+    },
+    "img": "/img/portfolio/nixos.webp",
+    "imageKind": "mark",
+    "imageAccent": "#111a28"
+  },
+  {
+    "name": "This website",
+    "link": "https://github.com/Sekky61/personal_website",
+    "tier": "A",
+    "description": "My personal site for writing about software and sharing the projects I build.",
+    "technologies": ["TanStack Start", "React", "TypeScript"],
+    "githubData": {
+      "name": "personal_website",
+      "updated_at": "2024-05-20T09:17:19Z",
+      "language": "TypeScript"
+    },
+    "img": "/assets/mm_small.svg",
+    "imageKind": "monogram",
+    "imageAccent": "#74bec4"
+  },
+  {
+    "name": "Life organizer",
+    "link": null,
+    "tier": "S",
+    "description": "A private, shared restaurant notebook for saving places, logging visits, and keeping ratings and notes.",
+    "technologies": ["TanStack Start", "React", "Convex"],
+    "img": "/img/portfolio/life-organizer.webp",
+    "imageAccent": "#f8f8f8"
+  },
+  {
+    "name": "Katana",
+    "link": "https://github.com/Sekky61/Katana",
+    "tier": "A",
+    "description": "Send files directly between browsers using PeerJS.",
+    "technologies": ["TypeScript", "React", "PeerJS"],
+    "githubData": {
+      "name": "Katana",
+      "updated_at": "2024-09-11T16:37:19Z",
+      "language": "TypeScript"
+    },
+    "img": "/img/portfolio/katana.webp",
+    "imageAccent": "#e0b844"
+  },
+  {
+    "name": "Advent of Code solutions",
+    "link": "https://github.com/Sekky61/rust-iterator-aoc",
+    "tier": "A",
+    "description": "Solutions to Advent of Code puzzles using Rust iterators.",
+    "technologies": ["Rust"],
+    "githubData": {
+      "name": "rust-iterator-aoc",
+      "updated_at": "2023-07-18T09:08:37Z",
+      "language": "Rust"
+    },
+    "img": "/img/portfolio/aoc.webp",
+    "imageAccent": "#485780"
   }
 ]

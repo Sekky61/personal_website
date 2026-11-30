@@ -26,24 +26,36 @@ export const Route = createFileRoute("/portfolio")({
 
 function Portfolio() {
   const projectsByTiers = Route.useLoaderData();
+  const [featured, ...selected] = projectsByTiers.S ?? [];
+  const otherProjects = projectsByTiers.A ?? [];
 
   return (
-    <>
-      <h1 className="display-medium">My portfolio</h1>
-      <p className="title-medium mt-0 mb-4">
-        Here are some of the projects I have worked on.
-      </p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {projectsByTiers.S?.map((repo) => (
-          <RepositoryCard repo={repo} heading="h2" key={repo.name} />
-        ))}
-      </div>
-      <h2 className="display-small mt-8">Below the fold</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {projectsByTiers.A?.map((repo) => (
-          <RepositoryCard repo={repo} key={repo.name} />
-        ))}
-      </div>
-    </>
+    <div className="portfolio">
+      <h1 className="display-medium mb-6">My portfolio</h1>
+      {featured && <RepositoryCard repo={featured} heading="h2" featured />}
+      {selected.length > 0 && (
+        <ul className="portfolio-grid portfolio-grid-selected">
+          {selected.map((repo) => (
+            <li key={repo.link ?? repo.name}>
+              <RepositoryCard repo={repo} heading="h2" />
+            </li>
+          ))}
+        </ul>
+      )}
+      {otherProjects.length > 0 && (
+        <section className="portfolio-more" aria-labelledby="more-projects">
+          <h2 id="more-projects" className="headline-medium mb-4">
+            More projects
+          </h2>
+          <ul className="portfolio-grid">
+            {otherProjects.map((repo) => (
+              <li key={repo.link ?? repo.name}>
+                <RepositoryCard repo={repo} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

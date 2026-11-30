@@ -81,7 +81,7 @@ function ArticlePage() {
               {articlePreview.readingTime}
             </span>
             {!articlePreview.published ? (
-              <Pill className="article-hero-draft">Draft</Pill>
+              <Pill variant="contrast">Draft</Pill>
             ) : null}
           </div>
 

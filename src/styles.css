@@ -6,6 +6,8 @@
 /* Must be above tailwindcss */
 @layer theme, base, utilities, components;
 
+@import "./styles/portfolio.css";
+
 @import "tailwindcss";
 
 @variant dark (&:is(.dark *));
@@ -1029,13 +1031,6 @@
     }
   }
 
-  .article-hero-meta .article-hero-draft {
-    color: var(--md-sys-color-primary-container);
-    background-color: var(--md-sys-color-on-primary-container);
-  }
-
-
-
   /* Table of contents currently viewed section */
   .content-item {
     --tick: var(--md-sys-color-inverse-on-surface);
@@ -1094,11 +1089,6 @@
   .focus {
     mask: radial-gradient(circle, #0000 15px, rgba(0, 0, 0, 0.9) 160px);
     backdrop-filter: blur(10px);
-  }
-
-  .image-card:hover {
-    --scale: 1.03;
-    /* bug does not react */
   }
 
   /* theme menu expansion */
@@ -1183,13 +1173,6 @@
 /* Patch line numbering on CodeSample */
 .linenumber {
   min-width: 3em;
-}
-
-.three-line-text-ellipsis {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .text-trim {
