@@ -15,9 +15,11 @@ export function RepositoryCard({
   featured?: boolean;
   showDescription?: boolean;
 }) {
-  const tags = repo.preAi
-    ? [...repo.technologies, "pre-ai"]
-    : repo.technologies;
+  const tags = [
+    ...repo.technologies,
+    ...(repo.preAi ? ["pre-ai"] : []),
+    ...(!repo.link ? ["Private"] : []),
+  ];
   const titleId = useId();
   const destinationId = useId();
   const isGithub = repo.link?.startsWith("https://github.com/");

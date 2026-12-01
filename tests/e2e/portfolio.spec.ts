@@ -51,7 +51,11 @@ test('project context stays outside the original project cards', async ({ page }
   await expect(nixStory.locator('.portfolio-project-context')).toBeVisible()
   await expect(nixStory.getByRole('link')).toHaveAttribute('href', 'https://github.com/Sekky61/nix-config')
   await expect(main.locator('.repository-card dl')).toHaveCount(0)
-  await expect(main.locator('.portfolio-project-context').getByText('Private project')).toBeVisible()
+  const privateCard = main.getByRole('article', { name: 'Life organizer' })
+  const privateTags = privateCard.locator('.repository-details > div').filter({ has: page.getByText('Private', { exact: true }) })
+  await expect(privateTags.getByText('Private', { exact: true })).toBeVisible()
+  await expect(privateTags.getByText('Convex', { exact: true })).toBeVisible()
+  await expect(main.getByText('Private project', { exact: true })).toHaveCount(0)
   await expect(main.getByRole('region', { name: 'More projects' }).locator('.repository-card')).toHaveCount(3)
 })
 

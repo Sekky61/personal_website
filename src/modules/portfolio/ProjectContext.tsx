@@ -12,7 +12,6 @@ export function ProjectContext({ repo }: { repo: Repo }) {
       {repo.story.detail && (
         <p className="portfolio-project-purpose">{repo.story.detail}</p>
       )}
-      {!repo.link && <p className="portfolio-project-label">Private project</p>}
     </div>
   );
 }
