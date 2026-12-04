@@ -22,7 +22,7 @@ export function AboutPage() {
         </Link>
         <header className="about-intro">
           <div>
-            <h1 className="about-title">About me</h1>
+            <h1 className="about-title">Very much a computer person.</h1>
             <p className="about-lead">
               I am a programmer who enjoys web technologies and admires
               low-level and systems programming.
