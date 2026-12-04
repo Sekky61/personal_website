@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
@@ -12,6 +12,10 @@ const filenames = (await readdir(articleDirectory)).filter((name) =>
   name.endsWith(".mdx"),
 );
 const metadata = [];
+const imageMagickCommand =
+  spawnSync("magick", ["-version"], { stdio: "ignore" }).status === 0
+    ? "magick"
+    : "convert";
 
 function generateTitlePlaceholder(titleImage) {
   if (!titleImage.startsWith("/")) {
@@ -27,7 +31,7 @@ function generateTitlePlaceholder(titleImage) {
   );
 
   execFileSync(
-    "magick",
+    imageMagickCommand,
     [
       source,
       "-resize",
