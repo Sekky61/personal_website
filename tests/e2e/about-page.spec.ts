@@ -17,10 +17,11 @@ test("A visitor opens About me and reads about Michal and his education", async 
     page.getByText(/I am a programmer who enjoys web technologies/),
   ).toBeVisible();
   await expect(page.locator("strong")).toContainText([
-    "Zig",
-    "Rust",
-    "TypeScript",
     "React",
+    "Angular",
+    "Rust",
+    "Zig",
+    "TypeScript",
   ]);
   await expect(page.getByText("Show copied source")).toHaveCount(0);
 });
