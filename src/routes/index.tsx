@@ -35,7 +35,7 @@ function HomePage() {
         </div>
         <div className="home-hero-portrait tertiary-container">
           <img
-            src="/img/myFace.webp"
+            src="/img/michal-eos.webp"
             width={700}
             height={700}
             alt="Michal Majer"
