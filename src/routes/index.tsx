@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArticlePreviewCard } from "../components/ArticlePreviewCard";
-import { Catchphrase } from "../components/Catchphrase";
 import { getLatestArticles } from "../lib/content";
 import { APP_DATA } from "../lib/metadata/app-data";
 import { pageTitle } from "../lib/metadata/page-title";
+import { ProfileIntroCard } from "../modules/profile/components/ProfileIntroCard";
+import { ProfilePortraitCard } from "../modules/profile/components/ProfilePortraitCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,21 +28,8 @@ function HomePage() {
   return (
     <>
       <section className="home-hero mb-12" aria-labelledby="home-greeting">
-        <div className="home-hero-intro primary-container">
-          <h1 id="home-greeting">
-            Hi, I&apos;m <span className="home-hero-name">Michal.</span>
-          </h1>
-          <Catchphrase />
-        </div>
-        <div className="home-hero-portrait tertiary-container">
-          <img
-            src="/img/michal-eos.webp"
-            width={700}
-            height={700}
-            alt="Michal Majer"
-            fetchPriority="high"
-          />
-        </div>
+        <ProfileIntroCard />
+        <ProfilePortraitCard />
       </section>
 
       <section className="latest-posts">

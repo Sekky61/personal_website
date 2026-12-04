@@ -7,6 +7,7 @@
 @layer theme, base, utilities, components;
 
 @import "./styles/portfolio.css";
+@import "./styles/about.css";
 
 @import "tailwindcss";
 
@@ -1186,12 +1187,16 @@
 }
 
 @layer components {
-  .home-hero {
+  .home-hero,
+  .about-stack {
     --home-hero-name-size: clamp(3.25rem, 10vw, 7rem);
     --home-hero-greeting-size: clamp(1.75rem, 4vw, 3rem);
     --home-hero-greeting-line: calc(var(--home-hero-greeting-size) * 1.05);
     --home-hero-intro-padding: clamp(1.5rem, 5vw, 3.25rem);
     --home-hero-portrait-padding: clamp(0.875rem, 3vw, 1.75rem);
+  }
+
+  .home-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: 0.625rem;
@@ -1206,7 +1211,8 @@
     padding: var(--home-hero-intro-padding);
   }
 
-  .home-hero-intro h1 {
+  .profile-greeting {
+    font-weight: 700;
     font-size: var(--home-hero-greeting-size);
     line-height: var(--home-hero-greeting-line);
     letter-spacing: -0.05em;
@@ -1297,15 +1303,15 @@
           close
         );
         --portrait-mask-hover: shape(
-          from 50% 2.86%,
-          curve to 92.09% 7.91% with 59.14% -2% / 79.76% -4.43%,
-          curve to 87.14% 50% with 104.43% 20.24% / 102% 40.86%,
-          curve to 92.09% 92.09% with 102% 59.14% / 104.43% 79.76%,
-          curve to 50% 87.14% with 79.76% 104.43% / 59.14% 102%,
-          curve to 7.91% 92.09% with 40.86% 102% / 20.24% 104.43%,
-          curve to 12.86% 50% with -4.43% 79.76% / -2% 59.14%,
-          curve to 7.91% 7.91% with -2% 40.86% / -4.43% 20.24%,
-          curve to 50% 2.86% with 20.24% -4.43% / 40.86% -2%,
+          from 50.000% 18.060%,
+          curve to 86.197% 13.803% with 57.860% 5.280% / 75.594% 3.190%,
+          curve to 81.940% 50.000% with 96.810% 24.406% / 94.720% 42.140%,
+          curve to 86.197% 86.197% with 94.720% 57.860% / 96.810% 75.594%,
+          curve to 50.000% 81.940% with 75.594% 96.810% / 57.860% 94.720%,
+          curve to 13.803% 86.197% with 42.140% 94.720% / 24.406% 96.810%,
+          curve to 18.060% 50.000% with 3.190% 75.594% / 5.280% 57.860%,
+          curve to 13.803% 13.803% with 5.280% 42.140% / 3.190% 24.406%,
+          curve to 50.000% 18.060% with 24.406% 3.190% / 42.140% 5.280%,
           close
         );
       }
@@ -1328,8 +1334,12 @@
   }
 
   @media (width < 40rem) {
-    .home-hero {
+    .home-hero,
+    .about-stack {
       --home-hero-name-size: clamp(3.25rem, 15vw, 4.75rem);
+    }
+
+    .home-hero {
       grid-template-columns: minmax(0, 1fr);
     }
 

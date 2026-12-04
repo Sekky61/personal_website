@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { APP_DATA } from "../lib/metadata/app-data";
+import { captureProfileCardSizes } from "../modules/view-transitions/helpers/capture-profile-card-sizes";
 import { GithubMark } from "./GithubMark";
 import HeaderLogo from "./HeaderLogo";
 import ThemeToggle from "./ThemeToggle";
@@ -87,6 +88,12 @@ export default function Header() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
+                    onClickCapture={
+                      link.to === "/about" ? captureProfileCardSizes : undefined
+                    }
+                    viewTransition={
+                      link.to === "/about" ? { types: ["profile-open"] } : false
+                    }
                     className="label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline transition-colors hover:bg-secondary-90 dark:hover:bg-secondary-20"
                     activeProps={{
                       className:
@@ -136,6 +143,12 @@ export default function Header() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
+                    onClickCapture={
+                      link.to === "/about" ? captureProfileCardSizes : undefined
+                    }
+                    viewTransition={
+                      link.to === "/about" ? { types: ["profile-open"] } : false
+                    }
                     className="label-large block rounded-xl px-4 py-3 no-underline hover:bg-secondary-90 dark:hover:bg-secondary-20"
                     activeProps={{
                       className:
