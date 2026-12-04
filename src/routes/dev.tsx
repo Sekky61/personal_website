@@ -1,19 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageTitle } from "../lib/metadata/page-title";
+import { pageMetadata } from "../lib/metadata/page-metadata";
 import { DevPage } from "../modules/dev/components/DevPage";
 
 export const Route = createFileRoute("/dev")({
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Nothing to see here"),
-      },
-      {
-        name: "robots",
-        content: "noindex",
-      },
-    ],
-  }),
+  head: () => {
+    const metadata = pageMetadata({
+      title: "Development Tools",
+      description: "Development tools for the Majer personal website.",
+      path: "/dev",
+    });
+    return {
+      ...metadata,
+      meta: [
+        ...metadata.meta,
+        { name: "robots", content: "noindex, nofollow" },
+      ],
+    };
+  },
   component: DevRoute,
 });
 

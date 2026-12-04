@@ -8,6 +8,7 @@
     "headings": [],
     "summary": "Deploy TanStack Start prerender output from dist/client on Vercel without adding SSR infrastructure.",
     "titleImage": "/articles/tanstack-start-prerender-vercel/title.webp",
+    "titleImagePlaceholder": "/articles/tanstack-start-prerender-vercel/title-placeholder.webp",
     "tags": [
       "TanStack Start",
       "Vercel",
@@ -60,6 +61,7 @@
     "titleBreakAfter": "Better keybinds",
     "summary": "Declarative configs: less repetition, more bragging.",
     "titleImage": "/articles/keybinds/title.webp",
+    "titleImagePlaceholder": "/articles/keybinds/title-placeholder.webp",
     "tags": [
       "NixOS",
       "Hyprland",
@@ -180,6 +182,7 @@
     ],
     "summary": "Protect the sensitive parts of programs",
     "titleImage": "/articles/sgx/title.webp",
+    "titleImagePlaceholder": "/articles/sgx/title-placeholder.webp",
     "tags": [
       "Security",
       "Trusted Execution",
@@ -195,6 +198,7 @@
     "headings": [],
     "summary": "Learn about fuzzing and it's usefulness in automated testing",
     "titleImage": "/articles/fuzz/title.webp",
+    "titleImagePlaceholder": "/articles/fuzz/title-placeholder.webp",
     "tags": [
       "Security Testing",
       "Fuzzing",

@@ -1,16 +1,16 @@
 import { getRepositoriesByTiers, RepositoryCard } from "@modules/portfolio";
 import { createFileRoute } from "@tanstack/react-router";
-import { pageTitle } from "../lib/metadata/page-title";
+import { pageMetadata } from "../lib/metadata/page-metadata";
 import { ProjectContext } from "../modules/portfolio/ProjectContext";
 
 export const Route = createFileRoute("/portfolio")({
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Portfolio"),
-      },
-    ],
-  }),
+  head: () =>
+    pageMetadata({
+      title: "Selected Software Projects by Michal Majer",
+      description:
+        "Explore software projects by Michal Majer, including open-source tools, web applications, experiments, and selected engineering work.",
+      path: "/portfolio",
+    }),
   loader: () => {
     const projectsResult = getRepositoriesByTiers();
 

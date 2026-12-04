@@ -2,22 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArticlePreviewCard } from "../components/ArticlePreviewCard";
 import { getLatestArticles } from "../lib/content";
 import { APP_DATA } from "../lib/metadata/app-data";
-import { pageTitle } from "../lib/metadata/page-title";
+import { pageMetadata } from "../lib/metadata/page-metadata";
 import { ProfileIntroCard } from "../modules/profile/components/ProfileIntroCard";
 import { ProfilePortraitCard } from "../modules/profile/components/ProfilePortraitCard";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle(null),
-      },
-      {
-        name: "description",
-        content: APP_DATA.appDescription,
-      },
-    ],
-  }),
+  head: () =>
+    pageMetadata({
+      title: "Michal Majer — Software and Web Development",
+      description: APP_DATA.appDescription,
+      path: "/",
+    }),
   loader: () => getLatestArticles(2),
   component: HomePage,
 });

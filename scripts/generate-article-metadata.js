@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 const articleDirectory = new URL("../src/content/articles/", import.meta.url);
@@ -10,6 +12,41 @@ const filenames = (await readdir(articleDirectory)).filter((name) =>
   name.endsWith(".mdx"),
 );
 const metadata = [];
+
+function generateTitlePlaceholder(titleImage) {
+  if (!titleImage.startsWith("/")) {
+    throw new Error(`Article titleImage must be a public path: ${titleImage}`);
+  }
+
+  const source = fileURLToPath(
+    new URL(`../public${titleImage}`, import.meta.url),
+  );
+  const placeholderPath = titleImage.replace(/\.webp$/, "-placeholder.webp");
+  const output = fileURLToPath(
+    new URL(`../public${placeholderPath}`, import.meta.url),
+  );
+
+  execFileSync(
+    "magick",
+    [
+      source,
+      "-resize",
+      "32x18^",
+      "-gravity",
+      "center",
+      "-extent",
+      "32x18",
+      "-blur",
+      "0x2",
+      "-quality",
+      "35",
+      output,
+    ],
+    { stdio: "inherit" },
+  );
+
+  return placeholderPath;
+}
 
 for (const filename of filenames) {
   const source = await readFile(new URL(filename, articleDirectory), "utf8");
@@ -70,7 +107,14 @@ for (const filename of filenames) {
     ...(frontmatter.titleBreakAfter
       ? { titleBreakAfter: frontmatter.titleBreakAfter }
       : {}),
-    ...(frontmatter.titleImage ? { titleImage: frontmatter.titleImage } : {}),
+    ...(frontmatter.titleImage
+      ? {
+          titleImage: frontmatter.titleImage,
+          titleImagePlaceholder: generateTitlePlaceholder(
+            frontmatter.titleImage,
+          ),
+        }
+      : {}),
     ...(frontmatter.tags ? { tags: frontmatter.tags } : {}),
   });
 }

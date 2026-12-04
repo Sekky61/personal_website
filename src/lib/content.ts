@@ -10,6 +10,7 @@ export type ArticlePreview = {
   summary?: string;
   titleBreakAfter?: string;
   titleImage?: string;
+  titleImagePlaceholder?: string;
   readingTime: string;
   tags?: string[];
   headings: Heading[];

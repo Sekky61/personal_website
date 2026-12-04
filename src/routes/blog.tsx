@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArticlePreviewCard } from "../components/ArticlePreviewCard";
 import { getArticlePreviews } from "../lib/content";
-import { pageTitle } from "../lib/metadata/page-title";
+import { pageMetadata } from "../lib/metadata/page-metadata";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      {
-        title: pageTitle("Blog"),
-      },
-    ],
-  }),
+  head: () =>
+    pageMetadata({
+      title: "Programming and Web Development by Michal Majer",
+      description:
+        "Practical articles and notes by Michal Majer on programming, software engineering, web development, and tools for building better software.",
+      path: "/blog",
+    }),
   loader: () => getArticlePreviews(),
   component: BlogListing,
 });

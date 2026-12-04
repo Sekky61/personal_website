@@ -2,10 +2,12 @@ import { MDXProvider } from "@mdx-js/react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Pill } from "#/components/Pill";
+import { ArticleCover } from "../components/post/ArticleCover";
 import { mdxComponents } from "../components/post/blockRendering";
 import { articleComponents } from "../lib/article-components";
 import { formatDate, getArticlePreviewBySlug } from "../lib/content";
-import { pageTitle } from "../lib/metadata/page-title";
+import { pageMetadata } from "../lib/metadata/page-metadata";
+import { preloadImage } from "../lib/preload-image";
 import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
 import { postTitleImageViewTransitionName } from "../modules/view-transitions/helpers/post-title-image-view-transition-name";
 import { postTitleViewTransitionName } from "../modules/view-transitions/helpers/post-title-view-transition-name";
@@ -19,6 +21,11 @@ export const Route = createFileRoute("/post/$slug")({
       throw notFound();
     }
 
+    if (article.titleImagePlaceholder) {
+      preloadImage(article.titleImagePlaceholder);
+    }
+    if (article.titleImage) preloadImage(article.titleImage);
+
     return {
       slug: article.slug,
       title: article.title,
@@ -27,25 +34,21 @@ export const Route = createFileRoute("/post/$slug")({
       releaseDate: article.releaseDate,
       summary: article.summary,
       titleImage: article.titleImage,
+      titleImagePlaceholder: article.titleImagePlaceholder,
       readingTime: article.readingTime,
       headings: article.headings,
     };
   },
   head: ({ loaderData }) => {
-    const title = pageTitle(loaderData?.title ?? "Post");
-    const description = loaderData?.summary ?? "A blog post by Majer.";
-
-    return {
-      meta: [
-        {
-          title,
-        },
-        {
-          name: "description",
-          content: description,
-        },
-      ],
-    };
+    return pageMetadata({
+      title: loaderData?.title ?? "Programming Article",
+      description:
+        loaderData?.summary ??
+        "An article about software, programming, and web development by Michal Majer.",
+      path: `/post/${loaderData?.slug ?? ""}`,
+      ...(loaderData?.titleImage ? { image: loaderData.titleImage } : {}),
+      type: "article",
+    });
   },
   component: ArticlePage,
 });
@@ -111,18 +114,15 @@ function ArticlePage() {
         </div>
 
         {articlePreview.titleImage ? (
-          <div
-            className="article-transition-image article-cover relative overflow-hidden"
+          <ArticleCover
+            src={articlePreview.titleImage}
+            {...(articlePreview.titleImagePlaceholder
+              ? { placeholder: articlePreview.titleImagePlaceholder }
+              : {})}
             style={sharedElementStyle(
               postTitleImageViewTransitionName(articlePreview.slug),
             )}
-          >
-            <img
-              alt=""
-              src={articlePreview.titleImage}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
+          />
         ) : null}
       </header>
 

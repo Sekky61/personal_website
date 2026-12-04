@@ -9,6 +9,7 @@
     "predev": "node scripts/generate-article-metadata.js",
     "dev": "vite dev --port 3000",
     "prebuild": "node scripts/generate-article-metadata.js",
+    "render:og": "node scripts/render-og-image.js",
     "build": "vite build",
     "preview": "vite preview",
     "test:e2e": "playwright test",

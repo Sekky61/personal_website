@@ -9,7 +9,7 @@ export function getRouter() {
     notFoundMode: "root",
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultPreloadStaleTime: 0,
+    defaultPreloadStaleTime: 30 * 60 * 1000,
     defaultViewTransition: {
       types: getPageTransitionTypes,
     },

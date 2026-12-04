@@ -5,6 +5,7 @@ import {
   Link,
   Scripts,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import Footer from "../components/Footer";
@@ -28,11 +29,67 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: APP_DATA.appName,
+        property: "og:site_name",
+        content: APP_DATA.appName,
+      },
+      {
+        title: "Michal Majer — Software and Web Development",
       },
       {
         name: "description",
         content: APP_DATA.appDescription,
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:title",
+        content: "Michal Majer — Software and Web Development",
+      },
+      {
+        property: "og:description",
+        content: APP_DATA.appDescription,
+      },
+      ...(APP_DATA.siteUrl
+        ? [
+            {
+              property: "og:image",
+              content: `${APP_DATA.siteUrl}${APP_DATA.defaultShareImage}`,
+            },
+          ]
+        : []),
+      {
+        property: "og:image:alt",
+        content: "Michal Majer — Software and Web Development",
+      },
+      {
+        property: "og:locale",
+        content: "en_US",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "Michal Majer — Software and Web Development",
+      },
+      {
+        name: "twitter:description",
+        content: APP_DATA.appDescription,
+      },
+      ...(APP_DATA.siteUrl
+        ? [
+            {
+              name: "twitter:image",
+              content: `${APP_DATA.siteUrl}${APP_DATA.defaultShareImage}`,
+            },
+          ]
+        : []),
+      {
+        name: "twitter:image:alt",
+        content: "Michal Majer — Software and Web Development",
       },
     ],
     links: [
@@ -52,6 +109,9 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const artwork = useRouterState({
+    select: (state) => state.location.pathname === "/og-card",
+  });
   const mainRef = useRef<HTMLElement>(null);
   const router = useRouter();
 
@@ -90,21 +150,25 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="background body-large [overflow-wrap:anywhere]">
-        <ThemeProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <div className="min-h-screen grid grid-rows-layout">
-            <Header />
-            <div className="small-container relative px-4 mt-8 md:mt-10">
-              <main id="main-content" ref={mainRef} tabIndex={-1}>
-                {children}
-              </main>
+        {artwork ? (
+          children
+        ) : (
+          <ThemeProvider>
+            <a href="#main-content" className="skip-link">
+              Skip to content
+            </a>
+            <div className="min-h-screen grid grid-rows-layout">
+              <Header />
+              <div className="small-container relative px-4 mt-8 md:mt-10">
+                <main id="main-content" ref={mainRef} tabIndex={-1}>
+                  {children}
+                </main>
+              </div>
+              <Footer />
             </div>
-            <Footer />
-          </div>
-        </ThemeProvider>
-        {import.meta.env.DEV && (
+          </ThemeProvider>
+        )}
+        {import.meta.env.DEV && !artwork && (
           <ClientOnly>
             <Suspense fallback={null}>
               <SiteDevtools />

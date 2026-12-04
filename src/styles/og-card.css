@@ -1,0 +1,69 @@
+.og-card {
+  box-sizing: border-box;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  padding: 38px 48px;
+  background: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  font-family: var(--font-sans), sans-serif;
+}
+.og-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 25px;
+  font-weight: 650;
+}
+.og-composition {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+  height: 405px;
+}
+.og-intro {
+  padding: 36px 40px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: 56px 56px 16px 56px;
+}
+.og-intro h1 {
+  margin: 0;
+  font-size: 90px;
+  line-height: 1.03;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.og-intro h1 span {
+  font-family: var(--font-sedgwick-ave), cursive;
+  font-weight: 400;
+  display: block;
+  margin-top: 4px;
+  font-size: 160px;
+  line-height: 0.9;
+}
+.og-intro p {
+  margin: 18px 0 0;
+  max-width: 35ch;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.og-portrait {
+  overflow: hidden;
+  border-radius: 16px 56px 56px 56px;
+  background: var(--md-sys-color-tertiary-container);
+}
+.og-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.og-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 27px;
+  font-size: 19px;
+  color: var(--md-sys-color-on-surface-variant);
+}

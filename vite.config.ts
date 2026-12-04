@@ -11,13 +11,14 @@ import articleMetadata from "./src/content/article-metadata.json" with {
   type: "json",
 };
 
-const config = defineConfig({
+const config = defineConfig(({ mode }) => ({
   resolve: { tsconfigPaths: true },
+  envPrefix: ["VITE_", "PUBLIC_"],
   test: {
     exclude: [...configDefaults.exclude, "tests/e2e/**"],
   },
   plugins: [
-    devtools(),
+    ...(mode === "og-render" ? [] : [devtools()]),
     tailwindcss(),
     mdx({
       providerImportSource: "@mdx-js/react",
@@ -25,6 +26,7 @@ const config = defineConfig({
     }),
     tanstackStart({
       pages: [
+        { path: "/og-card" },
         ...articleMetadata.map(({ slug }) => ({ path: `/post/${slug}` })),
         {
           path: "/404",
@@ -39,6 +41,6 @@ const config = defineConfig({
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
-});
+}));
 
 export default config;

@@ -14,6 +14,7 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as DevRouteImport } from './routes/dev'
+import { Route as OgCardRouteImport } from './routes/og-card'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PostSlugRouteImport } from './routes/post.$slug'
 
@@ -42,6 +43,11 @@ const DevRoute = DevRouteImport.update({
   path: '/dev',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OgCardRoute = OgCardRouteImport.update({
+  id: '/og-card',
+  path: '/og-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/dev': typeof DevRoute
+  '/og-card': typeof OgCardRoute
   '/portfolio': typeof PortfolioRoute
   '/post/$slug': typeof PostSlugRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/dev': typeof DevRoute
+  '/og-card': typeof OgCardRoute
   '/portfolio': typeof PortfolioRoute
   '/post/$slug': typeof PostSlugRoute
 }
@@ -78,15 +86,31 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/dev': typeof DevRoute
+  '/og-card': typeof OgCardRoute
   '/portfolio': typeof PortfolioRoute
   '/post/$slug': typeof PostSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/404' | '/about' | '/blog' | '/dev' | '/portfolio' | '/post/$slug'
+    | '/'
+    | '/404'
+    | '/about'
+    | '/blog'
+    | '/dev'
+    | '/og-card'
+    | '/portfolio'
+    | '/post/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/about' | '/blog' | '/dev' | '/portfolio' | '/post/$slug'
+  to:
+    | '/'
+    | '/404'
+    | '/about'
+    | '/blog'
+    | '/dev'
+    | '/og-card'
+    | '/portfolio'
+    | '/post/$slug'
   id:
     | '__root__'
     | '/'
@@ -94,6 +118,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/dev'
+    | '/og-card'
     | '/portfolio'
     | '/post/$slug'
   fileRoutesById: FileRoutesById
@@ -104,6 +129,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
   DevRoute: typeof DevRoute
+  OgCardRoute: typeof OgCardRoute
   PortfolioRoute: typeof PortfolioRoute
   PostSlugRoute: typeof PostSlugRoute
 }
@@ -145,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/og-card': {
+      id: '/og-card'
+      path: '/og-card'
+      fullPath: '/og-card'
+      preLoaderRoute: typeof OgCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolio': {
       id: '/portfolio'
       path: '/portfolio'
@@ -168,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
   DevRoute: DevRoute,
+  OgCardRoute: OgCardRoute,
   PortfolioRoute: PortfolioRoute,
   PostSlugRoute: PostSlugRoute,
 }
