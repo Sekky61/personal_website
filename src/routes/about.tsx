@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getAboutContent } from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
+import { AboutPage } from "../modules/about/components/AboutPage";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -10,17 +10,5 @@ export const Route = createFileRoute("/about")({
       },
     ],
   }),
-  component: About,
+  component: AboutPage,
 });
-
-function About() {
-  const about = getAboutContent();
-  const Content = about.Content;
-
-  return (
-    <>
-      <h1 className="display-large mb-6">About me</h1>
-      <Content />
-    </>
-  );
-}

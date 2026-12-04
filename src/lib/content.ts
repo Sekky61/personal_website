@@ -1,25 +1,6 @@
-import aboutSource from "../content/about_me.mdx?raw";
-import repositoriesRaw from "../content/reposit.json?raw";
-import { extractExcerpt } from "../modules/markdown/helpers/extract-excerpt";
-import { extractHeadings } from "../modules/markdown/helpers/extract-headings";
-import { parseMarkdownDocument } from "../modules/markdown/helpers/parse-markdown-document";
-import { readingTime } from "../modules/markdown/helpers/reading-time";
+import articleMetadata from "../content/article-metadata.json";
 import type { Heading } from "../modules/markdown/types";
-import { compileMdx, type MdxComponent } from "./mdx";
-
-export type Repo = {
-  name: string;
-  link: string;
-  description: string;
-  technologies: string[];
-  img: string | null;
-  githubData: {
-    name: string;
-    description: string | null;
-    updated_at: string;
-    language: string;
-  };
-};
+import type { MdxComponent } from "./mdx";
 
 export type ArticlePreview = {
   slug: string;
@@ -27,6 +8,7 @@ export type ArticlePreview = {
   published: boolean;
   releaseDate: string;
   summary?: string;
+  titleBreakAfter?: string;
   titleImage?: string;
   readingTime: string;
   tags?: string[];
@@ -34,6 +16,7 @@ export type ArticlePreview = {
 };
 
 export type Article = ArticlePreview & {
+  titleBreakAfter?: string;
   body: string;
   source: string;
   Content: MdxComponent;
@@ -44,112 +27,102 @@ export type AboutContent = {
   Content: MdxComponent;
 };
 
-const rawArticles = import.meta.glob("../content/articles/*.mdx", {
-  eager: true,
+const articlePreviews = articleMetadata as ArticlePreview[];
+const rawArticleLoaders = import.meta.glob<string>(
+  "../content/articles/*.mdx",
+  {
+    import: "default",
+    query: "?raw",
+  },
+);
+const articlePromises = new Map<string, Promise<Article | undefined>>();
+const aboutSourceLoader = import.meta.glob<string>("../content/about_me.mdx", {
   import: "default",
   query: "?raw",
-}) as Record<string, string>;
-
-const repositories = JSON.parse(repositoriesRaw) as Repo[];
-
-const aboutContent = await createAboutContent();
-
-const allArticles = (
-  await Promise.all(
-    Object.entries(rawArticles).map(([filePath, source]) =>
-      createArticle(filePath, source),
-    ),
-  )
-).sort(
-  (left, right) =>
-    new Date(right.releaseDate).getTime() -
-    new Date(left.releaseDate).getTime(),
-);
+})["../content/about_me.mdx"];
+let aboutPromise: Promise<AboutContent> | undefined;
 
 export function formatDate(date: string) {
-  return date;
-}
+  const parsed = new Date(date);
 
-export function getRepositories() {
-  return repositories;
-}
+  if (Number.isNaN(parsed.getTime())) {
+    return date;
+  }
 
-export function getAboutContent() {
-  return aboutContent;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
 }
 
 export function getVisibleArticles() {
   return import.meta.env.PROD
-    ? allArticles.filter((article) => article.published)
-    : allArticles;
+    ? articlePreviews.filter((article) => article.published)
+    : articlePreviews;
 }
 
 export function getLatestArticles(count: number) {
-  return getVisibleArticles().slice(0, count).map(toPreview);
+  return getVisibleArticles().slice(0, count);
 }
 
 export function getArticlePreviews() {
-  return getVisibleArticles().map(toPreview);
+  return getVisibleArticles();
 }
 
-export function getArticleBySlug(slug: string) {
-  return allArticles.find((article) => article.slug === slug);
+export function getArticlePreviewBySlug(slug: string) {
+  return articlePreviews.find((article) => article.slug === slug);
 }
 
-async function createAboutContent(): Promise<AboutContent> {
-  const { source } = parseMarkdownDocument(aboutSource);
+export function getAboutContent() {
+  if (!aboutSourceLoader) throw new Error("Missing about page content");
+  aboutPromise ??= aboutSourceLoader().then(async (source) => {
+    const [markdown, mdx] = await Promise.all([
+      import("../modules/markdown/helpers/parse-markdown-document"),
+      import("./mdx"),
+    ]);
+    const { source: normalizedSource } = markdown.parseMarkdownDocument(source);
+    return {
+      source: normalizedSource,
+      Content: await mdx.compileMdx(normalizedSource),
+    };
+  });
 
-  return {
-    source,
-    Content: await compileMdx(source),
-  };
+  return aboutPromise;
 }
 
-async function createArticle(
-  filePath: string,
-  source: string,
-): Promise<Article> {
-  const slug =
-    filePath
-      .split("/")
-      .pop()
-      ?.replace(/\.mdx$/, "") ?? "article";
-  const document = parseMarkdownDocument(source);
-  const normalizedBody = document.body;
-  const { frontmatter } = document;
-  const releaseDate = frontmatter.releaseDate ?? "1970-01-01";
-  const summary = frontmatter.summary ?? extractExcerpt(normalizedBody);
+export function loadArticleBySlug(slug: string) {
+  const cachedPromise = articlePromises.get(slug);
+  if (cachedPromise) return cachedPromise;
 
-  return {
-    slug,
-    title: frontmatter.title ?? slug,
-    published: frontmatter.published ?? false,
-    releaseDate,
-    readingTime: readingTime(normalizedBody),
-    headings: extractHeadings(normalizedBody),
-    body: normalizedBody,
-    source: document.source,
-    Content: await compileMdx(normalizedBody),
-    ...(summary === undefined ? {} : { summary }),
-    ...(frontmatter.titleImage === undefined
-      ? {}
-      : { titleImage: frontmatter.titleImage }),
-    ...(frontmatter.tags === undefined ? {} : { tags: frontmatter.tags }),
-  };
-}
+  const filePath = `../content/articles/${slug}.mdx`;
+  const loadSource = rawArticleLoaders[filePath];
+  if (!loadSource) return Promise.resolve(undefined);
 
-function toPreview(article: Article): ArticlePreview {
-  return {
-    slug: article.slug,
-    title: article.title,
-    published: article.published,
-    releaseDate: article.releaseDate,
-    readingTime: article.readingTime,
-    headings: article.headings,
-    ...(article.summary === undefined ? {} : { summary: article.summary }),
-    ...(article.titleImage === undefined
-      ? {}
-      : { titleImage: article.titleImage }),
-    ...(article.tags === undefined ? {} : { tags: article.tags }),
-  };
+  const articlePromise = loadSource().then(async (source) => {
+    const [markdown, mdx] = await Promise.all([
+      import("../modules/markdown/helpers/parse-markdown-document"),
+      import("./mdx"),
+    ]);
+    const document = markdown.parseMarkdownDocument(source);
+    const Content = await mdx.compileMdx(document.body);
+    const preview = getArticlePreviewBySlug(slug);
+
+    if (!preview) return undefined;
+
+    const frontmatter = document.frontmatter;
+    return {
+      ...preview,
+      ...(frontmatter.titleBreakAfter === undefined
+        ? {}
+        : { titleBreakAfter: frontmatter.titleBreakAfter }),
+      body: document.body,
+      source: document.source,
+      Content,
+    };
+  });
+
+  articlePromises.set(slug, articlePromise);
+  return articlePromise;
 }

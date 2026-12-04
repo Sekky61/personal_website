@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    7
+  ],
+  "code": "1n2s(p, payload); // payload includes length\n2pl = p;          // pl is a pointer to buffer\n3\n4// ... more code\n5\n6// memcpy(dest, src, n)\n7memcpy(bp, pl, payload); // payload is controlled by attacker",
+  "hover": [],
+  "tokens": [
+    {"type":"number","line":0,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":0,"start_col":18,"end_col":44,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":1,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":1,"start_col":18,"end_col":46,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":2,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":3,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":3,"start_col":1,"end_col":17,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":4,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":5,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":5,"start_col":1,"end_col":24,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"number","line":6,"start_col":0,"end_col":1,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":6,"start_col":1,"end_col":7,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":6,"start_col":26,"end_col":62,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

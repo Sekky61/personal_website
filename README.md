@@ -29,3 +29,16 @@ To run the development server:
 bun run dev
 ```
 
+## Code checks and formatting
+
+Generated files and build output are excluded from Biome checks.
+
+- `bun run check` checks formatting, imports, and lint rules.
+- `bun run check:fix` applies safe fixes and formatting.
+- `bun run format` formats files in place.
+- `bun run typecheck` checks TypeScript.
+- `bun run test:e2e` runs the browser scenarios against a production build.
+
+E2E scenario names describe a visitor's journey and its expected outcome.
+Use `test.step` for meaningful stages of longer journeys, keeping actions and
+their assertions together so failures read clearly in Playwright reports.

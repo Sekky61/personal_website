@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DevPage } from "../modules/dev/components/DevPage";
 import { pageTitle } from "../lib/metadata/page-title";
+import { DevPage } from "../modules/dev/components/DevPage";
 
 export const Route = createFileRoute("/dev")({
   head: () => ({

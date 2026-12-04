@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    7
+  ],
+  "code": "/* Call sgx_create_enclave to initialize an enclave instance */\n\nret = sgx_create_enclave(enclave_path, SGX_DEBUG_FLAG, NULL, NULL, eid, NULL);\n\n/* Call into the enclave */\n\nret = seal_data(eid_seal, &retval, temp_sealed_buf, sealed_data_size);",
+  "hover": [],
+  "tokens": [
+    {"type":"comment","line":0,"start_col":0,"end_col":63,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":2,"start_col":55,"end_col":59,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":2,"start_col":61,"end_col":65,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":2,"start_col":72,"end_col":76,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":4,"start_col":0,"end_col":27,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

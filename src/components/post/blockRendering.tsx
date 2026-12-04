@@ -1,59 +1,10 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { isValidElement } from "react";
 import { LspCode, MarkdownCode } from "./CodeSample";
+import { LinkHeading } from "./LinkHeading";
 
 function joinClassNames(...classNames: Array<string | undefined>) {
   return classNames.filter(Boolean).join(" ");
-}
-
-function readTextContent(node: ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") {
-    return `${node}`;
-  }
-
-  if (Array.isArray(node)) {
-    return node.map(readTextContent).join("");
-  }
-
-  if (isValidElement<{ children?: ReactNode }>(node)) {
-    return readTextContent(node.props.children);
-  }
-
-  return "";
-}
-
-function makeSlug(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function LinkHeading({
-  children,
-  className,
-  ...props
-}: ComponentPropsWithoutRef<"h2">) {
-  const slug = makeSlug(readTextContent(children));
-
-  return (
-    <h2
-      {...props}
-      id={slug || undefined}
-      className={joinClassNames("headline-medium scroll-mt-20", className)}
-    >
-      {slug ? (
-        <a
-          href={`#${slug}`}
-          className="link decoration-transparent hover:decoration-primary"
-        >
-          {children}
-        </a>
-      ) : (
-        children
-      )}
-    </h2>
-  );
 }
 
 function ExternalLink({
@@ -121,6 +72,8 @@ function CustomImage({
         {...props}
         alt={alt}
         className={joinClassNames("w-full rounded-[1.5rem]", className)}
+        loading="lazy"
+        decoding="async"
       />
       {alt ? (
         <figcaption className="body-medium mt-3 text-center opacity-80">
@@ -131,12 +84,26 @@ function CustomImage({
   );
 }
 
+function ArticleParagraph({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"p">) {
+  if (
+    isValidElement<ComponentPropsWithoutRef<"img">>(children) &&
+    children.type === "img"
+  ) {
+    return <CustomImage {...children.props} />;
+  }
+
+  return <p {...props}>{children}</p>;
+}
+
 export const mdxComponents = {
   h2: LinkHeading,
   a: ExternalLink,
   pre: MarkdownPre,
   section: ArticleSection,
-  img: CustomImage,
+  p: ArticleParagraph,
   LspCode,
   MarkdownCode,
 } as const;

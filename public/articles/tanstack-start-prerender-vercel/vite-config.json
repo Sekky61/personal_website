@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    7
+  ],
+  "code": "    // other vite plugins\n    tanstackStart({\n      prerender: {\n        enabled: true,\n      },\n    }),\n    // ...",
+  "hover": [],
+  "tokens": [
+    {"type":"comment","line":0,"start_col":4,"end_col":25,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":1,"start_col":4,"end_col":17,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"property","line":2,"start_col":6,"end_col":15,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"property","line":3,"start_col":8,"end_col":15,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":3,"start_col":17,"end_col":21,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":6,"start_col":4,"end_col":10,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

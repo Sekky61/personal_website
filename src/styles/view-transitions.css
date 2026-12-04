@@ -1,0 +1,338 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--md-sys-motion-duration-350);
+  animation-timing-function: cubic-bezier(
+    var(--md-sys-motion-easing-emphasized-x0),
+    var(--md-sys-motion-easing-emphasized-y0),
+    var(--md-sys-motion-easing-emphasized-x1),
+    var(--md-sys-motion-easing-emphasized-y1)
+  );
+  overflow: hidden;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
+.article-transition-panel {
+  view-transition-class: article-panel;
+}
+
+.article-transition-image {
+  view-transition-class: article-image;
+}
+
+.article-transition-title {
+  view-transition-class: article-title;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(article-open)::view-transition-new(root) {
+    animation: article-transition-in 220ms ease-out both;
+  }
+
+  ::view-transition-old(*.article-panel),
+  ::view-transition-new(*.article-panel),
+  ::view-transition-old(*.article-image),
+  ::view-transition-new(*.article-image) {
+    block-size: 100%;
+  }
+
+  ::view-transition-old(*.article-image),
+  ::view-transition-new(*.article-image) {
+    object-fit: cover;
+  }
+
+  ::view-transition-old(*.article-title),
+  ::view-transition-new(*.article-title) {
+    block-size: 100%;
+    object-fit: contain;
+    object-position: top left;
+  }
+
+  ::view-transition-old(*.article-title) {
+    animation: article-transition-out 135ms ease-out both;
+  }
+
+  ::view-transition-new(*.article-title) {
+    animation: article-transition-in 180ms ease-out 75ms both;
+  }
+}
+
+@keyframes article-transition-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes article-transition-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(primary-card),
+  ::view-transition-group(profile-portrait) {
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-group(profile-content) {
+    z-index: 3;
+  }
+
+  ::view-transition-group(profile-details) {
+    z-index: 4;
+  }
+
+  :root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-enter)
+  )::view-transition-new(profile-content) {
+    animation: profile-arrive 420ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  }
+
+  :root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-enter)
+  )::view-transition-new(profile-details) {
+    animation: profile-arrive 450ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+  }
+
+  @keyframes profile-arrive {
+    from {
+      opacity: 0;
+      transform: translateX(3rem);
+    }
+  }
+}
+
+/* Move the original pixels throughout the transition; reveal the destination at rest. */
+:root:is(
+  :active-view-transition-type(profile-open),
+  :active-view-transition-type(profile-close)
+)::view-transition-old(primary-card),
+:root:is(
+  :active-view-transition-type(profile-open),
+  :active-view-transition-type(profile-close)
+)::view-transition-old(profile-portrait) {
+  animation: none;
+  opacity: 1;
+}
+
+:root:is(
+  :active-view-transition-type(profile-open),
+  :active-view-transition-type(profile-close)
+)::view-transition-new(primary-card),
+:root:is(
+  :active-view-transition-type(profile-open),
+  :active-view-transition-type(profile-close)
+)::view-transition-new(profile-portrait) {
+  animation: none;
+  opacity: 0;
+}
+
+/* Keep the persistent navigation out of page fades and shared-element morphs. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Main pages identify a primary card; route policy chooses a movement, not a component. */
+:root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(profile-enter),
+    :active-view-transition-type(page-card-morph)
+  )
+  [data-primary-card] {
+  view-transition-name: primary-card;
+}
+
+:root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(profile-enter)
+  )
+  .home-hero-portrait {
+  view-transition-name: profile-portrait;
+}
+
+:root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(profile-enter)
+  )
+  .about-intro {
+  view-transition-name: profile-content;
+}
+
+:root:is(
+    :active-view-transition-type(profile-open),
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(profile-enter)
+  )
+  .about-details {
+  view-transition-name: profile-details;
+}
+
+:root:is(
+    :active-view-transition-type(article-open),
+    :active-view-transition-type(article-close)
+  )
+  :is(
+    .article-transition-panel,
+    .article-transition-title,
+    .article-transition-image
+  ) {
+  view-transition-name: var(--shared-element-name, none);
+}
+
+/* About keeps the source pixels as the primary card moves behind its content. */
+:root:active-view-transition-type(card-stack)::view-transition-old(
+  primary-card
+) {
+  animation: none;
+  opacity: 1;
+}
+
+:root:active-view-transition-type(card-stack)::view-transition-new(
+  primary-card
+) {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep navigation and the shell live; snapshot only the changing content. */
+  :root:active-view-transition-type(page-card-morph),
+  :root:active-view-transition-type(page-card-morph) .site-header {
+    view-transition-name: none;
+  }
+
+  :root:active-view-transition-type(page-card-morph) #main-content {
+    view-transition-name: page-content;
+  }
+
+  ::view-transition-group(page-content) {
+    animation: none;
+    overflow: visible;
+    z-index: 3;
+  }
+
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    object-position: top left;
+  }
+
+  ::view-transition-old(page-content) {
+    animation: article-transition-out var(--md-sys-motion-duration-100) ease-out
+      both;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: article-transition-in var(--md-sys-motion-duration-200) ease-out
+      both;
+  }
+
+  /* Only secondary project sections slide; the primary card has its own morph. */
+  :root:active-view-transition-type(portfolio-enter) .portfolio-stories {
+    view-transition-name: portfolio-stories;
+    view-transition-class: secondary-cards;
+  }
+
+  :root:active-view-transition-type(portfolio-enter) .portfolio-collection {
+    view-transition-name: portfolio-collection;
+    view-transition-class: secondary-cards;
+  }
+
+  ::view-transition-group(*.secondary-cards) {
+    animation: none;
+    overflow: visible;
+  }
+
+  ::view-transition-new(*.secondary-cards) {
+    animation: secondary-cards-arrive var(--md-sys-motion-duration-200) ease-out
+      both;
+  }
+
+  @keyframes secondary-cards-arrive {
+    from {
+      opacity: 0;
+      transform: translateX(1rem);
+    }
+  }
+
+  /* Different contents resolve during the movement, never at the final handoff. */
+  :root:is(
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(page-card-morph)
+  )::view-transition-old(primary-card) {
+    animation: article-transition-out var(--md-sys-motion-duration-200) ease-out
+      both;
+    opacity: 1;
+  }
+
+  :root:is(
+    :active-view-transition-type(profile-close),
+    :active-view-transition-type(page-card-morph)
+  )::view-transition-new(primary-card) {
+    animation: article-transition-in var(--md-sys-motion-duration-200) ease-out
+      both;
+    opacity: 1;
+  }
+
+  :root:active-view-transition-type(page-card-morph)::view-transition-group(
+    primary-card
+  ) {
+    z-index: 2;
+    animation-timing-function: cubic-bezier(
+      var(--md-sys-motion-easing-standard-x0),
+      var(--md-sys-motion-easing-standard-y0),
+      var(--md-sys-motion-easing-standard-x1),
+      var(--md-sys-motion-easing-standard-y1)
+    );
+  }
+
+  :root:active-view-transition-type(page-card-morph)::view-transition-old(
+    primary-card
+  ),
+  :root:active-view-transition-type(page-card-morph)::view-transition-new(
+    primary-card
+  ) {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+}

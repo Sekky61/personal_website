@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    5
+  ],
+  "code": "{\n  \"buildCommand\": \"bun run build\",\n  \"outputDirectory\": \"dist/client\",\n  \"installCommand\": \"bun install\"\n}",
+  "hover": [],
+  "tokens": [
+    {"type":"property","line":1,"start_col":2,"end_col":16,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"string","line":1,"start_col":18,"end_col":33,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"property","line":2,"start_col":2,"end_col":19,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"string","line":2,"start_col":21,"end_col":34,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"property","line":3,"start_col":2,"end_col":18,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"string","line":3,"start_col":20,"end_col":33,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

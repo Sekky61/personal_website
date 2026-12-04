@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expressive LSP hover prototype</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f8f9ff, #111318);
+  --foreground: light-dark(#191c20, #e2e2e9);
+  --card: light-dark(#eef0f8, #1b1e24);
+  --popover: light-dark(#fff, #222631);
+  --secondary: light-dark(#e0e5f2, #2d3240);
+  --border: light-dark(#c2c7d4, #464a56);
+  --muted-foreground: light-dark(#4e5565, #adb5c6);
+  --primary: light-dark(#415f98, #adc6ff);
+  --primary-foreground: light-dark(#fff, #102e60);
+  --ring: var(--primary);
+  --info: var(--primary);
+}
+body { background: var(--background); padding: 16px; max-width: 760px; margin-inline: auto !important; }
+
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans,system-ui);color:var(--foreground)}
+section + section{margin-block-start:28px}
+h2{font-size:19px;line-height:1.2;letter-spacing:-.035em;margin:0 0 4px;font-weight:730}
+p{font-size:13px;margin:0 0 12px;color:var(--muted-foreground)}
+figure{margin:0;min-width:0}
+.chrome{background:var(--card);color:var(--card-foreground,var(--foreground));border:1px solid var(--border);border-radius:23px 10px 24px 24px;padding:7px}
+.bar{display:flex;align-items:center;min-width:0;gap:10px;justify-content:space-between;padding:3px 5px 9px 10px}
+.file{display:flex;align-items:center;min-width:0;gap:8px}
+.file strong{font:600 13px/1.2 var(--font-mono,monospace);overflow-wrap:anywhere}
+.file small{color:var(--muted-foreground);font-size:11px;display:block;margin-top:3px}
+.glyph{font:650 13px/1 var(--font-mono,monospace);padding:9px;border-radius:12px 5px 12px 12px;background:var(--accent-surface,var(--secondary));color:var(--accent-foreground,var(--foreground))}
+button,summary{font:600 13px/1 var(--font-sans,system-ui);cursor:pointer}
+button{color:var(--secondary-foreground,var(--foreground));border:0;background:color-mix(in srgb,var(--primary) 13%,var(--secondary));border-radius:999px;min-width:98px;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,summary:hover{filter:brightness(.94)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button[data-copied]{border-radius:12px;background:var(--accent-surface,var(--secondary))}
+@media(prefers-reduced-motion:no-preference){button{transition:border-radius .2s,background-color .2s}}
+pre{margin:0;padding:13px 0;overflow:auto;border-radius:16px 7px 18px 18px;background:color-mix(in srgb,var(--code-background,var(--secondary)) 88%,var(--foreground));color:var(--foreground);font:12.5px/1.7 var(--font-mono,monospace);tab-size:2}
+code{font:inherit;display:block;min-width:max-content}
+.line{display:block;padding:0 16px 0 0}
+.num{display:inline-block;width:36px;user-select:none;text-align:right;margin-right:14px;color:var(--muted-foreground)}
+.kw{color:color-mix(in srgb,var(--info,var(--foreground)) 66%,var(--foreground));font-weight:650}
+.str{color:color-mix(in srgb,var(--success,var(--foreground)) 66%,var(--foreground))}
+mark{background:none;color:inherit;text-decoration:underline wavy var(--destructive);text-underline-offset:4px}
+.line.issue{background:color-mix(in srgb,var(--destructive) 13%,transparent);box-shadow:inset 3px 0 var(--destructive)}
+.split .bar{background:color-mix(in srgb,var(--primary) 18%,var(--card));color:var(--card-foreground,var(--foreground));border-radius:22px 7px 15px 6px;padding:6px 7px 6px 14px;margin-bottom:4px}
+.split .file small{color:inherit}
+.split .bar button{background:var(--card);color:var(--card-foreground,var(--foreground))}
+.split pre{border-radius:6px 15px 6px 15px}
+details{margin-top:4px;background:var(--destructive-surface,var(--secondary));color:var(--destructive-foreground,var(--foreground));border-radius:6px 15px 18px 18px}
+summary{min-height:44px;padding:14px 14px 11px;line-height:1.25;color:var(--foreground)}
+details p{margin:0;padding:0 14px 12px;color:var(--foreground);line-height:1.45}
+.feedback{display:block;font-size:12px;padding:8px 10px 2px}
+.feedback:empty{padding:0}
+@media(max-width:420px){.bar{gap:5px;padding-inline:4px}.glyph{display:none}.split .bar{padding-inline:10px}.num{width:28px;margin-right:10px}}
+
+h2{margin-bottom:9px}
+.chrome{border-radius:24px;padding:8px}
+pre,.glyph{border-radius:16px}
+.tonal .glyph{background:color-mix(in srgb,var(--primary) 22%,var(--card))}
+.tabbed .bar{padding:2px 3px 8px;gap:8px}
+.tabbed .file{background:color-mix(in srgb,var(--primary) 21%,var(--card));border-radius:16px;padding:8px 12px;align-self:stretch}
+.tabbed .glyph{background:transparent;padding:0}
+.tabbed button,.terminal button{background:var(--primary);color:var(--primary-foreground)}
+.tabbed button[data-copied],.terminal button[data-copied]{background:var(--secondary);color:var(--foreground)}
+.terminal{background:color-mix(in srgb,var(--primary) 14%,var(--card))}
+.terminal .bar{padding-inline:7px 3px}
+.terminal .glyph{background:var(--primary);color:var(--primary-foreground);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;padding:0;flex-shrink:0}
+.terminal pre{background:color-mix(in srgb,var(--primary) 10%,var(--card))}
+.terminal .line:nth-child(odd){background:color-mix(in srgb,var(--foreground) 6%,transparent)}
+@media(max-width:380px){.terminal .glyph{width:30px;height:30px}}
+
+.terminal .bar{padding:3px 5px 9px 10px}
+.terminal .glyph{border-radius:12px;background:color-mix(in srgb,var(--primary) 22%,var(--card));color:var(--foreground);width:auto;height:auto;padding:9px}
+.terminal button,.copy-demo{background:transparent;color:var(--foreground);border-radius:999px;min-height:44px}
+.terminal button:hover,.copy-demo.hovered{background:color-mix(in srgb,var(--foreground) 10%,var(--card));filter:none}
+.terminal button:active{background:color-mix(in srgb,var(--foreground) 18%,var(--card))}
+.terminal button[data-copied],.copy-demo.copied{background:color-mix(in srgb,var(--primary) 17%,var(--card));color:var(--foreground);border-radius:12px}
+.terminal .line:nth-child(odd){background:color-mix(in srgb,var(--foreground) 3%,transparent)}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.states div{display:grid;justify-items:center;gap:5px;background:var(--card);border-radius:16px;padding:8px 4px}
+.states small{color:var(--muted-foreground);font-size:12px}
+.copy-demo{display:grid;place-items:center;font-weight:600;font-size:13px;padding:0 10px}
+.copy-demo.focused{outline:2px solid var(--ring);outline-offset:2px}
+@media(max-width:420px){.terminal .glyph{display:none}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.chrome{position:relative}
+.terminal .symbol{display:inline;min-width:0;min-height:0;padding:0 2px;border-radius:4px;background:transparent;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:4px;cursor:help}
+.terminal .symbol:hover,.terminal .symbol[aria-expanded=true]{background:color-mix(in srgb,var(--primary) 23%,transparent)}
+.lsp{position:relative;margin:8px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--popover,var(--card));color:var(--popover-foreground,var(--foreground));box-shadow:0 4px 18px color-mix(in srgb,var(--background) 66%,transparent)}
+.lsp .signature{font:12px/1.5 var(--font-mono,monospace);overflow-wrap:anywhere}
+.lsp p{color:inherit;margin:7px 0 0;font-size:13px;line-height:1.4}
+@media(min-width:570px){.lsp{position:absolute;z-index:1;inset-inline-start:163px;inset-block-start:146px;width:min(360px,calc(100% - 180px));margin:0}.chrome:has(.lsp:not([hidden])){margin-block-end:45px}}
+
+.terminal .symbol{border-radius:999px;padding-inline:5px}
+.terminal .symbol[aria-expanded=true]{background:var(--primary);color:var(--primary-foreground);text-decoration:none}
+.lsp{padding:0;border:0;border-radius:25px;background:color-mix(in srgb,var(--primary) 18%,var(--popover,var(--card)));transform-origin:24px top}
+.lsp-head{background:var(--primary);color:var(--primary-foreground);border-radius:24px;padding:13px 18px;display:grid;gap:2px}
+.lsp-head strong{font:650 clamp(19px,4.1vw,27px)/1.18 var(--font-mono,monospace);letter-spacing:-.055em}
+.lsp-kind{font-size:12px;font-weight:600}
+.lsp-body{padding:12px 18px 16px}
+.lsp .signature{background:var(--popover,var(--card));padding:8px 10px;border-radius:12px}
+.lsp .signature b{font-weight:700}
+@media(min-width:570px){
+.lsp{inset-inline-start:172px;inset-block-start:151px;width:min(378px,calc(100% - 184px))}
+.lsp:before{content:"";position:absolute;inset-block-start:-7px;inset-inline-start:28px;width:15px;height:15px;border-radius:4px;background:var(--primary);transform:rotate(45deg)}
+.chrome:has(.lsp:not([hidden])){margin-block-end:112px}
+}
+@media(prefers-reduced-motion:no-preference){
+.lsp:not([hidden]){animation:unfold 320ms cubic-bezier(.22,1.42,.36,1) both}
+@keyframes unfold{from{opacity:0;transform:translateY(-5px) scale(.89,.78)}to{opacity:1;transform:none}}
+}
+</style>
+<section>
+  <figure class="chrome tonal terminal" lang="en">
+    <figcaption class="bar"><div class="file"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><div><strong>reading-time.ts</strong><small>TypeScript</small></div></div><button type="button"><span aria-hidden="true">⧉</span><span>Copy</span></button></figcaption>
+    <pre tabindex="0" aria-label="Code in reading-time.ts"><code><span class="line"><span class="num" aria-hidden="true">1</span><span class="kw">const</span> wordsPerMinute = 220;</span><span class="line"><span class="num" aria-hidden="true">2</span></span><span class="line"><span class="num" aria-hidden="true">3</span><span class="kw">export function</span> <button class="symbol" type="button" aria-controls="symbol-doc" aria-expanded="true">readingTime</button>(wordCount: number) {</span><span class="line"><span class="num" aria-hidden="true">4</span>  <span class="kw">return</span> Math.ceil(wordCount / wordsPerMinute);</span><span class="line"><span class="num" aria-hidden="true">5</span>}</span></code></pre>
+    <aside id="symbol-doc" class="lsp" aria-label="Symbol information">
+      <div class="lsp-head"><span class="lsp-kind">Function</span><strong>readingTime</strong></div>
+      <div class="lsp-body"><div class="signature"><span>(wordCount: number)</span><b> → number</b></div>
+      <p>Estimates reading time from a word count. Rounds up to the next whole minute.</p></div>
+    </aside>
+    <span class="feedback" role="status"></span>
+  </figure>
+</section><script>
+for (const button of document.querySelectorAll('.bar button')) {
+  let timer;
+  button.addEventListener('click', async () => {
+    const sample = button.closest('figure');
+    const status = sample.querySelector('[role=status]');
+    const label = button.lastElementChild;
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText([...sample.querySelectorAll('.line')].map(line => line.textContent.slice(line.firstElementChild.textContent.length)).join('\n'));
+      button.dataset.copied = '';
+      label.textContent = 'Copied'; button.firstElementChild.textContent = '✓';
+      status.textContent = 'Code copied to clipboard.';
+      status.style.position = 'absolute';
+      status.style.clipPath = 'inset(50%)';
+      timer = setTimeout(() => {delete button.dataset.copied; label.textContent = 'Copy'; button.firstElementChild.textContent = '⧉'; status.textContent = '';}, 1800);
+    } catch {
+      delete button.dataset.copied;
+      label.textContent = 'Copy'; button.firstElementChild.textContent = '⧉';
+      status.removeAttribute('style');
+      status.textContent = 'Could not copy. Select the code to copy it manually.';
+    }
+  });
+}
+const symbol = document.querySelector('.symbol');
+const docs = document.getElementById('symbol-doc');
+let pinned = false;
+let dismissal;
+function show(open) {
+  clearTimeout(dismissal);
+  docs.hidden = !open;
+  symbol.setAttribute('aria-expanded', String(open));
+}
+function leave(event) {
+  if (event.pointerType === 'mouse' && !pinned) dismissal = setTimeout(() => show(false), 240);
+}
+symbol.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') show(true); });
+symbol.addEventListener('pointerleave', leave);
+docs.addEventListener('pointerenter', () => clearTimeout(dismissal));
+docs.addEventListener('pointerleave', leave);
+symbol.addEventListener('click', () => {
+  pinned = !pinned;
+  show(pinned);
+});
+document.addEventListener('pointerdown', (event) => {
+  if (symbol.contains(event.target) || docs.contains(event.target)) return;
+  pinned = false;
+  show(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !docs.hidden) {
+    pinned = false;
+    show(false);
+  }
+});
+</script>

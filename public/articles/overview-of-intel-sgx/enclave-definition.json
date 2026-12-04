@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    13
+  ],
+  "code": "enclave {\n\t\tfrom \"sgx_tstdc.edl\" import *;\n\n\t\ttrusted {\n\t\t\t\t/* define ECALLs here. */\n\t\t\t\tpublic uint32_t get_sealed_data_size();\n\t\t\t\tpublic sgx_status_t seal_data([out, size=data_size] uint8_t* sealed_blob, uint32_t data_size);\n\t\t};\n\n\t\tuntrusted {\n\t\t\t\t/* define OCALLs here. */\n\t\t};\n};",
+  "file_name": "config.edl",
+  "hover": [],
+  "tokens": [
+    {"type":"keyword","line":0,"start_col":0,"end_col":7,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":1,"start_col":2,"end_col":6,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"string","line":1,"start_col":7,"end_col":22,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":1,"start_col":23,"end_col":29,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":3,"start_col":2,"end_col":9,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":4,"start_col":4,"end_col":29,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":5,"start_col":11,"end_col":19,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":5,"start_col":20,"end_col":40,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":6,"start_col":11,"end_col":23,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"function","line":6,"start_col":24,"end_col":33,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":6,"start_col":56,"end_col":63,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"type","line":6,"start_col":78,"end_col":86,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"keyword","line":9,"start_col":2,"end_col":11,"client_id":0,"modifiers":[],"marked":false},
+    {"type":"comment","line":10,"start_col":4,"end_col":29,"client_id":0,"modifiers":[],"marked":false}
+  ]
+}

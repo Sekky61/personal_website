@@ -1,52 +1,28 @@
-import { useLiveQuery } from "@tanstack/react-db";
 import { ClientOnly } from "@tanstack/react-router";
 import { Laptop, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { themeCollection } from "#/db-collections";
 import {
   applyThemeMode,
-  getLegacyStoredThemeMode,
   getStoredThemeMode,
-  LEGACY_THEME_STORAGE_KEY,
-  THEME_PREFERENCE_ID,
+  setStoredThemeMode,
   type ThemeMode,
 } from "#/lib/theme";
 
 export default function ThemeToggle() {
   return (
-    <ClientOnly
-      fallback={<ThemeToggleButton label="Theme mode: auto." mode="auto" />}
-    >
+    <ClientOnly fallback={<ThemeToggleButton label="Theme" mode="auto" />}>
       <ThemeToggleContent />
     </ClientOnly>
   );
 }
 
 function ThemeToggleContent() {
-  const { data: themePreference } = useLiveQuery((q) =>
-    q.from({ themePreference: themeCollection }).findOne(),
-  );
-  const [fallbackMode] = useState<ThemeMode>(() => getStoredThemeMode());
-  const mode = themePreference?.mode ?? fallbackMode;
+  const [mode, setMode] = useState<ThemeMode>(() => getStoredThemeMode());
 
   useEffect(() => {
     applyThemeMode(mode);
   }, [mode]);
-
-  useEffect(() => {
-    if (themePreference) {
-      return;
-    }
-
-    const legacyMode = getLegacyStoredThemeMode();
-    if (!legacyMode) {
-      return;
-    }
-
-    themeCollection.insert({ id: THEME_PREFERENCE_ID, mode: legacyMode });
-    window.localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
-  }, [themePreference]);
 
   useEffect(() => {
     if (mode !== "auto") {
@@ -62,24 +38,15 @@ function ThemeToggleContent() {
     };
   }, [mode]);
 
+  const nextMode =
+    mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
+
   function toggleMode() {
-    const nextMode: ThemeMode =
-      mode === "light" ? "dark" : mode === "dark" ? "auto" : "light";
-
-    if (themePreference) {
-      themeCollection.update(THEME_PREFERENCE_ID, (draft) => {
-        draft.mode = nextMode;
-      });
-      return;
-    }
-
-    themeCollection.insert({ id: THEME_PREFERENCE_ID, mode: nextMode });
+    setMode(nextMode);
+    setStoredThemeMode(nextMode);
   }
 
-  const label =
-    mode === "auto"
-      ? "Theme mode: auto (system). Click to switch to light mode."
-      : `Theme mode: ${mode}. Click to switch mode.`;
+  const label = `Theme: ${mode === "auto" ? "system" : mode}. Switch to ${nextMode === "auto" ? "system" : nextMode}.`;
 
   const icon =
     mode === "auto" ? (
@@ -115,10 +82,11 @@ function ThemeToggleButton({
     <button
       type="button"
       onClick={onClick}
+      disabled={!onClick}
       aria-label={label}
       title={label}
       data-theme-toggle-mode={mode}
-      className="group easing-standard duration-short3 flex h-[48px] w-[48px] items-center justify-center rounded-full text-primary-40 transition hover:bg-primary-95 dark:text-primary-80 dark:hover:bg-primary-15"
+      className="group easing-standard duration-short3 flex h-[48px] w-[48px] items-center justify-center rounded-full text-theme-toggle-icon transition hover:bg-theme-toggle-hover"
     >
       {icon ?? <Laptop size={18} />}
     </button>

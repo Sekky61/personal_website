@@ -11,6 +11,8 @@ skills:
     load: "node_modules/@tanstack/react-db/skills/react-db/SKILL.md"
   - task: "working on app or Vite devtools setup"
     load: "node_modules/@tanstack/devtools/skills/devtools-app-setup/SKILL.md"
+  - task: "creating or revising procedural cover illustrations for articles"
+    load: ".agents/skills/article-artwork/SKILL.md"
 <!-- intent-skills:end -->
 
 # Module conventions

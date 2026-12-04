@@ -1,7 +1,7 @@
+import { getRepositoriesByTiers, RepositoryCard } from "@modules/portfolio";
 import { createFileRoute } from "@tanstack/react-router";
-import { RepoCard } from "../components/RepoCard";
-import { getRepositories } from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
+import { ProjectContext } from "../modules/portfolio/ProjectContext";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -11,23 +11,74 @@ export const Route = createFileRoute("/portfolio")({
       },
     ],
   }),
-  loader: () => getRepositories(),
+  loader: () => {
+    const projectsResult = getRepositoriesByTiers();
+
+    if (projectsResult.isErr()) {
+      throw new Error(projectsResult.error.message, {
+        cause: projectsResult.error,
+      });
+    }
+
+    return projectsResult.value;
+  },
   component: Portfolio,
 });
 
 function Portfolio() {
-  const projects = Route.useLoaderData();
+  const projectsByTiers = Route.useLoaderData();
+  const [featured, ...selected] = projectsByTiers.S ?? [];
+  const otherProjects = projectsByTiers.A ?? [];
 
   return (
-    <>
-      <h1 className="display-medium mb-4">My portfolio</h1>
-      <p>Here are some of the projects I have worked on.</p>
-      <h2 className="headline-medium my-6">Highlighted Repositories</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {projects.map((repo) => (
-          <RepoCard repo={repo} key={repo.name} />
-        ))}
-      </div>
-    </>
+    <div className="portfolio">
+      <header className="portfolio-page-intro">
+        <h1 className="display-medium">My portfolio</h1>
+      </header>
+      {featured && (
+        <section className="portfolio-lead" aria-label={featured.name}>
+          <RepositoryCard repo={featured} heading="h2" featured />
+        </section>
+      )}
+      {selected.length > 0 && (
+        <div className="portfolio-stories">
+          {selected.map((repo) => (
+            <section
+              className="portfolio-project"
+              key={repo.link ?? repo.name}
+              aria-label={repo.name}
+            >
+              <div className="portfolio-project-card">
+                <RepositoryCard
+                  repo={repo}
+                  heading="h2"
+                  showDescription={false}
+                />
+              </div>
+              <ProjectContext repo={repo} />
+            </section>
+          ))}
+        </div>
+      )}
+      {otherProjects.length > 0 && (
+        <section
+          className="portfolio-collection"
+          aria-labelledby="more-projects"
+        >
+          <div className="portfolio-collection-heading">
+            <h2 id="more-projects" className="headline-large">
+              More projects
+            </h2>
+          </div>
+          <ul className="portfolio-grid">
+            {otherProjects.map((repo) => (
+              <li key={repo.link ?? repo.name}>
+                <RepositoryCard repo={repo} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

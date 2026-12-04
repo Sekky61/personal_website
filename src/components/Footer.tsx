@@ -4,13 +4,17 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-10 px-4 py-4">
-      <div className="small-container flex flex-col gap-2">
+    <footer className="mt-10 py-4">
+      <div className="small-container px-4">
         <div>
-          {APP_DATA.authorName}, {year}
+          {APP_DATA.authorName}{" "}
+          <span className="opacity-50" aria-hidden>
+            ·
+          </span>{" "}
+          {year}
         </div>
-        <div className="flex flex-wrap gap-1">
-          <span>Got feedback? Visit</span>
+        <div className="text-sm">
+          <span>Got feedback? Visit&nbsp;</span>
           <a
             target="_blank"
             href={APP_DATA.feedbackUrl}
@@ -19,7 +23,6 @@ export default function Footer() {
           >
             issues on GitHub
           </a>
-          <span>while the migration is in progress.</span>
         </div>
       </div>
     </footer>

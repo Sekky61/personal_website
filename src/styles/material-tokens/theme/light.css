@@ -27,13 +27,13 @@
   /* Error container */
   --md-sys-color-error-container: var(--md-ref-palette-error90);
   /* On tertiary container */
-  --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary10);
+  --md-sys-color-on-tertiary-container: #164f53;
   /* On tertiary */
   --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary100);
   /* Tertiary container */
-  --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary90);
+  --md-sys-color-tertiary-container: #cde8ea;
   /* Tertiary */
-  --md-sys-color-tertiary: var(--md-ref-palette-tertiary40);
+  --md-sys-color-tertiary: #277377;
   /* Shadow */
   --md-sys-color-shadow: var(--md-ref-palette-neutral0);
   /* Error */
@@ -81,6 +81,5 @@
   --md-sys-color-surface-container-high: var(--md-ref-palette-neutral92);
   --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral90);
 
-  --md-sys-color-code-background: var(--md-ref-palette-neutral20);
-  --md-sys-on-color-code-background: var(--md-ref-palette-neutral95);
+  --site-theme-toggle-hover: var(--md-ref-palette-primary95);
 }

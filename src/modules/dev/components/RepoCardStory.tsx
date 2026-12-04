@@ -1,5 +1,5 @@
+import { RepositoryCard } from "@modules/portfolio";
 import { useState } from "react";
-import { RepoCard } from "../../../components/RepoCard";
 import { splitLines } from "../../../lib/split-lines";
 import { StringField } from "../../forms/components/StringField";
 import { StringListField } from "../../forms/components/StringListField";
@@ -9,7 +9,7 @@ import { StorySection } from "./StorySection";
 export function RepoCardStory() {
   const [name, setName] = useState(defaultRepo.name);
   const [description, setDescription] = useState(defaultRepo.description);
-  const [link, setLink] = useState(defaultRepo.link);
+  const [link, setLink] = useState(defaultRepo.link ?? "");
   const [technologiesValue, setTechnologiesValue] = useState(
     defaultRepo.technologies.join("\n"),
   );
@@ -37,12 +37,12 @@ export function RepoCardStory() {
       }
       preview={
         <div className="w-full max-w-sm">
-          <RepoCard
+          <RepositoryCard
             repo={{
               ...defaultRepo,
               name,
               description,
-              link,
+              link: link || null,
               technologies: splitLines(technologiesValue),
             }}
           />
