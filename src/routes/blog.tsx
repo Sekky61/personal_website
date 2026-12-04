@@ -22,9 +22,9 @@ function BlogListing() {
     <>
       <h1 className="display-medium mb-8">The Blog</h1>
       <ul className="flex flex-col gap-6">
-        {posts.map((post) => (
+        {posts.map((post, index) => (
           <li key={post.slug}>
-            <ArticlePreviewCard post={post} />
+            <ArticlePreviewCard post={post} featured={index === 0} />
           </li>
         ))}
       </ul>

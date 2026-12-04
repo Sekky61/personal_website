@@ -2,7 +2,6 @@ import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { APP_DATA } from "../lib/metadata/app-data";
-import { captureProfileCardSizes } from "../modules/view-transitions/helpers/capture-profile-card-sizes";
 import { GithubMark } from "./GithubMark";
 import HeaderLogo from "./HeaderLogo";
 import ThemeToggle from "./ThemeToggle";
@@ -79,7 +78,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 surface border-b border-surface-variant/70 backdrop-blur-sm"
+      className="site-header sticky top-0 z-50 surface border-b border-surface-variant/70 backdrop-blur-sm"
     >
       <div className="small-container flex h-[56px] items-center justify-between gap-3 px-4">
         <HeaderLogo />
@@ -91,21 +90,15 @@ export default function Header() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    onClickCapture={
-                      link.to === "/about" ? captureProfileCardSizes : undefined
-                    }
-                    viewTransition={
-                      link.to === "/about"
-                        ? {
-                            types: [
-                              pathname === "/"
-                                ? "profile-open"
-                                : "profile-enter",
-                            ],
-                          }
-                        : false
-                    }
                     className="label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                    inactiveProps={
+                      link.to === "/blog" && pathname.startsWith("/post/")
+                        ? {
+                            className: "primary-container",
+                            "aria-current": "true",
+                          }
+                        : {}
+                    }
                     activeProps={{
                       className:
                         "label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline primary-container",
@@ -154,21 +147,15 @@ export default function Header() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    onClickCapture={
-                      link.to === "/about" ? captureProfileCardSizes : undefined
-                    }
-                    viewTransition={
-                      link.to === "/about"
-                        ? {
-                            types: [
-                              pathname === "/"
-                                ? "profile-open"
-                                : "profile-enter",
-                            ],
-                          }
-                        : false
-                    }
                     className="label-large block rounded-xl px-4 py-3 no-underline hover:bg-primary-container hover:text-on-primary-container"
+                    inactiveProps={
+                      link.to === "/blog" && pathname.startsWith("/post/")
+                        ? {
+                            className: "primary-container",
+                            "aria-current": "true",
+                          }
+                        : {}
+                    }
                     activeProps={{
                       className:
                         "label-large block rounded-xl px-4 py-3 no-underline primary-container",

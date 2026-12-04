@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { GithubMark } from "../../../components/GithubMark";
 import { LinkedinMark } from "../../../components/LinkedinMark";
-import { LinkHeading } from "../../../components/post/LinkHeading";
 import { APP_DATA } from "../../../lib/metadata/app-data";
 import { ProfileIntroCard } from "../../profile/components/ProfileIntroCard";
 import { ProfilePortraitCard } from "../../profile/components/ProfilePortraitCard";
@@ -14,7 +13,6 @@ export function AboutPage() {
       <div className="about-stack">
         <Link
           to="/"
-          viewTransition={{ types: ["profile-close"] }}
           className="about-stack-return"
           aria-label="Zpět na hlavní stránku"
         >
@@ -25,13 +23,12 @@ export function AboutPage() {
           <div>
             <h1 className="about-title">Very much a computer person.</h1>
             <p className="about-lead">
-              I am a programmer who enjoys web technologies and admires
-              low-level and systems programming.
+              I build web apps and care about how they're put together.
             </p>
             <p className="about-description">
-              I love exploring new languages and have a lot of opinions about
-              the world of software—opinions I'm excited to have challenged by
-              new experiences.
+              My first website was a fourth-grade project. These days, I work
+              with Angular at EOS and spend my own time exploring other
+              languages and systems programming.
             </p>
             <div className="about-links">
               <a
@@ -62,13 +59,14 @@ export function AboutPage() {
               </a>
             </div>
           </div>
-          <img
-            className="about-portrait"
-            src="/img/myFace.webp"
-            alt="Michal Majer"
-            width={240}
-            height={280}
-          />
+          <div className="about-portrait">
+            <img
+              src="/img/myFace.webp"
+              alt="Michal Majer"
+              width={240}
+              height={280}
+            />
+          </div>
         </header>
       </div>
 
@@ -77,21 +75,21 @@ export function AboutPage() {
 
         <div className="about-side">
           <section aria-labelledby="education">
-            <LinkHeading id="education" className="about-section-title">
+            <h2 id="education" className="about-section-title">
               Education
-            </LinkHeading>
+            </h2>
             <p>
-              I hold a master's degree from the Faculty of Information
-              Technology at Brno University of Technology.
+              I graduated from FIT at Brno University of Technology in 2024 with
+              a master's degree in cybersecurity.
             </p>
           </section>
           <section className="about-offline" aria-labelledby="offline">
-            <LinkHeading id="offline" className="about-section-title">
+            <h2 id="offline" className="about-section-title">
               Away from the keyboard
-            </LinkHeading>
+            </h2>
             <p>
-              Reading sci-fi, the occasional video game, and lifting weights.
-              I've also recently discovered a passion for bouldering.
+              I read sci-fi, play the occasional videogame, and lift weights.
+              Lately, I've been getting into bouldering.
             </p>
           </section>
         </div>

@@ -1,17 +1,15 @@
 import { MDXProvider } from "@mdx-js/react";
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Suspense, use } from "react";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { Pill } from "#/components/Pill";
 import { mdxComponents } from "../components/post/blockRendering";
-import {
-  formatDate,
-  getArticlePreviewBySlug,
-  loadArticleBySlug,
-} from "../lib/content";
+import { articleComponents } from "../lib/article-components";
+import { formatDate, getArticlePreviewBySlug } from "../lib/content";
 import { pageTitle } from "../lib/metadata/page-title";
 import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
 import { postTitleImageViewTransitionName } from "../modules/view-transitions/helpers/post-title-image-view-transition-name";
 import { postTitleViewTransitionName } from "../modules/view-transitions/helpers/post-title-view-transition-name";
+import { sharedElementStyle } from "../modules/view-transitions/helpers/shared-element-style";
 
 export const Route = createFileRoute("/post/$slug")({
   loader: ({ params }) => {
@@ -63,14 +61,20 @@ function ArticlePage() {
 
   return (
     <article className="article-layout">
+      <Link
+        to="/blog"
+        className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-2 label-large text-primary no-underline transition-colors duration-short2 easing-standard hover:bg-primary-container hover:text-on-primary-container motion-reduce:transition-none"
+      >
+        <ArrowLeft size={18} aria-hidden="true" />
+        Back to blog
+      </Link>
       <header className="article-masthead">
         <div
           className="article-transition-panel article-hero primary-container"
-          style={{
-            viewTransitionName: postPanelViewTransitionName(
-              articlePreview.slug,
-            ),
-          }}
+          data-primary-card=""
+          style={sharedElementStyle(
+            postPanelViewTransitionName(articlePreview.slug),
+          )}
         >
           <div className="article-hero-meta">
             <span>
@@ -87,11 +91,9 @@ function ArticlePage() {
 
           <h1
             className="article-transition-title text-article-title font-sans"
-            style={{
-              viewTransitionName: postTitleViewTransitionName(
-                articlePreview.slug,
-              ),
-            }}
+            style={sharedElementStyle(
+              postTitleViewTransitionName(articlePreview.slug),
+            )}
           >
             {titleSuffix ? (
               <>
@@ -111,11 +113,9 @@ function ArticlePage() {
         {articlePreview.titleImage ? (
           <div
             className="article-transition-image article-cover relative overflow-hidden"
-            style={{
-              viewTransitionName: postTitleImageViewTransitionName(
-                articlePreview.slug,
-              ),
-            }}
+            style={sharedElementStyle(
+              postTitleImageViewTransitionName(articlePreview.slug),
+            )}
           >
             <img
               alt=""
@@ -127,20 +127,15 @@ function ArticlePage() {
       </header>
 
       <div className="article-content">
-        <Suspense fallback={<p>Loading article…</p>}>
-          <LoadedArticle slug={articlePreview.slug} />
-        </Suspense>
+        <LoadedArticle slug={articlePreview.slug} />
       </div>
     </article>
   );
 }
 
 function LoadedArticle({ slug }: { slug: string }) {
-  const article = use(loadArticleBySlug(slug));
-
-  if (!article) throw notFound();
-
-  const Content = article.Content;
+  const Content = articleComponents[`../content/articles/${slug}.mdx`];
+  if (!Content) throw notFound();
   return (
     <MDXProvider components={mdxComponents}>
       <Content />

@@ -1,19 +1,19 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from "@playwright/test";
 
-const previewPort = 4173
-const previewHost = '127.0.0.1'
-const baseURL = `http://${previewHost}:${previewPort}`
+const previewPort = 4173;
+const previewHost = "127.0.0.1";
+const baseURL = `http://${previewHost}:${previewPort}`;
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: "./tests/e2e",
   use: {
     baseURL,
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
   },
   projects: [
     {
-      name: 'chromium',
-      use: devices['Desktop Chrome'],
+      name: "chromium",
+      use: devices["Desktop Chrome"],
     },
   ],
   webServer: {
@@ -22,4 +22,4 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },
-})
+});

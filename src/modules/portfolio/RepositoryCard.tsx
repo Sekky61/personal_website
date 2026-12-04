@@ -35,6 +35,7 @@ export function RepositoryCard({
         : {})}
       className="repository-card"
       data-featured={featured || undefined}
+      data-primary-card={featured ? "" : undefined}
       style={style}
       aria-labelledby={repo.link ? `${titleId} ${destinationId}` : titleId}
     >

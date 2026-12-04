@@ -33,7 +33,7 @@ function Portfolio() {
   return (
     <div className="portfolio">
       <header className="portfolio-page-intro">
-        <h1 className="display-large">My portfolio</h1>
+        <h1 className="display-medium">My portfolio</h1>
       </header>
       {featured && (
         <section className="portfolio-lead" aria-label={featured.name}>

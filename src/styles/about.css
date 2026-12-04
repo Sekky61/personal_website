@@ -30,6 +30,7 @@
     inset: 0 auto auto 0;
     border-radius: 3rem 3rem 1rem 3rem;
     overflow: hidden;
+    max-block-size: calc(100% - 3rem);
     pointer-events: auto;
     cursor: pointer;
   }
@@ -37,6 +38,7 @@
   .home-hero-intro.about-stack-intro {
     transform: rotate(-4deg);
     inline-size: var(--profile-intro-width, 58%);
+    max-inline-size: 100%;
     block-size: var(--profile-intro-height, 20rem);
     border-radius: var(--profile-intro-radius, 3rem 3rem 1rem 3rem);
   }
@@ -60,7 +62,6 @@
     padding: 1.75rem;
     background: var(--color-surface-container-low);
     border-radius: 2rem 2rem 0.75rem 2rem;
-    view-transition-name: profile-content;
   }
 
   .about-title {
@@ -85,11 +86,19 @@
   }
 
   .about-portrait {
+    align-self: start;
     inline-size: 100%;
     block-size: 15rem;
-    object-fit: cover;
-    border-radius: 5rem 5rem 1.5rem 5rem;
+    overflow: hidden;
+    border-radius: 5rem 1.5rem 5rem 5rem;
     background: var(--color-secondary-container);
+  }
+
+  .about-portrait img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 
   .about-links {
@@ -147,7 +156,6 @@
     grid-template-columns: 1.1fr 1fr;
     gap: 2rem;
     padding-block-start: 1.25rem;
-    view-transition-name: profile-details;
   }
 
   .about-section-title {
@@ -160,6 +168,10 @@
 
   .about-toolbox {
     grid-column: 1 / -1;
+  }
+
+  .about-toolbox > .about-section-title {
+    padding-inline: 1.75rem;
   }
 
   .about-lessons {
@@ -206,7 +218,7 @@
     block-size: 14rem;
     min-inline-size: 0;
     overflow: hidden;
-    padding: 1.25rem;
+    padding: 1.75rem;
   }
 
   .about-lesson-react {
@@ -296,7 +308,7 @@
   }
 
   .about-lesson-caption {
-    padding: 0.75rem 1.25rem 0;
+    padding: 0.75rem 1.75rem 0;
   }
 
   .about-lesson-caption p {
@@ -307,6 +319,7 @@
   }
 
   .about-toolbox-foot {
+    padding-inline: 1.75rem;
     display: grid;
     grid-template-columns: max-content repeat(6, max-content);
     gap: 0.625rem 0.5rem;
@@ -451,8 +464,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     padding: 1.25rem;
-    background: var(--color-secondary-container);
-    color: var(--color-on-secondary-container);
+    background: var(--color-surface-container-low);
+    color: var(--color-on-surface);
     border-radius: 0.75rem 2rem 2rem 2rem;
   }
 
@@ -472,7 +485,7 @@
       grid-row: 1;
       inline-size: 6rem;
       block-size: 6rem;
-      border-radius: 2rem 2rem 0.75rem 2rem;
+      border-radius: 2rem 0.75rem 2rem 2rem;
     }
 
     .about-details {
@@ -482,6 +495,20 @@
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .about-portrait img {
+      transition: transform var(--md-sys-motion-duration-200)
+        cubic-bezier(
+          var(--md-sys-motion-easing-standard-x0),
+          var(--md-sys-motion-easing-standard-y0),
+          var(--md-sys-motion-easing-standard-x1),
+          var(--md-sys-motion-easing-standard-y1)
+        );
+    }
+
+    .about-portrait:hover img {
+      transform: scale(1.03) translateX(-1%);
+    }
+
     .about-stack-intro,
     .about-stack-portrait {
       transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);

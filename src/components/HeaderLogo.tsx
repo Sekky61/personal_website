@@ -5,7 +5,6 @@ export default function HeaderLogo() {
   return (
     <Link
       to="/"
-      viewTransition={{ types: ["profile-close"] }}
       activeOptions={{ exact: true }}
       className="header-logo group flex items-center gap-0 no-underline text-on-surface transition-colors hover:text-primary"
       aria-label={`${APP_DATA.authorName} home`}

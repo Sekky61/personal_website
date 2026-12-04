@@ -12,9 +12,11 @@ test("A visitor opens About me and reads about Michal and his education", async 
     page.getByRole("heading", { name: "Very much a computer person." }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Education" })).toBeVisible();
-  await expect(page.locator('h2 a[href="#education"]')).toBeVisible();
   await expect(
-    page.getByText(/I am a programmer who enjoys web technologies/),
+    page.getByRole("heading", { name: "Education" }).getByRole("link"),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("I build web apps and care about how they're put together."),
   ).toBeVisible();
   await expect(page.locator("strong")).toContainText([
     "React",

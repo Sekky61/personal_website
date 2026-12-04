@@ -28,10 +28,13 @@ export type AboutContent = {
 };
 
 const articlePreviews = articleMetadata as ArticlePreview[];
-const rawArticleLoaders = import.meta.glob<string>("../content/articles/*.mdx", {
-  import: "default",
-  query: "?raw",
-});
+const rawArticleLoaders = import.meta.glob<string>(
+  "../content/articles/*.mdx",
+  {
+    import: "default",
+    query: "?raw",
+  },
+);
 const articlePromises = new Map<string, Promise<Article | undefined>>();
 const aboutSourceLoader = import.meta.glob<string>("../content/about_me.mdx", {
   import: "default",
@@ -73,7 +76,8 @@ export function getArticlePreviewBySlug(slug: string) {
 }
 
 export function getAboutContent() {
-  aboutPromise ??= aboutSourceLoader!().then(async (source) => {
+  if (!aboutSourceLoader) throw new Error("Missing about page content");
+  aboutPromise ??= aboutSourceLoader().then(async (source) => {
     const [markdown, mdx] = await Promise.all([
       import("../modules/markdown/helpers/parse-markdown-document"),
       import("./mdx"),

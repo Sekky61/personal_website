@@ -2,29 +2,35 @@ import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import type { ArticlePreview } from "../lib/content";
 import { formatDate } from "../lib/content";
+import { cn } from "../lib/utils";
 import { postPanelViewTransitionName } from "../modules/view-transitions/helpers/post-panel-view-transition-name";
 import { postTitleImageViewTransitionName } from "../modules/view-transitions/helpers/post-title-image-view-transition-name";
 import { postTitleViewTransitionName } from "../modules/view-transitions/helpers/post-title-view-transition-name";
+import { sharedElementStyle } from "../modules/view-transitions/helpers/shared-element-style";
 import { ElevatedCard } from "./Card";
 import { Pill, Pills } from "./Pill";
 
 export function ArticlePreviewCard({
   post,
   heading: Heading = "h2",
+  featured = false,
 }: {
   post: ArticlePreview;
   heading?: "h2" | "h3";
+  featured?: boolean;
 }) {
   const titleId = useId();
-  const draftId = useId();
+  const badgeId = useId();
 
   return (
     <Link
       to="/post/$slug"
       params={{ slug: post.slug }}
-      viewTransition={{ types: ["article-open"] }}
-      className="block no-underline"
-      aria-labelledby={post.published ? titleId : `${titleId} ${draftId}`}
+      className={cn("block no-underline", featured && "blog-featured")}
+      data-primary-card={featured ? "" : undefined}
+      aria-labelledby={
+        !post.published || featured ? `${titleId} ${badgeId}` : titleId
+      }
       data-article-preview=""
     >
       <ElevatedCard
@@ -32,25 +38,21 @@ export function ArticlePreviewCard({
         {...(post.titleImage
           ? {}
           : {
-              style: {
-                viewTransitionName: postPanelViewTransitionName(post.slug),
-              },
+              style: sharedElementStyle(postPanelViewTransitionName(post.slug)),
             })}
       >
         {post.titleImage ? (
-          <div className="surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-auto md:w-[200px] md:rounded-l-medium md:rounded-r-none">
+          <div className="article-preview-media surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-auto md:w-[200px] md:rounded-l-medium md:rounded-r-none">
             <span
               aria-hidden="true"
               className="article-transition-panel absolute inset-0 bg-surface-container-high [border-radius:inherit]"
-              style={{
-                viewTransitionName: postPanelViewTransitionName(post.slug),
-              }}
+              style={sharedElementStyle(postPanelViewTransitionName(post.slug))}
             />
             <div
               className="article-transition-image absolute inset-0 overflow-hidden [border-radius:inherit]"
-              style={{
-                viewTransitionName: postTitleImageViewTransitionName(post.slug),
-              }}
+              style={sharedElementStyle(
+                postTitleImageViewTransitionName(post.slug),
+              )}
             >
               <img
                 src={post.titleImage}
@@ -68,13 +70,16 @@ export function ArticlePreviewCard({
             <Heading
               id={titleId}
               className="article-transition-title m-0 text-3xl group-hover:underline decoration-primary-40"
-              style={{
-                viewTransitionName: postTitleViewTransitionName(post.slug),
-              }}
+              style={sharedElementStyle(postTitleViewTransitionName(post.slug))}
             >
               {post.title}
             </Heading>
-            {!post.published ? <Pill id={draftId}>Draft</Pill> : null}
+            {(!post.published || featured) && (
+              <span id={badgeId} className="flex shrink-0 flex-wrap gap-1">
+                {featured && <Pill variant="contrast">Latest</Pill>}
+                {!post.published && <Pill>Draft</Pill>}
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-4 pb-1 text-md font-semibold">
@@ -89,7 +94,10 @@ export function ArticlePreviewCard({
           </p>
 
           {post.tags && post.tags.length > 0 ? (
-            <Pills texts={post.tags.slice(0, 3)} />
+            <Pills
+              texts={post.tags.slice(0, 3)}
+              variant={featured ? "contrast" : "default"}
+            />
           ) : null}
         </div>
       </ElevatedCard>

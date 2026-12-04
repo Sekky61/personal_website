@@ -8,6 +8,7 @@
 
 @import "./styles/portfolio.css";
 @import "./styles/about.css";
+@import "./styles/blog.css";
 
 @import "tailwindcss";
 
@@ -806,6 +807,11 @@
   :root {
     @apply selection:bg-tertiary-container selection:text-on-tertiary-container;
     scroll-padding-block-start: 5rem;
+  }
+
+  /* Navigation focuses this region as a reading position, not as a control. */
+  #main-content:focus {
+    outline: none;
   }
 
   :where(a[href], button, input, select, textarea, summary):focus-visible {

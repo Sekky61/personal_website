@@ -1,0 +1,30 @@
+@layer components {
+  .blog-featured {
+    border-radius: var(--radius-card);
+  }
+
+  .blog-featured > .article-transition-panel {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+
+  .blog-featured .article-preview-media {
+    min-block-size: 13rem;
+  }
+
+  .blog-featured .article-transition-title {
+    font-size: clamp(1.875rem, 4vw, 2.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .blog-featured > .article-transition-panel {
+      min-block-size: 20rem;
+    }
+
+    .blog-featured .article-preview-media {
+      inline-size: 42%;
+    }
+  }
+}

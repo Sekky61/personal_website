@@ -7,7 +7,7 @@ export function Toolbox() {
   return (
     <section className="about-toolbox" aria-labelledby="toolbox">
       <h2 id="toolbox" className="about-section-title">
-        What my tools taught me.
+        How I think about code
       </h2>
       <ul className="about-lessons" aria-label="Lessons from my tools">
         <li>

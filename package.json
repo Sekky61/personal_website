@@ -13,10 +13,11 @@
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "test": "vitest run",
-    "format": "biome format",
-    "lint": "biome lint",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
     "typecheck": "tsc",
-    "check": "biome check"
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
@@ -45,6 +46,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@mdx-js/rollup": "^3.1.1",
     "@playwright/test": "1.65.1",
     "@rolldown/plugin-babel": "^0.3.1",
     "@tanstack/devtools-vite": "0.8.7",

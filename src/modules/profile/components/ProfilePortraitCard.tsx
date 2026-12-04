@@ -11,7 +11,6 @@ export function ProfilePortraitCard({
         stacked && "about-stack-portrait",
       )}
       aria-hidden={stacked || undefined}
-      style={{ viewTransitionName: "profile-portrait" }}
     >
       <img
         src="/img/michal-eos.webp"

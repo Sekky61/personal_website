@@ -1,4 +1,6 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+import { captureProfileCardSizes } from "./modules/view-transitions/helpers/capture-profile-card-sizes";
+import { getPageTransitionTypes } from "./modules/view-transitions/helpers/get-page-transition-types";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
@@ -8,6 +10,18 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
+    defaultViewTransition: {
+      types: getPageTransitionTypes,
+    },
+  });
+
+  router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
+    if (
+      toLocation.pathname === "/about" &&
+      fromLocation?.pathname !== "/about"
+    ) {
+      captureProfileCardSizes();
+    }
   });
 
   return router;
