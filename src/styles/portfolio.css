@@ -75,19 +75,13 @@
   }
 
   .repository-card:not([data-featured]):has(
-    .repository-preview[data-image-kind="mark"]
+    .repository-preview[data-image-kind="mark"],
+    .repository-preview[data-image-kind="screenshot"]
   ) {
     --cassette-matte: var(
       --repository-accent,
       var(--color-secondary-container)
     );
-  }
-
-  .repository-card:not([data-featured]) .repository-preview {
-    isolation: isolate;
-    border-radius: calc(var(--repository-radius) - 1px)
-      calc(var(--repository-radius) - 1px) 0 0;
-    background: var(--cassette-matte);
   }
 
   .repository-card:not([data-featured]) .repository-preview::after {
@@ -136,14 +130,6 @@
     }
   }
 
-  .repository-card:not([data-featured]) .repository-details {
-    position: relative;
-    z-index: 1;
-    margin: -0.5rem 0.375rem 0.375rem;
-    border-radius: calc(var(--repository-radius) - 0.375rem);
-    background: var(--color-surface-container-low);
-  }
-
   @media (width <= 32.5rem) {
     .repository-card:not([data-featured]) {
       --cassette-fade: to right;
@@ -183,6 +169,13 @@
     color: var(--color-on-surface-variant);
   }
 
+  .repository-card:not([data-featured]) .repository-preview {
+    isolation: isolate;
+    border-radius: calc(var(--repository-radius) - 1px)
+      calc(var(--repository-radius) - 1px) 0 0;
+    background: var(--cassette-matte);
+  }
+
   .repository-preview img {
     position: absolute;
     inline-size: 100%;
@@ -204,10 +197,6 @@
     block-size: 56%;
   }
 
-  .dark .repository-preview[data-image-kind="monogram"] img {
-    filter: invert(1);
-  }
-
   .repository-preview[data-image-kind="render"] {
     background: #000;
   }
@@ -216,6 +205,10 @@
     inline-size: auto;
     aspect-ratio: 1;
     clip-path: inset(2%);
+  }
+
+  .dark .repository-preview[data-image-kind="monogram"] img {
+    filter: invert(1);
   }
 
   .repository-placeholder {
@@ -230,6 +223,14 @@
     gap: 0.625rem;
     padding: clamp(0.75rem, 2vw, 1rem);
     padding-block-end: 0.625rem;
+  }
+
+  .repository-card:not([data-featured]) .repository-details {
+    position: relative;
+    z-index: 1;
+    margin: -0.5rem 0.375rem 0.375rem;
+    border-radius: calc(var(--repository-radius) - 0.375rem);
+    background: var(--color-surface-container-low);
   }
 
   .repository-title {
