@@ -105,10 +105,10 @@ export default function Header() {
                           }
                         : false
                     }
-                    className="label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline transition-colors hover:bg-secondary-90 dark:hover:bg-secondary-20"
+                    className="label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline transition-colors hover:bg-primary-container hover:text-on-primary-container"
                     activeProps={{
                       className:
-                        "label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline secondary-container",
+                        "label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline primary-container",
                     }}
                   >
                     {link.label}
@@ -168,10 +168,10 @@ export default function Header() {
                           }
                         : false
                     }
-                    className="label-large block rounded-xl px-4 py-3 no-underline hover:bg-secondary-90 dark:hover:bg-secondary-20"
+                    className="label-large block rounded-xl px-4 py-3 no-underline hover:bg-primary-container hover:text-on-primary-container"
                     activeProps={{
                       className:
-                        "label-large block rounded-xl px-4 py-3 no-underline secondary-container",
+                        "label-large block rounded-xl px-4 py-3 no-underline primary-container",
                     }}
                     onClick={(event) => {
                       if (
@@ -196,7 +196,7 @@ export default function Header() {
                   href={APP_DATA.githubUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="label-large flex items-center gap-3 rounded-xl px-4 py-3 no-underline hover:bg-secondary-90 dark:hover:bg-secondary-20"
+                  className="label-large flex items-center gap-3 rounded-xl px-4 py-3 no-underline hover:bg-primary-container hover:text-on-primary-container"
                 >
                   <GithubMark size={18} />
                   GitHub

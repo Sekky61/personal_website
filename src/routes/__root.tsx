@@ -1,18 +1,21 @@
-import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
+  ClientOnly,
   createRootRoute,
   HeadContent,
   Link,
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import ThemeProvider from "../components/ThemeProvider";
 import { APP_DATA } from "../lib/metadata/app-data";
 import appCss from "../styles.css?url";
+
+const SiteDevtools = lazy(
+  () => import("../modules/palette-devtools/components/SiteDevtools"),
+);
 
 export const Route = createRootRoute({
   head: () => ({
@@ -101,24 +104,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <Footer />
           </div>
         </ThemeProvider>
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        {import.meta.env.DEV && (
+          <ClientOnly>
+            <Suspense fallback={null}>
+              <SiteDevtools />
+            </Suspense>
+          </ClientOnly>
+        )}
         <Scripts />
       </body>
     </html>
   );
 }
 
-function NotFoundPage() {
+export function NotFoundPage() {
   return (
     <section className="p-8">
       <h1 className="display-medium mb-4">Page not found</h1>

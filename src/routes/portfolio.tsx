@@ -33,9 +33,6 @@ function Portfolio() {
   return (
     <div className="portfolio">
       <header className="portfolio-page-intro">
-        <p className="portfolio-project-label">
-          Personal projects & thesis work
-        </p>
         <h1 className="display-large">My portfolio</h1>
       </header>
       {featured && (
@@ -72,7 +69,6 @@ function Portfolio() {
             <h2 id="more-projects" className="headline-large">
               More projects
             </h2>
-            <p>More experiments, and this website.</p>
           </div>
           <ul className="portfolio-grid">
             {otherProjects.map((repo) => (

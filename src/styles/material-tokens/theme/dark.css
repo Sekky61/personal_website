@@ -27,11 +27,11 @@
   /* Error container */
   --md-sys-color-error-container: var(--md-ref-palette-error30);
   /* On tertiary container */
-  --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary90);
+  --md-sys-color-on-tertiary-container: #cde8ea;
   /* On tertiary */
   --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary20);
   /* Tertiary container */
-  --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary30);
+  --md-sys-color-tertiary-container: #277377;
   /* Tertiary */
   --md-sys-color-tertiary: var(--md-ref-palette-tertiary80);
   /* Shadow */
