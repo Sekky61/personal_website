@@ -1,4 +1,4 @@
-import { Link, useRouter } from "@tanstack/react-router";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { APP_DATA } from "../lib/metadata/app-data";
@@ -28,6 +28,9 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
 
   useEffect(
     () =>
@@ -92,7 +95,15 @@ export default function Header() {
                       link.to === "/about" ? captureProfileCardSizes : undefined
                     }
                     viewTransition={
-                      link.to === "/about" ? { types: ["profile-open"] } : false
+                      link.to === "/about"
+                        ? {
+                            types: [
+                              pathname === "/"
+                                ? "profile-open"
+                                : "profile-enter",
+                            ],
+                          }
+                        : false
                     }
                     className="label-medium shape-full mx-2 flex h-full items-center px-3 py-1.5 no-underline transition-colors hover:bg-secondary-90 dark:hover:bg-secondary-20"
                     activeProps={{
@@ -147,7 +158,15 @@ export default function Header() {
                       link.to === "/about" ? captureProfileCardSizes : undefined
                     }
                     viewTransition={
-                      link.to === "/about" ? { types: ["profile-open"] } : false
+                      link.to === "/about"
+                        ? {
+                            types: [
+                              pathname === "/"
+                                ? "profile-open"
+                                : "profile-enter",
+                            ],
+                          }
+                        : false
                     }
                     className="label-large block rounded-xl px-4 py-3 no-underline hover:bg-secondary-90 dark:hover:bg-secondary-20"
                     activeProps={{
