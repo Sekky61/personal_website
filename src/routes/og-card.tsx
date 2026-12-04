@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "../styles/og-card.css";
+import { getArticlePreviewBySlug } from "../lib/content";
+import { ArticleOgCard } from "../modules/open-graph/components/ArticleOgCard";
 
 export const Route = createFileRoute("/og-card")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    article: typeof search.article === "string" ? search.article : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Michal Majer | Share artwork" },
@@ -12,6 +17,9 @@ export const Route = createFileRoute("/og-card")({
 });
 
 function OgCard() {
+  const { article: slug } = Route.useSearch();
+  const article = slug ? getArticlePreviewBySlug(slug) : undefined;
+  if (article) return <ArticleOgCard article={article} />;
   return (
     <main
       className="og-card light"

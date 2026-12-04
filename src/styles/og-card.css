@@ -67,3 +67,39 @@
   font-size: 19px;
   color: var(--md-sys-color-on-surface-variant);
 }
+
+.og-article .og-composition {
+  grid-template-columns: 1.65fr 1fr;
+}
+.og-article .og-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 34px;
+}
+.og-article .og-intro h1 {
+  font-family: var(--font-sedgwick-ave), cursive;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.og-article .og-intro p {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-top: 20px;
+}
+.og-article .og-portrait img {
+  object-fit: cover;
+}
+.og-article-monogram {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: 100px;
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.og-article .og-footer {
+  justify-content: flex-end;
+}

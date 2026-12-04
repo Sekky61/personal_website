@@ -11,6 +11,7 @@ export type ArticlePreview = {
   titleBreakAfter?: string;
   titleImage?: string;
   titleImagePlaceholder?: string;
+  socialImage?: string;
   readingTime: string;
   tags?: string[];
   headings: Heading[];

@@ -82,6 +82,7 @@ for (const filename of filenames) {
 
   metadata.push({
     slug,
+    socialImage: `/open-graph/${slug}.png`,
     title: frontmatter.title ?? slug,
     published: frontmatter.published ?? false,
     releaseDate: String(frontmatter.releaseDate ?? "1970-01-01"),

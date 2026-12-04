@@ -34,6 +34,7 @@ export const Route = createFileRoute("/post/$slug")({
       releaseDate: article.releaseDate,
       summary: article.summary,
       titleImage: article.titleImage,
+      socialImage: article.socialImage,
       titleImagePlaceholder: article.titleImagePlaceholder,
       readingTime: article.readingTime,
       headings: article.headings,
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/post/$slug")({
         loaderData?.summary ??
         "An article about software, programming, and web development by Michal Majer.",
       path: `/post/${loaderData?.slug ?? ""}`,
-      ...(loaderData?.titleImage ? { image: loaderData.titleImage } : {}),
+      ...(loaderData?.socialImage ? { image: loaderData.socialImage } : {}),
       type: "article",
     });
   },

@@ -1,6 +1,6 @@
 {
   "buildCommand": "bun run build",
   "outputDirectory": "dist/client",
-  "installCommand": "bun install",
+  "installCommand": "dnf install -y ImageMagick && bun install && bunx playwright install chromium --only-shell",
   "cleanUrls": true
 }

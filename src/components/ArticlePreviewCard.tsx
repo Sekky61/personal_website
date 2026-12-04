@@ -9,6 +9,7 @@ import { postTitleViewTransitionName } from "../modules/view-transitions/helpers
 import { sharedElementStyle } from "../modules/view-transitions/helpers/shared-element-style";
 import { ElevatedCard } from "./Card";
 import { Pills } from "./Pill";
+import { ProgressiveImage } from "./ProgressiveImage";
 
 export function ArticlePreviewCard({
   post,
@@ -58,8 +59,20 @@ export function ArticlePreviewCard({
                 postTitleImageViewTransitionName(post.slug),
               )}
             >
-              <img
+              {post.titleImagePlaceholder ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url("${post.titleImagePlaceholder}")`,
+                  }}
+                />
+              ) : null}
+              <ProgressiveImage
                 src={post.titleImage}
+                {...(post.titleImagePlaceholder
+                  ? { placeholder: post.titleImagePlaceholder }
+                  : {})}
                 className="h-full w-full object-cover object-center"
                 alt=""
                 loading="lazy"

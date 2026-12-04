@@ -30,9 +30,13 @@ bun run dev
 
 ## Social sharing image
 
-The default Open Graph and X card uses the internal `/og-card` route, prerendered with `noindex, nofollow`. Its component and stylesheet reuse the site’s portrait, fonts and theme tokens. Run `bun run render:og` to start a temporary Vite server and regenerate `public/og-default.png` at 1200×630 from that route. Article pages use their own cover images.
+The default Open Graph and X card uses the internal `/og-card` route, prerendered with `noindex, nofollow`. Preview an article with `/og-card?article=SLUG`. Both variants use the site’s fonts, colors and artwork at 1200×630.
 
-Set `PUBLIC_SITE_URL` to the canonical HTTP(S) origin before building, for example in `.env.local` or your hosting build environment. The value must have no credentials, path, query or fragment. Invalid values stop the build; if omitted, canonical links and absolute Open Graph/X image and page URLs are omitted. No deployment hostname is assumed.
+`bun run render:og` generates `public/og-default.png` and `public/open-graph/{slug}.png` from article metadata. `bun run build` refreshes metadata and generates these assets before bundling, including every published article and available draft. Article social metadata uses the generated landscape image rather than the original cover.
+
+Commit the PNGs and `scripts/open-graph-manifest.json` to retain the cache across clean builds. The manifest hashes each article’s title, summary, titleImage path and artwork bytes, plus the shared template, styles, logo and renderer. Unchanged inputs and output bytes skip rendering and preserve file modification times; missing or changed PNGs regenerate. There are no runtime image generation requests. Vercel installs ImageMagick and Playwright's headless Chromium shell in its build environment.
+
+The canonical origin defaults to `https://dev.majer.cz`. Set `PUBLIC_SITE_URL` in `.env.local` or your hosting build environment to override it. The override must be an HTTP(S) origin with no credentials, path, query or fragment; invalid values stop the build.
 
 ## Code checks and formatting
 

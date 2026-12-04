@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import { ProgressiveImage } from "../ProgressiveImage";
 
 export function ArticleCover({
   src,
@@ -10,27 +10,24 @@ export function ArticleCover({
   placeholder?: string;
   style?: CSSProperties;
 }) {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <div
       className="article-transition-image article-cover relative overflow-hidden"
-      style={{
-        ...style,
-        ...(placeholder
-          ? {
-              backgroundImage: `url("${placeholder}")`,
-              backgroundSize: "cover",
-            }
-          : {}),
-      }}
+      style={style}
     >
-      <img
+      {placeholder ? (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url("${placeholder}")` }}
+        />
+      ) : null}
+      <ProgressiveImage
         alt=""
         src={src}
+        {...(placeholder ? { placeholder } : {})}
         fetchPriority="high"
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
-        onLoad={() => setLoaded(true)}
+        className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
   );

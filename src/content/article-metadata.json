@@ -1,6 +1,7 @@
 [
   {
     "slug": "tanstack-start-prerender-vercel",
+    "socialImage": "/open-graph/tanstack-start-prerender-vercel.png",
     "title": "Deploying a prerendered TanStack Start app to Vercel",
     "published": false,
     "releaseDate": "2026-04-26",
@@ -17,6 +18,7 @@
   },
   {
     "slug": "keybinds",
+    "socialImage": "/open-graph/keybinds.png",
     "title": "Better keybinds with Hyprland and NixOS",
     "published": false,
     "releaseDate": "2025-02-01",
@@ -70,6 +72,7 @@
   },
   {
     "slug": "test",
+    "socialImage": "/open-graph/test.png",
     "title": "Testing article",
     "published": false,
     "releaseDate": "2024-10-11",
@@ -109,6 +112,7 @@
   },
   {
     "slug": "overview-of-intel-sgx",
+    "socialImage": "/open-graph/overview-of-intel-sgx.png",
     "title": "Overview of Intel SGX",
     "published": true,
     "releaseDate": "2024-04-28",
@@ -191,6 +195,7 @@
   },
   {
     "slug": "overview-of-fuzz-testing-software",
+    "socialImage": "/open-graph/overview-of-fuzz-testing-software.png",
     "title": "Overview of fuzz testing software",
     "published": true,
     "releaseDate": "2023-02-19",
