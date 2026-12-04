@@ -351,6 +351,41 @@
     min-inline-size: 0;
   }
 
+  .about-tool-link:hover > span {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .about-lesson-link:hover .about-lesson-react {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .about-lesson-link:hover .about-lesson-angular {
+    background: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+  }
+
+  .about-lesson-link:hover .about-lesson-rust {
+    background: var(--color-secondary);
+    color: var(--color-on-secondary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .about-links a,
+    .about-tool-link > span,
+    .about-lesson-surface {
+      transition-property: background-color, color;
+      transition-duration: var(--md-sys-motion-duration-100);
+      transition-timing-function: cubic-bezier(
+        var(--md-sys-motion-easing-standard-x0),
+        var(--md-sys-motion-easing-standard-y0),
+        var(--md-sys-motion-easing-standard-x1),
+        var(--md-sys-motion-easing-standard-y1)
+      );
+    }
+  }
+
   @media (max-width: 800px) {
     .about-toolbox-foot {
       grid-template-columns: repeat(3, minmax(0, max-content));
