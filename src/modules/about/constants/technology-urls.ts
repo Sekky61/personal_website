@@ -1,0 +1,15 @@
+export const technologyUrls: Record<string, string> = {
+  React: "https://react.dev/",
+  Angular: "https://angular.dev/",
+  Rust: "https://rust-lang.org/",
+  Zig: "https://ziglang.org/",
+  TypeScript: "https://www.typescriptlang.org/",
+  "T3 Code": "https://t3.codes/",
+  Java: "https://dev.java/",
+  C: "https://www.open-std.org/jtc1/sc22/wg14/",
+  "C++": "https://isocpp.org/",
+  Python: "https://www.python.org/",
+  Neovim: "https://neovim.io/",
+  Nix: "https://nixos.org/",
+  Hyprland: "https://hypr.land/",
+};
