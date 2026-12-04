@@ -16,7 +16,7 @@ export const RepoSchema = z.object({
   technologies: z.array(z.string().nonempty()),
   preAi: z.boolean().optional(),
   img: z.union([z.string(), z.null()]),
-  imageKind: z.enum(["mark", "monogram", "render"]).optional(),
+  imageKind: z.enum(["mark", "monogram", "render", "screenshot"]).optional(),
   imageAccent: z
     .string()
     .regex(/^#[0-9a-f]{6}$/i)

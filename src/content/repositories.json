@@ -106,7 +106,8 @@
       "language": "Rust"
     },
     "img": "/img/portfolio/aoc.webp",
-    "imageAccent": "#485780",
+    "imageKind": "screenshot",
+    "imageAccent": "#0e0f26",
     "preAi": true
   }
 ]
