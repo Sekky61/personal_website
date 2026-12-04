@@ -8,7 +8,7 @@ import { postTitleImageViewTransitionName } from "../modules/view-transitions/he
 import { postTitleViewTransitionName } from "../modules/view-transitions/helpers/post-title-view-transition-name";
 import { sharedElementStyle } from "../modules/view-transitions/helpers/shared-element-style";
 import { ElevatedCard } from "./Card";
-import { Pill, Pills } from "./Pill";
+import { Pills } from "./Pill";
 
 export function ArticlePreviewCard({
   post,
@@ -20,21 +20,25 @@ export function ArticlePreviewCard({
   featured?: boolean;
 }) {
   const titleId = useId();
-  const badgeId = useId();
+  const latestId = useId();
+  const draftId = useId();
+  const Panel = featured ? ElevatedCard : "div";
 
   return (
     <Link
       to="/post/$slug"
       params={{ slug: post.slug }}
-      className={cn("block no-underline", featured && "blog-featured")}
+      className={cn("article-preview", featured && "blog-featured")}
       data-primary-card={featured ? "" : undefined}
-      aria-labelledby={
-        !post.published || featured ? `${titleId} ${badgeId}` : titleId
-      }
+      aria-labelledby={`${titleId}${featured ? ` ${latestId}` : ""}${!post.published ? ` ${draftId}` : ""}`}
       data-article-preview=""
     >
-      <ElevatedCard
-        className="article-transition-panel group flex flex-col md:min-h-48 md:flex-row"
+      <Panel
+        className={cn(
+          "article-preview-layout",
+          !post.titleImage && "article-preview-without-image",
+          !post.titleImage && "article-transition-panel",
+        )}
         {...(post.titleImage
           ? {}
           : {
@@ -42,7 +46,7 @@ export function ArticlePreviewCard({
             })}
       >
         {post.titleImage ? (
-          <div className="article-preview-media surface-container-high relative h-30 w-full shrink-0 overflow-hidden rounded-t-medium md:h-auto md:w-[200px] md:rounded-l-medium md:rounded-r-none">
+          <div className="article-preview-media">
             <span
               aria-hidden="true"
               className="article-transition-panel absolute inset-0 bg-surface-container-high [border-radius:inherit]"
@@ -65,42 +69,50 @@ export function ArticlePreviewCard({
           </div>
         ) : null}
 
-        <div className="flex flex-1 flex-col gap-3 p-4">
-          <div className="flex items-start justify-between gap-3">
-            <Heading
-              id={titleId}
-              className="article-transition-title m-0 text-3xl group-hover:underline decoration-primary-40"
-              style={sharedElementStyle(postTitleViewTransitionName(post.slug))}
-            >
-              {post.title}
-            </Heading>
-            {(!post.published || featured) && (
-              <span id={badgeId} className="flex shrink-0 flex-wrap gap-1">
-                {featured && <Pill variant="contrast">Latest</Pill>}
-                {!post.published && <Pill>Draft</Pill>}
+        <div className="article-preview-copy">
+          {featured && (
+            <div className="article-preview-badges">
+              <span id={latestId} className="article-preview-latest">
+                Latest
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
-          <div className="flex flex-wrap gap-4 pb-1 text-md font-semibold">
+          <Heading
+            id={titleId}
+            className="article-transition-title article-preview-title"
+            style={sharedElementStyle(postTitleViewTransitionName(post.slug))}
+          >
+            {post.title}
+          </Heading>
+
+          {post.summary ? (
+            <p className="article-preview-summary">{post.summary}</p>
+          ) : null}
+
+          {post.tags && post.tags.length > 0 ? (
+            <div className="article-preview-tags">
+              <Pills
+                texts={post.tags.slice(0, 3)}
+                variant={featured ? "contrast" : "default"}
+              />
+            </div>
+          ) : null}
+
+          <div className="article-preview-meta">
             <time dateTime={post.releaseDate}>
               {formatDate(post.releaseDate)}
             </time>
+            <span aria-hidden="true">·</span>
             <span>{post.readingTime}</span>
+            {!post.published && (
+              <span id={draftId} className="article-preview-draft">
+                Draft
+              </span>
+            )}
           </div>
-
-          <p className="two-line-text-ellipsis m-0 min-h-10 text-sm">
-            {post.summary}
-          </p>
-
-          {post.tags && post.tags.length > 0 ? (
-            <Pills
-              texts={post.tags.slice(0, 3)}
-              variant={featured ? "contrast" : "default"}
-            />
-          ) : null}
         </div>
-      </ElevatedCard>
+      </Panel>
     </Link>
   );
 }

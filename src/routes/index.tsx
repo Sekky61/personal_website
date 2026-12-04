@@ -27,7 +27,7 @@ function HomePage() {
 
   return (
     <>
-      <section className="home-hero mb-12" aria-labelledby="home-greeting">
+      <section className="home-hero mb-16" aria-labelledby="home-greeting">
         <ProfileIntroCard />
         <ProfilePortraitCard />
       </section>
