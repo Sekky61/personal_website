@@ -4,6 +4,7 @@ import { cn } from "#/lib/utils";
 
 export type IconProps = {
   children: ReactNode;
+  leadingIcon?: ReactNode;
   Icon?: LucideIcon | null | undefined;
   variant?: "default" | "contrast";
 } & Omit<ComponentPropsWithoutRef<"span">, "children">;
@@ -14,6 +15,7 @@ export type IconProps = {
 export function Pill({
   children,
   Icon,
+  leadingIcon,
   className,
   variant = "default",
   ...rest
@@ -27,6 +29,7 @@ export function Pill({
         className,
       )}
     >
+      {leadingIcon}
       {Icon && (
         <Icon
           aria-hidden="true"
@@ -41,15 +44,17 @@ export function Pill({
 
 export function Pills({
   texts,
+  icons,
   variant = "default",
 }: {
   texts: string[];
+  icons?: Record<string, ReactNode>;
   variant?: IconProps["variant"];
 }) {
   return (
     <div className="flex flex-wrap gap-2">
       {texts.map((text) => (
-        <Pill key={text} variant={variant}>
+        <Pill key={text} variant={variant} leadingIcon={icons?.[text]}>
           {text}
         </Pill>
       ))}

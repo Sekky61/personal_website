@@ -3,6 +3,7 @@ import { type CSSProperties, useId } from "react";
 import { GithubMark } from "../../components/GithubMark";
 import { Pills } from "../../components/Pill";
 import type { Repo } from "./repo";
+import { technologyIcons } from "./technology-icons";
 
 export function RepositoryCard({
   repo,
@@ -67,7 +68,11 @@ export function RepositoryCard({
           <p className="repository-description">{repo.description}</p>
         )}
         {tags.length > 0 && (
-          <Pills texts={tags} variant={featured ? "contrast" : "default"} />
+          <Pills
+            texts={tags}
+            variant={featured ? "contrast" : "default"}
+            icons={technologyIcons}
+          />
         )}
         {repo.link && (
           <div className="repository-destination">

@@ -68,7 +68,7 @@
     "name": "This website",
     "link": "https://github.com/Sekky61/personal_website",
     "tier": "A",
-    "description": "My personal site for writing about software and sharing the projects I build.",
+    "description": "Self-referential!",
     "technologies": ["TanStack Start", "React", "TypeScript"],
     "githubData": {
       "name": "personal_website",
