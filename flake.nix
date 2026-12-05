@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "nixpkgs";
     systems.url = "github:nix-systems/x86_64-linux";
-    playwright.url = "github:pietdevries94/playwright-web-flake/1.58.1";
+    playwright.url = "github:pietdevries94/playwright-web-flake/1.65.1";
     flake-utils = {
       url = "github:numtide/flake-utils";
       inputs.systems.follows = "systems";
