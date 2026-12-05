@@ -1,0 +1,74 @@
+{
+  "version": "1",
+  "range": [
+    0,
+    11
+  ],
+  "code": "[\n  {\n    \"description\": \"Launch terminal\",\n    \"bind\": {\n      \"mods\": [\n        \"SUPER\"\n      ],\n      \"key\": \"Return\"\n    }\n  }\n]",
+  "hover": [],
+  "tokens": [
+    {
+      "type": "property",
+      "line": 2,
+      "start_col": 4,
+      "end_col": 17,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "string",
+      "line": 2,
+      "start_col": 19,
+      "end_col": 36,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "property",
+      "line": 3,
+      "start_col": 4,
+      "end_col": 10,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "property",
+      "line": 4,
+      "start_col": 6,
+      "end_col": 12,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "string",
+      "line": 5,
+      "start_col": 8,
+      "end_col": 15,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "property",
+      "line": 7,
+      "start_col": 6,
+      "end_col": 11,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    },
+    {
+      "type": "string",
+      "line": 7,
+      "start_col": 13,
+      "end_col": 21,
+      "client_id": 0,
+      "modifiers": [],
+      "marked": false
+    }
+  ]
+}

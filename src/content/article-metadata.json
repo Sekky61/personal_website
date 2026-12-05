@@ -1,5 +1,39 @@
 [
   {
+    "slug": "keybinds",
+    "socialImage": "/open-graph/keybinds.png",
+    "title": "Better keybinds with Hyprland and NixOS",
+    "published": true,
+    "releaseDate": "2026-12-05",
+    "readingTime": "3 min read",
+    "headings": [
+      {
+        "value": "Keybinds",
+        "depth": 2,
+        "slug": "keybinds"
+      },
+      {
+        "value": "Keybinds in Nix and Hyprland",
+        "depth": 2,
+        "slug": "keybinds-in-nix-and-hyprland"
+      },
+      {
+        "value": "In conclusion",
+        "depth": 2,
+        "slug": "in-conclusion"
+      }
+    ],
+    "titleBreakAfter": "Better keybinds",
+    "summary": "Declarative configs: less repetition, more bragging.",
+    "titleImage": "/articles/keybinds/title.webp",
+    "titleImagePlaceholder": "/articles/keybinds/title-placeholder.webp",
+    "tags": [
+      "NixOS",
+      "Hyprland",
+      "Config Design"
+    ]
+  },
+  {
     "slug": "tanstack-start-prerender-vercel",
     "socialImage": "/open-graph/tanstack-start-prerender-vercel.png",
     "title": "Deploying a prerendered TanStack Start app to Vercel",
@@ -14,60 +48,6 @@
       "TanStack Start",
       "Vercel",
       "Deployment"
-    ]
-  },
-  {
-    "slug": "keybinds",
-    "socialImage": "/open-graph/keybinds.png",
-    "title": "Better keybinds with Hyprland and NixOS",
-    "published": false,
-    "releaseDate": "2025-02-01",
-    "readingTime": "4 min read",
-    "headings": [
-      {
-        "value": "Intro",
-        "depth": 2,
-        "slug": "intro"
-      },
-      {
-        "value": "Custom Configuration Options in Hyprland",
-        "depth": 2,
-        "slug": "custom-configuration-options-in-hyprland"
-      },
-      {
-        "value": "Understanding NixOS Modules",
-        "depth": 3,
-        "slug": "understanding-nixos-modules"
-      },
-      {
-        "value": "Module Structure for Keybindings",
-        "depth": 3,
-        "slug": "module-structure-for-keybindings"
-      },
-      {
-        "value": "Converting custom configuration to Hyprland's syntax",
-        "depth": 2,
-        "slug": "converting-custom-configuration-to-hyprland-s-syntax"
-      },
-      {
-        "value": "Generating a cheatsheet",
-        "depth": 2,
-        "slug": "generating-a-cheatsheet"
-      },
-      {
-        "value": "Results",
-        "depth": 2,
-        "slug": "results"
-      }
-    ],
-    "titleBreakAfter": "Better keybinds",
-    "summary": "Declarative configs: less repetition, more bragging.",
-    "titleImage": "/articles/keybinds/title.webp",
-    "titleImagePlaceholder": "/articles/keybinds/title-placeholder.webp",
-    "tags": [
-      "NixOS",
-      "Hyprland",
-      "Config Design"
     ]
   },
   {
