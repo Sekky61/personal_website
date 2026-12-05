@@ -32,7 +32,7 @@ function HomePage() {
         <ul className="flex flex-col gap-4">
           {posts.map((post) => (
             <li key={post.slug}>
-              <ArticlePreviewCard post={post} heading="h3" />
+              <ArticlePreviewCard post={post} heading="h3" imageLoading="eager" />
             </li>
           ))}
         </ul>

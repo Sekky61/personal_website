@@ -15,10 +15,12 @@ export function ArticlePreviewCard({
   post,
   heading: Heading = "h2",
   featured = false,
+  imageLoading = "lazy",
 }: {
   post: ArticlePreview;
   heading?: "h2" | "h3";
   featured?: boolean;
+  imageLoading?: "eager" | "lazy";
 }) {
   const titleId = useId();
   const latestId = useId();
@@ -70,12 +72,9 @@ export function ArticlePreviewCard({
               ) : null}
               <ProgressiveImage
                 src={post.titleImage}
-                {...(post.titleImagePlaceholder
-                  ? { placeholder: post.titleImagePlaceholder }
-                  : {})}
                 className="h-full w-full object-cover object-center"
                 alt=""
-                loading="lazy"
+                loading={imageLoading}
                 decoding="async"
               />
             </div>

@@ -25,7 +25,6 @@ export function ArticleCover({
       <ProgressiveImage
         alt=""
         src={src}
-        {...(placeholder ? { placeholder } : {})}
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover"
       />
